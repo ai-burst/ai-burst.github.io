@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Signal — 2026-11-29</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">29 Nov 2026</span>
+        <span class="badge badge-weekly">weekly</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">12 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.034</span>
+      </div>
+      <h1>Weekly Signal — 2026-11-29</h1>
+      <h2 id="the-week-in-brief">The Week in Brief</h2>
+<p>It was a week of two speeds. In the governed-data world, the news was incremental and unglamorous: Snowflake kept pulling AI workloads into the warehouse boundary with new previews and GAs — <code>AI_COMPLETE</code> for Snowflake Decision, Cortex AI Function Optimization, Cortex AI Gateway, multiple tag-based row access policies, FedRAMP Azure support for Native Apps — while dbt hardened its AI agent with retry logic and multi-project search, and CoCo Desktop matured through two releases as automations went GA. The throughline is clear: classification, extraction, agents, and collaboration UI are all being pulled toward where data already lives.</p>
+<p>Alongside that, the open-weight/local side had a genuinely busy week. Z.ai released GLM-5.4 with a looped-transformer architecture; Thinking Machines shipped Inkling 2 Mini, a budget-GPU-friendly MoE that reportedly matches Qwen 3.8 27B; and Tencent, Sber, and AutoArk all pushed large-MoE releases with massive context windows. The runtime layer — Ollama, llama.cpp, vLLM — saw steady churn but no single headline. And the rumor mill ran hot: a reported Claude-assisted proof of the Riemann Hypothesis, a leaked-looking Claude Opus 5.6 inside Claude Code, and another week of frontier-model FOMO stories.</p>
+<p>The digest below leads with everything Snowflake/dbt/Cortex Code because your job depends on it, then goes deep on the open-weight and frontier-model themes that will likely shape the next quarter of local and agent work.</p>
+<hr />
+<details class="watchlist" id="this-weeks-watchlist" open><summary>This Week's Watchlist</summary>
+<p>Every video recommended this week:</p>
+<ul>
+<li><strong>China Just Reinvented the Way AI Thinks (GLM 5.4)</strong> — AI Revolution, 17 min. (<a href="https://www.youtube.com/watch?v=goaRfJNvENM">watch</a>)</li>
+<li><strong>Every Cheap AI Plan Ranked (Brutally)</strong> — Devsplainers, 9 min. (<a href="https://www.youtube.com/watch?v=EBc9iiJv0I8">watch</a>)</li>
+</ul>
+</details><h2 id="breaking-news-recap">Breaking News Recap</h2>
+<p><strong>Reported: Claude helped certify a proof of the Riemann Hypothesis via a 17-million-line Lean proof.</strong> The claim, per AI Revolution (<a href="https://www.youtube.com/watch?v=u5aACewFWaw">watch</a>), is that Anthropic mathematician Levent Alpöge says Claude "outpaced him at the finish line," and the Lean/Mathlib communities have certified the proof. Your AI Guy labels it "reported" (<a href="https://www.youtube.com/watch?v=lCe7tqNcLeE">watch</a>) — the right default until a formal write-up circulates. What makes this different from most LLM math demos is the <em>machine-checked</em> nature: Lean verifies each step, so the evidence category is stronger than a chatbot's confident prose. Treat the result as unverified-but-promising, and watch whether open-weight releases start reporting formal-math scores.</p>
+<p><strong>Z.ai released GLM-5.4, its first looped-transformer model.</strong> The lab's overview (<a href="https://z.ai/blog/glm-5.4">z.ai/blog/glm-5.4</a>) and Simon Willison's summary (<a href="https://simonwillison.net/2026/Nov/23/glm-54/">simonwillison.net</a>) describe a group of weight-shared layers that runs multiple iterations per token — the same trick used by Thinking Machines' Inkling 2 Mini. AI Revolution's weekly roundup adds that a 3-trillion-parameter follow-up is reportedly due in December, alongside rumors of Gemini 5 and a GPT-7 Bel (<a href="https://www.youtube.com/watch?v=goaRfJNvENM">video</a>). All future-model claims are unverified; the released artifact is GLM-5.4 itself.</p>
+<p><strong>The AI market had its worst week in recent memory.</strong> Per AI Revolution (<a href="https://www.youtube.com/watch?v=_4NZedIB55o">watch</a>), Anthropic went public near a $2 trillion valuation, slid back toward its IPO price amid "AI that builds AI" protests, and Nvidia lost roughly $900 billion in a single week, with Trump threatening a tax on overseas AI data centers. If accurate, this is the kind of turbulence that gives enterprise buyers pricing leverage and makes open-weight fallbacks more attractive.</p>
+<hr />
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<p><em>All Snowflake/dbt/Cortex Code items are collected here and not repeated later.</em></p>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>November release cadence:</strong> server release 10.41 covered Nov 8–12; 10.42 followed Nov 16–18 with no server-level announcements — the interesting work is landing on adjacent feature pages rather than the main feed. (<a href="https://docs.snowflake.com/en/release-notes/new-features">New features</a>, <a href="https://docs.snowflake.com/en/release-notes/weekly-releases-2026">Weekly releases 2026</a>, <a href="https://docs.snowflake.com/en/release-notes/all-release-notes">All release notes</a>)</p>
+<p><strong><code>AI_COMPLETE</code> now covers Snowflake Decision (public preview, Nov 20).</strong> This purpose-built model for high-throughput classification, scoring, and decision-making is callable directly from SQL — a lower-effort path for moving repetitive row-level inference out of general chat models. (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">Release notes</a>, <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-complete-snowflake-decision-public-preview">Feature update</a>)</p>
+<p><strong><code>AI_EXTRACT</code> accuracy improvements are in public preview.</strong> If you run document/field-extraction pipelines into structured tables, re-run your eval set now; output may improve without any SQL change. (<a href="https://docs.snowflake.com/en/release-notes/new-features">New features</a>, <a href="https://docs.snowflake.com/en/release-notes/feature-releases-2026">Feature releases 2026</a>)</p>
+<p><strong>Cortex model lineup expanded.</strong> Google Gemini 4 Carbon and Hydrogen entered public preview on Nov 12, giving two price/quality tiers for VLM and reasoning workloads (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-12-gemini-4-carbon-hydrogen-preview">release note</a>); earlier in November Claude 5.5 and OpenAI GPT-6 reached GA (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-06-claude-5-5-openai-gpt-6-ga">release note</a>).</p>
+<p><strong>Two cost/control GAs landed.</strong> Cortex AI Function Optimization (Nov 16) automatically searches prompts/models to improve custom AI functions and identifies lower-cost options (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-16-ai-function-optimization-ga">release note</a>); Cortex AI Gateway (Nov 3) GA adds inference, observability, and cost management for routed model calls (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-03-cortex-ai-gateway-ga">release note</a>).</p>
+<p><strong>Cortex Search Retrieve went GA (Nov 18)</strong> for production RAG fetching from vector indexes (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-cortex-search-retrieve-ga">release note</a>), and <strong>Cortex AI Function Studio went GA (Nov 19)</strong> as a canvas to create/evaluate/optimize Cortex functions (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-19-copy-snowpipe-error-logging-check-constraints-ga">release note</a>).</p>
+<p><strong>Governance and distribution signals worth attention.</strong> Multiple tag-based row access policies are in preview (Nov 23), relevant for stacking policy layers on sensitive datasets (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-23-multiple-tag-based-row-access-policies">release note</a>); Native Apps with containers gained FedRAMP Azure support (Nov 25), continuing the enterprise/public-sector push (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-25-native-apps-spcs-azure-gov-ga">release note</a>).</p>
+<p><strong>Pipeline Builder hit public preview</strong>, letting you visually assemble Tasks, Notebooks, and ML Jobs and ship versionable code (<a href="https://www.youtube.com/watch?v=rlLXA63fvVE">demo</a>). <strong>Snow App Deploy in the CLI</strong> lets you run Node.js and Python apps directly on Snowflake with a live URL (<a href="https://www.youtube.com/watch?v=rEzpwkQbzik">walkthrough</a>). And <strong>Autopilot for sensitive data classification</strong> is in public preview to manage scan timing and cost (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">release notes</a>).</p>
+<p><strong>Reference architectures worth stealing:</strong> an SPCS Native App on the Marketplace that reads <code>ACCOUNT_USAGE</code> inside the consumer account, no metadata egress (<a href="https://medium.com/snowflake/lessons-from-getting-an-spcs-native-app-onto-the-snowflake-marketplace-6b1d1426d70c?source=rss----34b6daafc07---4">Medium</a>); scanned homeowner tax records → governed Cortex agent entirely in SQL, claiming 100%/94% field accuracy on digital/scanned documents (<a href="https://medium.com/snowflake/from-scanned-homeowner-tax-records-to-a-governed-ai-agent-entirely-in-sql-8aa4b8fee8f0?source=rss----34b6daafc07---4">Medium</a>); a production AI evaluation framework using dbt tests and Cortex functions for prompt regression, bad inputs, hallucinated outputs, and drift (<a href="https://medium.com/snowflake/evaluating-ai-systems-in-production-on-snowflake-6fdac4f33988?source=rss----34b6daafc07---4">Medium</a>); real-time HL7v2/FHIR ingestion via Snowpark Container Services for healthcare (<a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/healthcare-interoperability-snowflake-hl7-fhir">Snowflake blog</a>); and a 60-second framing of real-time analytics for AI agents as a balance of latency, freshness, and concurrency (<a href="https://www.youtube.com/watch?v=xnmB_K2d8l8">Snowflake Developers</a>).</p>
+<p>The throughline: Snowflake is deliberately expanding the "governed agent" surface beyond SQL and notebooks — including background runs and supplementary tools for agents in the Snowflake-managed MCP server, plus geospatial maps in CoWork (preview). (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-04-background-runs-and-additional-supplementary-tools-for-agents-in-the-snowflake-managed-mcp-server">Feature page</a>, <a href="https://docs.snowflake.com/en/release-notes/new-features">New features</a>)</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>The dbt agent now auto-retries transient LLM provider failures with exponential backoff</strong> — timeouts, rate limits, and 5xx-style errors should self-heal on unattended AI-assisted runs. (<a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">dbt release notes</a>, <a href="https://docs.getdbt.com/docs/dbt-versions/dbt-platform-release-notes-gen">platform release notes</a>)</p>
+<p><strong>Multi-project agent search improved:</strong> <code>get_related_models</code> is now available in multi-project agent contexts, enabling semantic search for lineage/dependency discovery across projects. (<a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">Same notes</a>)</p>
+<p><strong>The remote dbt MCP server now supports Gemini Enterprise</strong> and is available via Databricks Marketplace — a clear sign dbt is treating agent access as a first-class integration surface. (<a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">dbt release notes</a>, <a href="https://www.getdbt.com/blog/whats-new-in-dbt-november-2026">What's New in dbt November 2026</a>)</p>
+<p><strong>The pipeline is maturing:</strong> dbt Wizard entered public preview, and <strong>dbt Core 2.0 is in beta</strong> — start reading migration notes now rather than at GA. (<a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">dbt release notes</a>, <a href="https://docs.getdbt.com/docs/dbt-versions/dbt-platform-release-notes-gen">platform release notes</a>)</p>
+<p><strong>dbt as AI-model control plane:</strong> the production evaluation article linked in the Snowflake section uses dbt tests as the control plane for LLM evaluations — a pattern worth stealing for treating model eval like data tests. (<a href="https://medium.com/snowflake/evaluating-ai-systems-in-production-on-snowflake-6fdac4f33988?source=rss----34b6daafc07---4">Medium</a>)</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>CoCo Desktop v2.0.0 shipped a major UI overhaul</strong> — separate Agent Window, split panes for side-by-side sessions, a session search palette, and PR status in chat. v2.1.0 followed in the same release-notes window, so this is active iteration, not maintenance mode. (<a href="https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/release-notes">CoCo Desktop release notes</a>, <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-26-cortex-code-desktop-v2-1-0">v2.1.0 note</a>)</p>
+<p><strong>CoCo automations reached GA on Nov 2</strong> — scheduled agent prompts and read-only workflows. A hands-on write-up shows the killer pattern: a 7am data-health email generated by an agent that checks every layer behind a dashboard before execs open it. (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-02-cortex-code-automations-ga">Release note</a>, <a href="https://medium.com/snowflake/snowflake-coco-automations-a-data-health-email-that-arrives-before-your-execs-open-the-dashboard-778be870075e?source=rss----34b6daafc07---4">Medium</a>)</p>
+<p><strong>CoCo for Microsoft Excel and Google Sheets was demoed</strong> with product manager Aniruth Narayanan: plain-English questions produce native, editable workbooks on live governed Snowflake data — no CSV exports, no ODBC requests. (<a href="https://www.youtube.com/watch?v=BCTtEgqrg6o">Walkthrough</a>, <a href="https://www.youtube.com/watch?v=egjTBL-Vguc">teaser</a>)</p>
+<hr />
+<h2 id="deep-dive">Deep Dive</h2>
+<h3 id="the-open-weight-frontier-efficiency-context-and-gates">The Open-Weight Frontier: Efficiency, Context, and Gates</h3>
+<h4 id="loop-transformers-arrive-glm-54-and-inkling-2-mini">Loop Transformers Arrive: GLM-5.4 and Inkling 2 Mini</h4>
+<p>The biggest verified open-weight release this week is <strong>Z.ai's GLM-5.4</strong>, a looped-transformer model: a group of weight-shared layers runs multiple iterations per token, refining hidden states and promising better capability-per-parameter. It's aimed at coding and agentic tasks, not just chat. (<a href="https://z.ai/blog/glm-5.4">Z.ai overview</a>, <a href="https://simonwillison.net/2026/Nov/23/glm-54/">Simon Willison summary</a>) The practical question is how the looped architecture behaves in llama.cpp once GGUF conversion lands — memory-access patterns will differ from standard MoE.</p>
+<p>Thinking Machines Lab's <strong>Inkling 2 Mini</strong> is the same architectural idea at a more accessible scale: 26.4B total parameters, 3.4B active per token (MoE), with two middle blocks run three times so 24 stored layers do the work of 48. Devsplainers' hands-on test (<a href="https://www.youtube.com/watch?v=dsUStdaUwsc">video</a>) reports it ties Qwen 3.8 27B on Artificial Analysis at ~5x speedup, and a Codacus deep-dive (<a href="https://www.youtube.com/watch?v=X3ENZuTUS3k">video</a>) runs it on a 12GB RTX 3060 and 16GB RTX 5060 Ti. If you're on budget GPUs, this is the model to benchmark first — but treat "free local" as distinct from "open-weight" until license details are confirmed.</p>
+<h4 id="bigger-moe-and-longer-context">Bigger MoE and Longer Context</h4>
+<p>The Nov 28 release radar showed the frontier pushing scale and context simultaneously. <strong>Tencent Hy4</strong> is a 770B-total/49B-active MoE with 1M context, available on Hugging Face, ModelScope, and GitCode. <strong>Sber GigaChat 4</strong> is 708B-total/41B-active with native 1M context and MIT-licensed weights — the license alone makes it worth evaluating for commercial fine-tuning. <strong>AutoArk Edge0-145B</strong> is the laptop option: open MoE, ~29GB memory use, 80+ tokens/s, and its own inference framework included. (<a href="https://www.llm-releases.com/changelog">llm-releases changelog</a>)</p>
+<p>Earlier in the week, the release radar also tracked OVHcloud's <strong>Olala mini 7A1B</strong> (Apache-2.0, hybrid Mamba-3/attention MoE, 32,688-token context), Aleph Alpha's <strong>Kolibri 1.1</strong> (Apache-2.0, sparse attention, up to 1M context), Tencent's <strong>WeMM-Video-4B</strong>, and inclusionAI's <strong>Ling-3.2-air</strong>. For local users, the Mamba/MoE mix and sparse-attention designs are the ones to watch — both target memory and inference cost. (<a href="https://www.llm-releases.com/reports/release-radar">Release radar</a>, <a href="https://www.llm-releases.com/changelog">changelog</a>)</p>
+<h4 id="the-cyber-skills-gate">The Cyber-Skills Gate</h4>
+<p>Open-weight labs are quietly gating the sharpest capabilities. Per Devsplainers' roundup (<a href="https://www.youtube.com/watch?v=fjbLYJABTOY">video</a>), Moonshot's Kimi K3.1 Pro and Tencent's Hy4 shipped with offensive-cyber training data removed, Alibaba kept Qwen4-Max closed rather than weight-released, Z.ai is holding back GLM-5.4 weights, and Mistral gave vetted partners first access to a less-restricted Large 4. For anyone building local or fine-tuned security-adjacent workflows, expect capability gaps — and expect more gated releases going forward.</p>
+<h3 id="local-runtime-serving-where-the-real-work-is">Local Runtime &amp; Serving: Where the Real Work Is</h3>
+<h4 id="ollama-llamacpp-vllm">Ollama, llama.cpp, vLLM</h4>
+<p>Ollama's late-November cadence (v0.40.14–v0.40.20, with a pre-release on Nov 28) is more about conversational state than raw model support: faster short histories, draft proposals, conversation snapshots, compact buffers, and an updated llama-server. The same window removed JetPack 5 support and bumped llama.cpp, which matters if you deploy on older NVIDIA embedded stacks. (<a href="https://github.com/ollama/ollama/releases">Ollama releases</a>)</p>
+<p>llama.cpp itself hit a milestone with <strong>1.0.0</strong> — stable API, FP8 KV cache, MoE expert cache, and server hardening; the FP8 KV cache alone can meaningfully cut memory. The latest pre-release adds named tool choice, automatic per-tensor quantization targeting a specific bpw or size budget, a slot-scheduling refactor, and a redesigned Llama Chat web UI. (<a href="https://agentsunrise.pro/articles/local-inference-news-november-2026">Local inference roundup</a>, <a href="https://github.com/ggml-org/llama.cpp/releases">llama.cpp releases</a>) vLLM 0.33.0 moved to CUDA 13.0-only and dropped Medusa/MLP speculative decoders (<a href="https://agentsunrise.pro/articles/local-inference-news-november-2026">roundup</a>). Together AI added DeepSeek-V4.1-Flash-1017-fast with 1M context, FP8 quantization, function calling, and structured outputs (<a href="https://docs.together.ai/docs/changelog?ref=okapi.bot">changelog</a>).</p>
+<h4 id="memory-bandwidth-is-the-bottleneck-not-tops">Memory Bandwidth Is the Bottleneck, Not TOPS</h4>
+<p>Cloud Codes' GPU explainer made the single most actionable hardware point of the week: to generate one token, the GPU reads the entire model (say, 16GB of weights) from memory up to 100 times per second, and the math cores sit idle waiting on memory bandwidth. On the same card, Qwen 3.8 27B ran 78 tokens/s on llama.cpp but 144 tokens/s with multi-token prediction — a near-free speedup if your runtime supports it. And on the official llama.cpp 56-GPU ranking, a 2018 RTX 2080 Ti writes 107.5 tok/s while the 2025 RTX 5060 Ti manages only 90.9. Memory bus width beats "AI TOPS" for LLM serving. (<a href="https://www.youtube.com/watch?v=Qw82PnNch58">Cloud Codes GPU video</a>, <a href="https://www.youtube.com/watch?v=BxAMQB1_GSc">budget GPU video</a>)</p>
+<h3 id="frontier-claims-and-rumor-mill">Frontier Claims and Rumor Mill</h3>
+<h4 id="reported-math-breakthroughs">Reported Math Breakthroughs</h4>
+<p>The Riemann Hypothesis story (see Breaking News) is the week's biggest claim, but the associated workflow is the durable takeaway: model drafts, theorem prover verifies, human closes the loop. The same pattern appears in an Anthropic/Hexagon Math paper on black-hole physics (<a href="https://www.anthropic.com/research/claude-black-hole-physics">Anthropic research page</a>, <a href="https://hexagonmath.org/2611.00175v1">preprint</a>). Whether either result survives scrutiny, "draft then verify" is a blueprint for agent engineering, not just math. (<a href="https://www.youtube.com/watch?v=u5aACewFWaw">AI Revolution</a>, <a href="https://www.youtube.com/watch?v=1jPdehG3Hms">Two Minute Papers</a>)</p>
+<h4 id="opus-56-gemini-4-neon-and-the-leak-tier">Opus 5.6, Gemini 4 Neon, and the Leak-Tier</h4>
+<p>Users reportedly accessed an unreleased Claude Opus 5.6 inside Claude Code, with rumors of a 90% SWE-bench score at 20% lower prices (<a href="https://www.youtube.com/watch?v=64hGi-04Mx8">AI Revolution</a>). DeepMind-hosted <code>gemini_4_neon_safety_report.pdf</code> suggests Gemini 4 Neon may be real (<a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf">PDF</a>, <a href="https://www.youtube.com/watch?v=u6UYsl-KEoc">Two Minute Papers</a>). And the rumor mill adds Gemini 5, GPT-7 Bel, and a 3T-parameter GLM in December (<a href="https://www.youtube.com/watch?v=goaRfJNvENM">AI Revolution</a>). None of this is verified — but the recurring pattern of people discovering unreleased models via agent tools is itself a signal about how the frontier ecosystem works now.</p>
+<h3 id="agent-engineering-evals-harness-and-cost">Agent Engineering: Evals, Harness, and Cost</h3>
+<h4 id="evaluate-end-to-end-not-tool-choice-alone">Evaluate End-to-End, Not Tool Choice Alone</h4>
+<p>Cloud Codes covered a TypeSafe model ("Jev") marketed as up to 100x faster/cheaper for routine decision turns. It had 92.2% tool-choice accuracy — but completed only 69.5% of whole agent tasks in the cited paper. One wrong tool choice early in an episode poisons the run, so cheaper turns still mean more failed episodes and higher total cost. (<a href="https://www.youtube.com/watch?v=LVWD7qYNf-A">Cloud Codes video</a>) If you're building agents that decide whether to execute SQL, shell commands, or other high-risk actions, the <a href="https://github.com/hustcsking/ibbd-benchmark">ibbd-benchmark</a> is a good add to your eval stack.</p>
+<h4 id="harness-improvement-can-outweigh-model-upgrades">Harness Improvement Can Outweigh Model Upgrades</h4>
+<p>A recurring theme across three videos this week: "improving the harness can raise performance without updating model weights" — from a November 13 preprint on recursive self-improvement via a Self-Improvement Memory (<a href="https://www.youtube.com/watch?v=fKgwmagOXUg">Cloud Codes</a>, <a href="https://www.youtube.com/watch?v=YOsQULgqgNA">AI Search</a>). Simon Willison's AI Engineer Code Summit keynote makes the same argument at a broader level: coding agents and LLM capabilities have crossed three inflection points in the past year, and deciding when to upgrade the model vs. improve the agent harness is now the core engineering judgment. (<a href="https://simonwillison.net/2026/Nov/24/llm-inflection-points/">Keynote summary</a>, <a href="https://www.youtube.com/watch?v=9RKrSF9d2SE">video</a>)</p>
+<h4 id="formal-verification-as-an-eval-category">Formal Verification as an Eval Category</h4>
+<p>The Lean/Mathlib certification of the reported Riemann work is a reminder that formal-math tasks are one of the few benchmarks where a checker, not an LLM judge, decides correctness. Adding Lean-style formalization tasks to your evals is a cheap way to detect real reasoning gains — and a good hedge against benchmark cramming. (<a href="https://www.youtube.com/watch?v=u5aACewFWaw">AI Revolution</a>, <a href="https://www.youtube.com/watch?v=lCe7tqNcLeE">Your AI Guy</a>)</p>
+<hr />
+<h2 id="repo-roundup">Repo Roundup</h2>
+<h3 id="snowflake_1">Snowflake</h3>
+<ul>
+<li><strong><a href="https://github.com/sidbhaumik/lakefreight">lakefreight</a></strong> — bulk-move warehouse tables into open lakehouse files (Snowflake → S3 Parquet) for cheaper object storage.</li>
+<li><strong><a href="https://github.com/addyclement/genai-powered-intent-detection">genai-powered-intent-detection</a></strong> — classify contact-center transcripts with Cortex AI_COMPLETE, with governance via roles/tags/masking.</li>
+<li><strong><a href="https://github.com/Prafulla-Rajput/snowflake-hotel-booking-data-engineering">snowflake-hotel-booking-data-engineering</a></strong> — end-to-end Bronze-Silver-Gold Snowflake pipeline skeleton.</li>
+<li><strong><a href="https://github.com/Abhishekjha66/Snowflake-Medallion-ETL-Pipeline">Snowflake-Medallion-ETL-Pipeline</a></strong> — SQL-only medallion pipeline with scheduled tasks.</li>
+<li><strong><a href="https://github.com/ATP524/snowflake-unstructured-data-day-1-lab-anna">snowflake-unstructured-data-day-1-lab-anna</a></strong> — hands-on lab for document/image ingestion patterns.</li>
+</ul>
+<h3 id="dbt_1">dbt</h3>
+<ul>
+<li><strong><a href="https://github.com/ranajahanzaib/railway-intel">railway-intel</a></strong> — DuckDB + dbt + FastAPI + Next.js reference stack for reliability analytics.</li>
+<li><strong><a href="https://github.com/HirofumiTsuda/dbt-macro-test">dbt-macro-test</a></strong> — unit tests for dbt macros using dbt's native test framework.</li>
+<li><strong><a href="https://github.com/santoshjammi29/dbt-handbook">dbt-handbook</a></strong> — production dbt architectures, runbooks, and interview prep.</li>
+<li><strong><a href="https://github.com/Lismo77/lichess-dbt-pipeline">lichess-dbt-pipeline</a></strong> — minimal ELT + dbt tests + GitHub Actions CI template.</li>
+<li><strong><a href="https://github.com/mz-jy/orca-dbt">orca-dbt</a></strong> — lightweight catalog/lineage UI over a dbt project.</li>
+</ul>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong><a href="https://github.com/alesha-pro/inference-optimization-playbook">inference-optimization-playbook</a></strong> — 97 tested hypotheses for running large MoE models fast on consumer GPUs.</li>
+<li><strong><a href="https://github.com/manuelgscom/rumor-village">rumor-village</a></strong> — 100 villagers driven by a fine-tuned local LLM in real time on one GPU; great stress test for throughput and multi-agent simulation.</li>
+<li><strong><a href="https://github.com/enwove/flyx">flyx</a></strong> — zero-dependency local LLM inference engine in ~50MB with speculative decoding.</li>
+<li><strong><a href="https://github.com/Sita91/koboldcpp-1-125-suite-llm-local-portable-fr">koboldcpp-1-125-suite-llm-local-portable-fr</a></strong> — portable zero-dependency KoboldCpp runtime for Windows.</li>
+<li><strong><a href="https://github.com/Powerdaalembic/LocalAI-VRAMReadyCheck">LocalAI-VRAMReadyCheck</a></strong> — audits VRAM/CUDA/RAM before recommending GGUF models.</li>
+<li><strong><a href="https://github.com/sous-labs/songe">songe</a></strong> — training engine that uses idle local compute for fine-tuning.</li>
+<li><strong><a href="https://github.com/w01fb0ss/PiBot">PiBot</a></strong> — local-first AI agent team with multi-agent group chats, computer use, MCP, routines, and approvals.</li>
+</ul>
+<h3 id="llm-development-agents">LLM Development &amp; Agents</h3>
+<ul>
+<li><strong><a href="https://github.com/w1ccc/sap-data-mcp">sap-data-mcp</a></strong> — read-only MCP servers for querying SAP S/4HANA; audited calls, credentials stay local.</li>
+<li><strong><a href="https://github.com/duzhenxun/pop-agent">pop-agent</a></strong> — local UI for watching/interrupting agent reasoning streams across Codex, Claude Code, OpenCode, and more.</li>
+<li><strong><a href="https://github.com/heurica-labs/Anvil">Anvil</a></strong> — native macOS coding agent with diffs, checkpoints, sub-sessions, and browser/iOS Simulator tooling.</li>
+<li><strong><a href="https://github.com/0xTaoZ/onebrain">onebrain</a></strong> — multi-agent coding chat with a shared brain and 31–81% fewer tokens claimed.</li>
+<li><strong><a href="https://github.com/bcyw/ARTEX">ARTEX</a></strong> — LLM multi-agent autonomous pentest system in Go with a Next.js + SQLite UI.</li>
+<li><strong><a href="https://github.com/pierridotite/mobile-agent-testers">mobile-agent-testers</a></strong> — run 20 AI testers on 20 phones in parallel via GitHub Actions for $0.</li>
+<li><strong><a href="https://github.com/hustcsking/ibbd-benchmark">ibbd-benchmark</a></strong> — evaluate query-conditioned execution risk in LLM agents.</li>
+</ul>
+<h3 id="trending-also-worth-scanning">Trending / Also Worth Scanning</h3>
+<ul>
+<li><strong><a href="https://github.com/pugyy/dq-doctor">dq-doctor</a></strong> — data quality CLI for DuckDB/Postgres/MySQL; contract-checking in CI.</li>
+<li><strong><a href="https://github.com/oluwafaj/DataDog-observability">DataDog-observability</a></strong> — Azure monitoring integration for DataDog.</li>
+<li><strong><a href="https://github.com/BartoszKalinowski1/spark-data-observability-and-performance-framework">spark-data-observability-and-performance-framework</a></strong> — inspect non-Snowflake pipelines.</li>
+<li><strong><a href="https://github.com/VictorHxHugo/VIGIA">VIGIA</a></strong> — open-source data observability for quality monitoring and anomaly detection.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-11-28.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-11-28</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#the-week-in-brief">The Week in Brief</a></li><li><a href="#this-weeks-watchlist">This Week&#x27;s Watchlist</a></li><li><a href="#breaking-news-recap">Breaking News Recap</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#deep-dive">Deep Dive</a></li><li><a href="#repo-roundup">Repo Roundup</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
