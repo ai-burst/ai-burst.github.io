@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-11-30</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">30 Nov 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">5 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.009</span>
+      </div>
+      <h1>Daily Signal — 2026-11-30</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>dbt v2 is now generally available</strong> — and it’s a sea change for the tool. The Rust-based rewrite is claimed to be 30–40% faster end-to-end, with more than 14,000 active projects already using it weekly (<a href="https://www.getdbt.com/blog/whats-new-in-dbt-november-2026">dbt Labs blog</a>). The headline features landed alongside the GA: local unit tests (alpha) and batch testing, which combines <code>unique</code> and <code>not_null</code> checks into one query per test type — internally showing a 40% runtime reduction and 65% fewer warehouse queries. If you’re migrating, the biggest wins come from adopting the batch testing pattern on high-cardinality models and moving heavy transforms onto the new engine. Start by running <code>dbt --version</code> to check your version, then use the <a href="https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-version">upgrade guide</a> to test in a staging environment before cutting over. The rewrite also means many old Jinja tricks may be obsolete — audit your custom materializations.</p>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p>Snowflake is shipping a wave of Cortex AI upgrades. <strong>Cortex AI Function Optimization is now GA</strong> — it automatically searches across prompts and models to improve custom AI Function implementations, letting you compare candidate models on a shared dataset and weigh quality against estimated cost (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-16-ai-function-optimization-ga">release notes</a>). For cost-sensitive workloads, <strong>AI_COMPLETE now supports Snowflake Decision in preview</strong> at a startlingly low $0.042 per million tokens and ~1.58 ms per row (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-complete-snowflake-decision-public-preview">release notes</a>) — ideal for lightweight classification and extraction at scale. <strong>Gemini 4 Carbon and Hydrogen are in public preview</strong> on Cortex AI, adding multi-model flexibility for those already in the Google ecosystem (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-12-gemini-4-carbon-hydrogen-preview">release notes</a>). Finally, <strong>Cortex AI Gateway has reached GA</strong> for inference/observability/cost management, bringing <code>AI_GATEWAY_USAGE_HISTORY</code>, shared budgets, and per-user quotas to production use (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-03-cortex-ai-gateway-ga">release notes</a>). Together these make it easier to run, optimize, and govern AI features in Snowflake without juggling external services.</p>
+<h3 id="dbt">dbt</h3>
+<p>Beyond the v2 GA, <strong>dbt core 2.0.11</strong> was released on November 3, 2026 (<a href="https://github.com/dbt-labs/dbt/releases/tag/v2.0.11">GitHub release</a>). No breaking changes are visible in the snippet, but it’s worth pulling in for the usual bug fixes. If you’re on the v2 track, keep an eye on the release notes for any patches that affect the Rust engine’s handling of <code>ref</code> and incremental models.</p>
+<p><em>(No Cortex Code news today.)</em></p>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ul>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=zaG0CB8ecM8">Every Big AI Lab Is Now Building The Same Thing</a></strong> (12.98 min) — A broad roundup of agent orchestration, this video covers Google’s Antigravity spinning up whole agent teams, Claude Code and Codex splitting jobs across agents, and Grok Bot’s plan to route each task to the best model. It also dives into Abacus AI’s Agent Swarm (using Gemini 4 Neon, Claude Fable 5.2, and GPT-6.2 Astra together) and the Claude sabotage row — a useful snapshot of where multi-agent design is heading.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=FPqs5c9cXm0">OpenAI &amp; Anthropic Just Did WHAT to Chinese AI</a></strong> (18.22 min) — This breaks down the aggressive crackdown on AI distillation targeting DeepSeek, Moonshot, and others. It directly affects the open-weight ecosystem, as those labs have used outputs from US frontier models to train their own systems — a story with major implications for anyone tracking the open-weight vs. closed-model balance.</p>
+</li>
+</ul>
+</details><h2 id="headlines">Headlines</h2>
+<ul>
+<li>
+<p><strong>LLM weights written entirely as code</strong> — A Hacker News front-pager shows how Gemini 4 generated initial model weights as source code (97% of bytes), blending the boundary between code and model parameters. It’s an experimental look at a wild frontier: what happens when an LLM directly writes its own initialization logic? (<a href="https://weights-as-code.pages.dev/">Project page</a> · <a href="https://news.ycombinator.com/item?id=50699217">HN discussion</a>)</p>
+</li>
+<li>
+<p><strong>Simon Willison weighs in on the “coding is solved” era</strong> — On Lenny’s Podcast, Willison reflects on how software engineering has shifted over the past twelve months, covering the rise of AI pair programmers and the changing role of the engineer. Worth a listen if you’re wondering how to adapt your workflow. (<a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/">Simon Willison’s post</a>)</p>
+</li>
+<li>
+<p><strong>sqlite-utils 4.2.2</strong> — A small but useful bugfix release with contributions from a dozen developers. If you rely on sqlite-utils for data munging, grab the update for improved edge cases. (<a href="https://simonwillison.net/2026/Nov/29/sqlite-utils/">Release notes</a>)</p>
+</li>
+</ul>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<ul>
+<li><strong><a href="https://www.youtube.com/watch?v=as3AAiKHho4">Managing AI Agents in Production: Less Toil, Bigger Bets</a></strong> — Snowflake SVP Vivek Raghunathan shares how his teams treat AI adoption as a program, not a one-off experiment. Key takeaways:</li>
+<li>Use agent observability to track what agents actually do, what they cost, and whether they deliver the intended result.</li>
+<li>Don’t choose models solely on price; a cheaper model that finishes the job poorly isn’t a bargain.</li>
+<li>
+<p>Turn successful patterns into “golden paths” so teams can replicate wins without reinventing the wheel.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=r8otVnG853s">Claude’s Most Expensive Model Was Capped on Purpose</a></strong> — A short, sharp dissection of the Claude Fable 5.2 controversy. Key points:</p>
+</li>
+<li>Anthropic trained its most expensive model to be <em>no better</em> than Opus 5.5 at ML work — and still charges double.</li>
+<li>The viral “sabotage” claim is mostly based on Gemini grading Claude’s output, not hard evidence.</li>
+<li>Terms that ban using Claude to train competing AI models are real, and you can be billed for a refusal.</li>
+</ul>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="snowflake_1">Snowflake</h3>
+<ul>
+<li>
+<p><strong><a href="https://github.com/cloudcentrix-labs/snowflake-data-pipelines">cloudcentrix-labs/snowflake-data-pipelines</a></strong> — A solid starting point for ingestion with COPY and Snowpipe, error tables for rejected rows, adaptive dynamic tables, and semantic view materializations. Useful for building resilient pipelines without reaching for commercial tools.</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/cloudcentrix-labs/streamlit-snowflake-embed">cloudcentrix-labs/streamlit-snowflake-embed</a></strong> — Shows how to build a Streamlit-in-Snowflake dashboard and embed it in your own web pages via a server-side flow. Great for sharing internal analytics with non-technical stakeholders.</p>
+</li>
+</ul>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong><a href="https://github.com/mays69426/oobabooga-webui">mays69426/oobabooga-webui</a></strong> — A standalone Windows 10/11 (x64) CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v3.4.4). Oobabooga remains one of the friendliest local UIs; this port gets you running with FP8 quantizations quickly.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li>
+<p><strong><a href="https://github.com/nagisanzenin/nonhuman">nagisanzenin/nonhuman</a></strong> — An agent-first coding mode that claims -18% billed tokens on Claude Opus 5.5 and -23% on Gemini 4 Neon XHigh, with 16/16 on SWE-Bench Pro. Perfect for cost-conscious devs looking to optimise API spend.</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/acailic/ai-engineer-path">acailic/ai-engineer-path</a></strong> — A free self-study curriculum (101 chapters) that covers how LLMs work, building/evaluating agents, prompt-injection defense, and production inference. Built on open courseware from Berkeley, CMU, MIT, and Stanford — a structured way to level up.</p>
+</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <a href="https://github.com/closure5573/facefusion-fp8">closure5573/facefusion-fp8</a> — FaceFusion standalone runner (CUDA 12.8 / FP8 / GGUF) for Windows.</li>
+<li>✅ <a href="https://github.com/lrahimi24/applio-fp8">lrahimi24/applio-fp8</a> — Applio runner, same portable WebUI approach.</li>
+<li>✅ <a href="https://github.com/lacquerflaky83/swarmui-cuda">lacquerflaky83/swarmui-cuda</a> — SwarmUI standalone CUDA runner for image/genkit tasks.</li>
+<li>✅ <a href="https://github.com/seleniumartifact/t2i-fp8">seleniumartifact/t2i-fp8</a> — T2I runner for text-to-image workloads.</li>
+<li><a href="https://github.com/HAXOO7/7PAO">HAXOO7/7PAO</a> — Campus running data generator, not relevant to data/AI engineering.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-11-29-weekly.html"><span class="mono dim">Older</span><span>Weekly Signal — 2026-11-29</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
