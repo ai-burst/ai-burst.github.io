@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-03</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">03 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">6 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.010</span>
+      </div>
+      <h1>Daily Signal — 2026-12-03</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>Amazon drops Ergo, its first internally built open-weight model — and it runs on your own infra.</strong> (<sup class="cite"><a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">2</a></sup>, <sup class="cite"><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">3</a></sup>) Amazon has re-entered the LLM race with Ergo, its first homegrown open-weight model. The big deal for us: it's designed to run on customer infrastructure (not just Bedrock), and it's already served through standard tooling like vLLM (<sup class="cite"><a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">2</a></sup>). The framing from coverage is that Ergo is aimed at protecting "enterprise exhaust" — i.e., keeping proprietary data in your own VPC while still getting frontier-ish capability (<sup class="cite"><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">3</a></sup>). A release tracker also lists Ergo among several Dec. 1 open-weight drops, alongside DR Tulu 2 4B, InfiX-V1-base, Sing VL S1 27B, and T-Decision-1 0.8B (<sup class="cite"><a href="https://www.llm-releases.com/open-weight-models">12</a></sup>).</p>
+<p><strong>How to make the most of it:</strong></p>
+<ul>
+<li><strong>Spin it up on vLLM locally</strong> — since Ergo is first-class in vLLM (<sup class="cite"><a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">2</a></sup>), benchmark it against Qwen and GLM variants on your own eval set before committing to a Bedrock dependency.</li>
+<li><strong>Use it for data-local workloads</strong> — the whole pitch is keeping sensitive data on-prem, so test it against your Snowflake/dbt pipelines where data can't leave your account (see Work Watch below for the GLM 5.4 alternative in-cortex).</li>
+<li><strong>Track the variant sizes</strong> — with a 0.8B model dropping same-day (<sup class="cite"><a href="https://www.llm-releases.com/open-weight-models">12</a></sup>), there's likely a quantization-friendly small tier worth testing on an RTX-class card or Apple Silicon for agent sidekicks.</li>
+</ul>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<ul>
+<li>
+<p><strong>Snowflake Interactive Analytics is here — sub-second at massive concurrency, no data export.</strong> Two new videos from Snowflake Developers walk through the pitch: dynamic pricing for retailers, up-to-the-second visibility for finance, without bolting on a separate serving engine (<a href="https://www.youtube.com/watch?v=zaqreJBx1R8">zaqreJBx1R8</a>, <a href="https://www.youtube.com/watch?v=nh5lmXR0PPI">nh5lmXR0PPI</a>). That's the classic "we don't want to export to Redis/DynamoDB" use case — worth a watch if you've been fighting latency on your semantic layer.</p>
+</li>
+<li>
+<p><strong>Snowflake adds free-threaded Python 3.14t (Public Preview).</strong> The GIL-free runtime is now available for Python UDFs, UDTFs, UDAFs, and stored procedures (<a href="https://medium.com/snowflake/python-without-the-gil-snowflake-supports-free-threaded-python-3-14t-public-preview-405503ebe130?source=rss----34b6daafc07---4">Medium</a>). If you've got CPU-bound Python transforms, this is the fix — no more serializing through the GIL inside your warehouse.</p>
+</li>
+<li>
+<p><strong>GLM 5.4 lands in Cortex Inference (Public Preview).</strong> Snowflake's release notes now list <code>glm-5.4</code> as available in Cortex Inference (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-glm-5-4-preview">1</a></sup>). That gives you a second serious open-weights family callable natively inside your account — helpful if you want frontier-adjacent quality without adding another vendor key.</p>
+</li>
+<li>
+<p><strong>Snowflake × AWS: "connected foundation for the agentic enterprise."</strong> New partner milestones, open data interoperability, and Cortex AI integrations announced at AWS re:Invent 2026 (<a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-aws-reinvent-2026-agentic-enterprise">Snowflake blog</a>). With OpenAI also all over re:Invent this week, expect agents talking to Snowflake via Cortex to be the theme of the quarter.</p>
+</li>
+</ul>
+<h3 id="dbt">dbt</h3>
+<ul>
+<li><strong>dbt v1.12.8 — schema-validation fixes that will save you a CI headache.</strong> The patch recognizes Databricks <code>merge_actions_explicit</code>, <code>row_filter</code>, and <code>persist_constraints</code>; plus BigQuery <code>enable_change_history</code>, Snowflake snapshot <code>table_format</code>/<code>iceberg_version</code>, function hooks, and saved-query export database configs in JSON schema validation (<a href="https://github.com/dbt-labs/dbt/releases/tag/v1.12.8">v1.12.8 release</a>). If you've had false-negative validation errors on Databricks merges or Snowflake iceberg snapshots, this release is for you.</li>
+</ul>
+<h3 id="cortex-code">Cortex Code</h3>
+<ul>
+<li><strong>Get Started with CoCo in VS Code — building a data quality monitor end-to-end.</strong> Gilberto Hernandez from Snowflake walks through installing the CoCo extension in VS Code/Cursor and building a working data quality monitor. CoCo runs inside the Snowflake extension, so it sees your files, your errors, and your Snowflake objects directly (<a href="https://www.youtube.com/watch?v=Iv_lGrQWFVk">video walkthrough</a>, <a href="https://www.snowflake.com/en/developers/guides/get-started-coco-vscode-extension/">written guide</a>). This is the most concrete CoCo demo I've seen — goes beyond "it writes SQL" into "it iterates against your actual error grid."</li>
+</ul>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong>GitHub Trending monthly #13 (2026.11)</strong> — <a href="https://www.youtube.com/watch?v=L5yuFZNE1aU">L5yuFZNE1aU</a> — 15 min. The broad monthly roundup you asked for: 35 projects devs kept coming back to in November, including kiri, rust-anything, and phonebox. One sitting, full pulse of the ecosystem.</p>
+</li>
+<li>
+<p><strong>Everyone Says Ditch Ollama. The Benchmarks Say No</strong> — <a href="https://www.youtube.com/watch?v=oetxDDVmuCo">oetxDDVmuCo</a> — 11 min. Directly relevant to your local-LLM stack: default Ollama hits 76.2 tok/s on Qwen 3.8 27B vs llama.cpp's 49.5 and vLLM's 54.3 on an RTX 4090. Counter-intuitive, and it explains the three walls where Ollama still loses.</p>
+</li>
+<li>
+<p><strong>Run This New Claude Level FREE Unlimited AI On Your Laptop (3-Step Setup)</strong> — <a href="https://www.youtube.com/watch?v=Uc2TGLmywJo">Uc2TGLmywJo</a> — 14 min. The clickbait title hides an actually useful local-setup walkthrough for a next-gen-class model on your own hardware. Useful for verification of the "free unlimited" claims that keep flooding the local-LLM space.</p>
+</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<ul>
+<li>
+<p><strong>SubQSavant: a 4M context-window LLM.</strong> A new model claiming a 4M context window is on Hacker News with 54 points (<a href="https://news.ycombinator.com/item?id=50731233">HN discussion</a>, <a href="https://subq.ai/">site</a>). Long-context is where the open-weight race is heating up — worth checking how the effective retrieval holds at that size, since raw context length is cheap and useful recall isn't.</p>
+</li>
+<li>
+<p><strong>Cloudflare CEO: "It is urgent to move encrypted systems to post-quantum (post-AI) standards."</strong> Matthew Prince says he was briefed on something big and can't share details yet (<a href="https://simonwillison.net/2026/Dec/3/matthew-prince/">Simon Willison quoting Prince</a>). For anyone moving data between Snowflake, dbt, and LLM endpoints, this is a nudge to check TLS/cert posture now — flagged as high-signal but unverified in substance.</p>
+</li>
+<li>
+<p><strong>Datasette Charts — Advent Day 2.</strong> A brand-new plugin that auto-suggests charts based on data shape (line charts, calendar heatmaps, box charts) with a demo using iNaturalist data (<a href="https://simonwillison.net/2026/Dec/2/datasette-charts/">Simon Willison</a>). A handy lightweight alternative to spinning up a BI tool for ad-hoc exploration.</p>
+</li>
+<li>
+<p><strong>datasette 1.0a47.</strong> Improves how many-to-one rows render (now consistent with many-to-many) and lets you mix relationship and regular columns in table column ordering (<a href="https://simonwillison.net/2026/Dec/2/datasette/">release notes</a>). A quality-of-life bump for anyone using Datasette as a quick analytics surface.</p>
+</li>
+</ul>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<ul>
+<li><strong>Building Pico Cam with Codex</strong> (<a href="https://www.youtube.com/watch?v=RF7Tv4AF4tU">RF7Tv4AF4tU</a>, OpenAI, 11 min) — A developer shows building a selfie app where Codex did the audio work: recorded a comb sweep, then had Codex pick out clicks and vary pitch. Key takeaways:</li>
+<li>Codex is now being used for <em>procedural audio</em> generation, not just codegen — the agent selects and transforms raw samples.</li>
+<li>The demo pattern of "record physical source → let agent slice and pitch-shift" is an under-explored prompt pattern for creative dev.</li>
+<li>
+<p>It's an OpenAI-produced testimonial, so treat the ease-of-use claims skeptically.</p>
+</li>
+<li>
+<p><strong>AI Just Invented a New Kind of Math... OpenAI's Secret Model Is Behind It</strong> (<a href="https://www.youtube.com/watch?v=P2bQKM_7Fe8">P2bQKM_7Fe8</a>, AI Revolution, 15 min) — An unreleased OpenAI model wrote an 86-page theory giving tensors a geometry, applied to six famous problems (sunflowers, FFT, matrix multiplication). Key takeaways:</p>
+</li>
+<li>Stanford's Jared Duker Lichtman calls it possibly the first AI theory built "outside math's convex hull" — i.e., genuinely novel reasoning, not regurgitation.</li>
+<li>The paper also credits Claude, and mathematician David Bryant alleges it repeats published Diversity Theory results without citation — so verify provenance before citing.</li>
+<li>
+<p>Strong "leak/unreleased model" energy; treat the specific claims as unverified but directionally important for agentic research workflows.</p>
+</li>
+<li>
+<p><strong>DeepMind Just Showed Us What AI Was Made For — WeatherNext 3</strong> (<a href="https://www.youtube.com/watch?v=qDpU-JsDfz4">qDpU-JsDfz4</a>, Two Minute Papers, 7 min) — DeepMind's WeatherNext 3 paper is showcased. Key takeaways:</p>
+</li>
+<li>The argument is that AI's real payoff is in physical simulation (weather), not text — a useful counter-narrative to the LLM hype.</li>
+<li>Good background context if you're eval-ing model capabilities beyond NLP.</li>
+</ul>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="dbt_1">dbt</h3>
+<ul>
+<li><strong><a href="https://github.com/Somaraju080102/dbt-practice">Somaraju080102/dbt-practice</a></strong> — A Java dev's first steps into dbt: SELECTs, refs, and tests that "fail loudly." Useful as a beginner artifact to see how someone structures a learning path through refs and testing.</li>
+<li><strong><a href="https://github.com/cloudcentrix-labs/dbt-snowflake-slim-ci">cloudcentrix-labs/dbt-snowflake-slim-ci</a></strong> — A layered dbt project with working Slim CI on DuckDB plus a template for Snowflake. If you've been fighting Slim CI config on Snowflake, this is a concrete reference implementation.</li>
+<li><strong><a href="https://github.com/maoudiarra/snowflake-dbt-pipeline">maoudiarra/snowflake-dbt-pipeline</a></strong> — Bronze/Silver/Gold pipeline with Snowflake and dbt. A compact reference for the medallion architecture if you're standardizing your warehouse layering.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong><a href="https://github.com/happycloudwtf/blueprint-skills">happycloudwtf/blueprint-skills</a></strong> — A collection of portable Agent Skills for architecture, features, APIs, data, security, documentation, roadmaps, observability, Git. Each installs independently — a good pattern reference for structuring your own agent skill library.</li>
+<li><strong><a href="https://github.com/cankatdev/incidentlens">cankatdev/incidentlens</a></strong> — An interactive cloud incident simulator visualizing service dependencies, failure propagation, and root causes (simulated data). Useful for testing LLM-based incident-analysis agents against a controlled failure space.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <strong><a href="https://github.com/LibreChat-AI/LibreChat">LibreChat-AI/LibreChat</a></strong> (47.8k★) — The self-hosted AI platform aggregating OpenAI, Claude, Gemini, DeepSeek, and local models, with agents, MCP, skills, and multi-user access. Directly relevant to your local/open-weight interest: one interface to route across local and hosted models.</li>
+<li><strong>Somaraju080102/dbt-practice</strong> (1★) — covered above under dbt.</li>
+<li><strong>cloudcentrix-labs/dbt-snowflake-slim-ci</strong> (1★) — covered above under dbt.</li>
+<li><strong>maoudiarra/snowflake-dbt-pipeline</strong> (1★) — covered above under dbt.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-02.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-02</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
