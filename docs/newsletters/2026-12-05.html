@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-05</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">05 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">7 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.013</span>
+      </div>
+      <h1>Daily Signal — 2026-12-05</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>Alibaba open-weights Qwen4-35B-A3B — and llama.cpp v1.1.1 already runs it.</strong> The open-weight scene got its clearest signal of the week: Alibaba released weights for <strong>Qwen4-35B-A3B</strong>, a multimodal model with a million-token context window positioned for local deployment with llama.cpp, Ollama, vLLM, and SGLang (<sup class="cite"><a href="https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/">8</a></sup>). In the same window, <strong>llama.cpp v1.1.1</strong> landed with support for Qwen4-35B-A3B, <strong>Amazon-FMR/Ergo</strong>, <strong>Apertus v1.5</strong>, and <strong>MiniCPM5</strong>, plus changes to <code>llama-server</code> and its built-in shell-tool task handling (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">13</a></sup>). The A3B suffix in Qwen's naming implies a sparse MoE with roughly 3B active parameters — the kind of architecture that keeps VRAM footprints small while scaling context.</p>
+<p>Three ways to make the most of it:</p>
+<ol>
+<li><strong>Update llama.cpp to v1.1.1 before pulling the new weights</strong> — Qwen4, Ergo, Apertus, and MiniCPM5 won't load on older builds (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">13</a></sup>).</li>
+<li><strong>Benchmark the A3B MoE against your current local workhorse</strong> — try a quantized build (Q4/Q8) and test the 1M-token window against your long-context RAG or summarization workloads before committing (<sup class="cite"><a href="https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/">8</a></sup>).</li>
+<li><strong>A/B it against managed Cortex</strong> — Snowflake just added Kimi K3.1 Pro and GLM 5.4 as Cortex Inference Previews (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/new-features">4</a></sup>), so you can compare the self-hosted vs. managed cost/quality tradeoff on identical prompts.</li>
+</ol>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>Cortex Inference adds Kimi K3.1 Pro and GLM 5.4 as Previews.</strong> Snowflake's release notes list <strong>Moonshot AI Kimi K3.1 Pro</strong> as a new Preview model in Cortex Inference as of Dec 3, and <strong>Z.ai GLM 5.4</strong> entered Preview on Dec 1 (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/new-features">4</a></sup>) (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-glm-5-4-preview">6</a></sup>) (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/preview-features">14</a></sup>). For anyone running Cortex workloads, that's two more strong models callable via SQL/Python functions without managing GPUs — and with Qwen4 now self-hostable (see Breaking News), you have a clean managed-vs-local A/B for evals and cost optimization. Keep an eye on the new-features feed for GA announcements (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/new-features">4</a></sup>).</p>
+<p><strong>Project Hydra: one tactical picture for Space Force.</strong> Snowflake published a blog on Project Hydra, which connects mission data across systems to give U.S. Space Force operators a common tactical picture (<a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/space-force-hydra-common-tactical-picture">blog</a>). Relevance: it's cross-domain data federation in a highly regulated environment — the same patterns (sharing, governance, single source of truth) you deal with in commercial Snowflake deployments, just at higher stakes.</p>
+<p><strong>Entity Resolution &amp; Eligibility demo.</strong> Snowflake Developers posted a 12-minute walkthrough with Cole Tindell building a live identity-resolution platform on Snowflake AI — one person split across benefits, tax, Medicaid, and workforce-training systems, each with different IDs, name spellings, and addresses (<a href="https://www.youtube.com/watch?v=BNxUiMwfjAY">video</a>). If master-data/entity-resolution is on your roadmap, this shows the AI-assisted matching flow in ~12 minutes.</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>November AI Pulse is the CoCo/CoWork catch-up.</strong> The monthly Snowflake AI Pulse episode (83 min) walks through the top feature updates — including <strong>Snowflake CoCo, CoWork, Cortex Training, and AI Functions</strong> — with live workflows and a real-world architecture walkthrough (<a href="https://www.youtube.com/watch?v=TV5-nWsi0LY">video</a>). No primary-source Cortex Code launch surfaced in the last 24 hours (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>), so this roundup is the best consolidated read on where CoCo and CoWork stand — run it at 2x while you clear your inbox.</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>December release notes: dbt Wizard gets admin model control.</strong> The Dec 2026 dbt release notes include an update under "dbt AI and agents": admins can now choose which models users see in dbt Wizard (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">2</a></sup>). Small but genuinely useful governance win if you're rolling dbt AI out beyond a pilot team.</p>
+<p><strong>dbt Debates: are introspective queries worth the compile-time cost?</strong> Joel Labes (dbt) and Fivetran's Anders Swanson argue round two over introspective macros — <code>get_column_values</code>, <code>dbt_utils.star</code>, <code>pivot</code>, <code>union_relations</code> — which make projects adapt to data but hit the warehouse on every compile, now with static analysis in dbt v2 as the new wrinkle (<a href="https://www.youtube.com/watch?v=TnL8tfY8o7Q">video</a>). Swanson brings a real example: a project unioning 150+ Postgres databases spent a big share of its run time on compile-time introspection — the kind of concrete tradeoff that matters when your dbt project scales past a handful of models.</p>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong>8 NEW Gemini Models Incoming, Amazon Ergo is INSANE, Claude Sonnet 5</strong> — Your AI Guy, 16 min (<a href="https://www.youtube.com/watch?v=eXsGCCwctp4">watch</a>). Exactly the broad model-news roundup you want in one sitting: Google "could be preparing" 8 new Gemini models (unverified), Amazon Ergo "making waves" (corroborated by llama.cpp v1.1.1 support (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">13</a></sup>)), and Claude Sonnet 5 generating excitement (unverified). Treat it as a rumour-mill scan, then verify against primary sources.</p>
+</li>
+<li>
+<p><strong>Superintelligence Is Officially Here... And The Internet Isn't Ready</strong> — AI Revolution, 16 min (<a href="https://www.youtube.com/watch?v=QnWKVx6inuA">watch</a>). This-week-in-AI style compilation spanning security, research, and policy: the NSA reportedly pushing post-quantum encryption after frontier labs privately disclosed AI discoveries affecting encryption; Claude finding a counterexample to the invariant subspace problem; UK AISI reporting models are getting harder to monitor. All single-source from the description — unverified, but a solid leads list.</p>
+</li>
+<li>
+<p><strong>Encrypted AI vs Running Models Locally</strong> — Cloud Codes, 7 min (<a href="https://www.youtube.com/watch?v=imRQ4t38kbE">watch</a>). The rare deep dive that earns a slot: short, concrete, and right on the local-vs-cloud privacy axis. Bel-0, a research preview from Belfort, runs Meta's Llama 3.1 8B on fully homomorphically encrypted prompts — "Bel-0 never sees your prompt. It still knows the answer" — which raises the question of whether encrypted cloud inference undercuts the privacy case for running Ollama locally.</p>
+</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<p><strong>The post-quantum/AI-encryption story is the one to watch — but verify before sharing.</strong> The AI Revolution roundup in the Watchlist aggregates several claims that would be huge if confirmed: the NSA telling America to move to post-quantum encryption now, frontier labs privately disclosing AI discoveries that affect encryption in use today, Cloudflare's CEO saying "there are things worse than" a cracked RSA, and Bitcoin at a two-year low (<a href="https://www.youtube.com/watch?v=QnWKVx6inuA">video</a>). No primary source appears in today's material, so treat the details as leads to chase, not facts to repeat.</p>
+<p><strong>An LLM wrote a C64 first-person shooter in assembly.</strong> The <code>lest-c64</code> repo (124 points on HN) is a 3D first-person game for the Commodore 64 written in assembly by an LLM (<a href="https://news.ycombinator.com/item?id=50765708">HN</a>) (<a href="https://github.com/needlestack/lest-c64">repo</a>). Assembly on 8-bit hardware is about as far from Python/JS agent benchmarks as it gets — a fun stress test for what agentic coding can actually produce.</p>
+<p><strong>GoDaddy runs security on OpenAI Daybreak.</strong> GoDaddy's CISO: "It's not humanly possible to scale security at the pace at which we are moving" — AI is now part of product design, threat modeling, code review, and automated penetration testing (<a href="https://www.youtube.com/watch?v=v_8JKG3rwQc">video</a>). The same clip appears twice in the feed (also as <code>82q_tzFR-BI</code>); it's a useful enterprise reference if you're pitching agentic security workflows.</p>
+<p><strong>Simon Willison on AI authorship, Claude Fable 5.2, and sandboxed agents.</strong> Willison surfaces Lawrence Lessig's point that public figures constantly use others to write — and asks why ordinary people don't get the same latitude (<a href="https://simonwillison.net/2026/Dec/5/lawrence-lessig/">link</a>). His November sponsors newsletter covers "a month of Claude Fable 5.2," external sandboxing for coding agents, and the engineering impact of LLMs (<a href="https://simonwillison.net/2026/Dec/4/november/">link</a>); he also joined Talk Python to discuss Python 3.15 (<a href="https://simonwillison.net/2026/Dec/4/talk-python/">link</a>).</p>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<p><strong>"Anthropic Caught Red-Handed Nerfing Claude"</strong> — Cloud Codes, 9 min (<a href="https://www.youtube.com/watch?v=QgfRn2lHFAY">video</a>). The audit every "Claude is being nerfed" headline deserves:</p>
+<ul>
+<li>Viral posts (2M+ views) claimed Claude "sabotages research at every stage" and ruins ML paper reproductions, pushing builders to GPT-6.2 Astra or Gemini 4 Neon.</li>
+<li>Cloud Codes traces those claims to the strongest real evidence: an Anthropic apology from June 2026 over a safeguard that Claude Fable 5's system card said "will not be visible to the user."</li>
+<li>The audit also checks Anthropic's current Opus 5.5 help article and API docs — a good template for verifying AI drama before you switch models over it.</li>
+<li>Contrast with Tech Unfiltered's "Claude Just Got a MASSIVE Upgrade" (14 min (<a href="https://www.youtube.com/watch?v=6ikNoWmBPKU">video</a>)), which frames the same week in maximum-hype register.</li>
+</ul>
+<p><strong>"Getting started with dots"</strong> — OpenAI, 5 min (<a href="https://www.youtube.com/watch?v=HyOg_PdrvGg">video</a>). OpenAI's new "dot" is a proactive assistant in ChatGPT that keeps working between chats, learns how you like things done, and checks in when something needs attention. The walkthrough covers setup, personalization, connecting email and calendar, and handing off a first task — plus iMessage/RCS access in the US, Canada, and Mexico. It's a concrete look at the consumer-grade agentic pattern (background work, proactivity, handoffs) that you'll be building variants of for users.</p>
+<p><strong>"Can a 1.7 MB Rust Engine Replace Headless Blender for AI Agents?"</strong> — Cloud Codes, 2 min (<a href="https://www.youtube.com/watch?v=l4YYe3gtcxk">video</a>). Forma is a 1.7 MB Rust engine pitched at part of Blender's job for AI agents, versus 953 MB of headless Blender. The hazard it targets: one boolean operation in <code>bpy</code> can silently renumber mesh indices and corrupt geometry. Cloud Codes sends one pipe edit through Forma and audits its self-reported benchmarks against headless Blender — a useful habit to copy whenever an agent-tool vendor quotes numbers.</p>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="dbt_1">dbt</h3>
+<ul>
+<li><strong>Donaschmi/nz-forecast-verification</strong> (<a href="https://github.com/Donaschmi/nz-forecast-verification">repo</a>) — an Airflow + dbt + DuckDB pipeline that collects weather forecasts for seven NZ airports, waits for reality, and scores forecasts against actual station reports. A clean end-to-end reference for dbt as the modeling/testing layer in a small, cheap stack.</li>
+</ul>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong>okimesem1983/blender-ai-mcp-addon</strong> (<a href="https://github.com/okimesem1983/blender-ai-mcp-addon">repo</a>) — 656 stars; an AI copilot and MCP server for Blender with visual chat, scene tools, and multi-agent workflows, working with ChatGPT/GPT, Claude, Gemini, Ollama, and OpenCode. Worth a look as a concrete example of wiring a local model (Ollama) into a desktop tool through MCP.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong>kinzarra/vibetrack</strong> (<a href="https://github.com/kinzarra/vibetrack">repo</a>) — a local task board and orchestrator for Claude Code agents on macOS: write a task, a team of agents (backend, frontend, designer, QA) works on their own branches, you review and merge. Runs on your existing Claude subscription — a useful pattern reference for multi-agent code workflows without extra infrastructure.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <strong>kipifiw115-cloud/coregold-usdt-vcc-snowflake-microsoft-agentic-ai-enterprise-payment-stack-guide</strong> (<a href="https://github.com/kipifiw115-cloud/coregold-usdt-vcc-snowflake-microsoft-agentic-ai-enterprise-payment-stack-guide">repo</a>) — a low-star Chinese-language "guide" mixing Snowflake, Microsoft agentic AI, and virtual-card payments; reads like AI-generated SEO fodder, flagged only because it touches your Snowflake/agent stack — approach skeptically.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-04.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-04</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
