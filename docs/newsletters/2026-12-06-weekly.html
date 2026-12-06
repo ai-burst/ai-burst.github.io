@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Signal — 2026-12-06</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">06 Dec 2026</span>
+        <span class="badge badge-weekly">weekly</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">9 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.031</span>
+      </div>
+      <h1>Weekly Signal — 2026-12-06</h1>
+      <h2 id="the-week-in-brief">The Week in Brief</h2>
+<p>This week was defined by two parallel currents: the open-weight ecosystem accelerated with major new model releases and immediate tooling support, while Snowflake and dbt both pushed their platforms toward deeper operationalization of AI — governance, cost control, and production readiness. The most tangible shift came from Alibaba’s Qwen4-35B-A3B, Amazon’s Ergo, and Nvidia’s Nemotron 4, as local inference stacks like llama.cpp, vLLM, and Ollama quickly absorbed them. At the same time, Snowflake’s Cortex AI Gateway reached GA, new inference models landed in preview (Kimi K3.1 Pro, GLM 5.4, Gemini 4 Carbon/Hydrogen), and CoCo Bots/Admin previews signaled a move from "assistant in the editor" to "agent watching production." dbt delivered its v2 GA (Rust rewrite, 30–40% faster), plus incremental fixes for BigQuery metadata and admin-controlled model visibility in dbt Wizard. The broader agent-landscape story is that harnesses, observability, and governance — not just raw model quality — are becoming the differentiators.</p>
+<details class="watchlist" id="this-weeks-watchlist" open><summary>This Week's Watchlist</summary>
+<p>Every video recommended this week:</p>
+<ul>
+<li><strong><a href="https://www.youtube.com/watch?v=zaG0CB8ecM8">Every Big AI Lab Is Now Building The Same Thing</a></strong> (12.98 min) — A broad roundup of agent orchestration, this video covers Google’s Antigravity spinning up whole agent teams, Claude Code and Codex splitting jobs across agents, and Grok Bot’s plan to route each task to the best model. It also dives into Abacus AI’s Agent Swarm (using Gemini 4 Neon, Claude Fable 5.2, and GPT-6.2 Astra together) and the Claude sabotage row — a useful snapshot of where multi-agent design is heading.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=FPqs5c9cXm0">OpenAI &amp; Anthropic Just Did WHAT to Chinese AI</a></strong> (18.22 min) — This breaks down the aggressive crackdown on AI distillation targeting DeepSeek, Moonshot, and others. It directly affects the open-weight ecosystem, as those labs have used outputs from US frontier models to train their own systems — a story with major implications for anyone tracking the open-weight vs. closed-model balance.</li>
+</ul>
+</details><h2 id="breaking-news-recap">Breaking News Recap</h2>
+<ul>
+<li><strong>Qwen4-35B-A3B open weights + llama.cpp v1.1.1</strong> — Alibaba released a multimodal model with a million-token context, and llama.cpp v1.1.1 added support for it (plus Amazon-FMR/Ergo, Apertus v1.5, MiniCPM5) within the same window (<sup class="cite"><a href="https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/">8</a></sup>, <sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">13</a></sup>).</li>
+<li><strong>Snowflake Cortex AI Gateway GA</strong> — Inference routing, observability, and cost management became generally available, giving enterprises a single control plane for LLM usage (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>).</li>
+<li><strong>Amazon Ergo open-weight model</strong> — Amazon’s first homegrown open-weight model, designed for on-prem/enterprise data protection, with vLLM support on launch (<sup class="cite"><a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">2</a></sup>, <sup class="cite"><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">3</a></sup>).</li>
+<li><strong>Nvidia Nemotron 4</strong> — Announced as a new open-weight frontier family for coding and agentic workloads (<sup class="cite"><a href="https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html">1</a></sup>).</li>
+<li><strong>dbt v2 GA</strong> — The Rust rewrite became generally available, claiming 30–40% faster end-to-end runs and a new batch-testing pattern with 40% runtime reduction (<a href="https://www.getdbt.com/blog/whats-new-in-dbt-november-2026">dbt Labs blog</a>).</li>
+<li><strong>CoCo Admin in Snowsight (Preview)</strong> — Snowflake quietly listed admin surfaces for CoCo in Snowsight, a step toward governed agent operations (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">2</a></sup>).</li>
+</ul>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>Cortex Inference expands with new models.</strong> Moonshot AI Kimi K3.1 Pro entered Public Preview (Dec 3), and Z.ai GLM 5.4 followed on Dec 1 (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/new-features">4</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-glm-5-4-preview">14</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-01-glm-5-4-preview">6</a></sup>). Gemini 4 Carbon and Hydrogen also entered preview earlier, adding multi-model flexibility in the Google ecosystem (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-12-gemini-4-carbon-hydrogen-preview">release notes</a>).</p>
+<p><strong>Cortex AI Gateway GA</strong> — The gateway’s inference, observability, and cost management are now generally available, with features like <code>AI_GATEWAY_USAGE_HISTORY</code>, shared budgets, and per-user quotas (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-03-cortex-ai-gateway-ga">release notes</a>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>). This is the key enabler for enforcing a single control plane over model traffic.</p>
+<p><strong>AI Function lifecycle matures.</strong> <code>CREATE OR ALTER</code> and DCM Projects DEFINE for AI functions reached GA, making AI functions deployable, versioned artifacts suitable for CI/CD (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga">14</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/about">5</a></sup>).</p>
+<p><strong>Performance and warehouse improvements.</strong></p>
+<ul>
+<li><strong>Dynamic Tables SCD2 optimization</strong> — Incremental refresh for top-level <code>LEAD</code>/<code>LAG</code> window functions is now supported, reducing compute for slowly changing dimension pipelines (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">3</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-04-dynamic-tables-scd-type-2-lead-lag">6</a></sup>).</li>
+<li><strong>Optima Clustering automatic key selection GA</strong> — Clustering keys can now be auto-selected, removing manual tuning guesswork (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-04-optima-clustering-key-selection-ga">10</a></sup>).</li>
+<li><strong>Hybrid tables GA in all GCP commercial regions</strong> — Infrastructure expansion for multi-cloud deployments (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">3</a></sup>).</li>
+<li><strong>Postgres read replicas follow leader auth changes</strong> — Reduces drift and operational surprise (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">3</a></sup>).</li>
+</ul>
+<p><strong>New developer tooling and runtime.</strong></p>
+<ul>
+<li><strong>Snowflake CLI v3.35.0</strong> adds <code>--overrides</code> to <code>snow bundle execute</code> and JSON output for app deploy versioning (<a href="https://github.com/snowflakedb/snowflake-cli/releases/tag/v3.35.0">release notes</a>).</li>
+<li><strong>Snowpark Python 1.59.0</strong> adds change-tracking reads via <code>CHANGES</code> clause (<a href="https://github.com/snowflakedb/snowpark-python/releases/tag/v1.59.0">GitHub</a>).</li>
+<li><strong>Free-threaded Python 3.14t (Preview)</strong> — GIL-free runtime for UDFs, UDTFs, UDAFs, and stored procedures (<a href="https://medium.com/snowflake/python-without-the-gil-snowflake-supports-free-threaded-python-3-14t-public-preview-405503ebe130?source=rss----34b6daafc07---4">Medium</a>).</li>
+</ul>
+<p><strong>Cost optimization and governance patterns.</strong> The GA of AI Function Optimization automatically searches prompts/models to improve implementations (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-16-ai-function-optimization-ga">release notes</a>). Also, <code>AI_COMPLETE</code> now supports Snowflake Decision at $0.042/million tokens in preview (<a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-complete-snowflake-decision-public-preview">release notes</a>).</p>
+<p><strong>Partner/ecosystem signals.</strong> Snowflake announced new AWS and Microsoft integrations at re:Invent and Ignite, respectively (<a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-aws-reinvent-2026-agentic-enterprise">blog</a>, <a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-microsoft-ignite-2026-recap">blog</a>). A SAP zero-copy integration post and various developer demos (entity resolution, interactive analytics) also appeared.</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>dbt v2 GA is the headline.</strong> The Rust rewrite claims 30–40% faster runs, and batch testing (combining <code>unique</code> and <code>not_null</code> into one query per type) shows 40% runtime reduction and 65% fewer warehouse queries in internal tests (<a href="https://www.getdbt.com/blog/whats-new-in-dbt-november-2026">dbt Labs blog</a>). For migration, use the upgrade guide and audit custom materializations for obsolete Jinja tricks.</p>
+<p><strong>December release notes.</strong> dbt Wizard now lets admins choose which models appear for users, a governance control for AI-assisted modeling (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">2</a></sup>). Catalog now shows cross-project lineage for public models without granting access to source projects (<a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">notes</a>).</p>
+<p><strong>Patch releases.</strong></p>
+<ul>
+<li><strong>v2.0.15</strong> fixes BigQuery dataset-location metadata lookup (switching to the BigQuery API, avoiding INFORMATION_SCHEMA rate limits), improves retry handling for temporary private S3 downloads in Fusion, and broadens artifact source-account handling (<a href="https://github.com/dbt-labs/dbt/releases/tag/v2.0.15">release notes</a>).</li>
+<li><strong>v1.12.8</strong> adds schema-validation support for Databricks merge options, Snowflake snapshot configs, and more (<a href="https://github.com/dbt-labs/dbt/releases/tag/v1.12.8">v1.12.8 release</a>).</li>
+</ul>
+<p><strong>Engineering practice.</strong> The BigQuery metadata change is a reminder to audit introspective query paths; the Wizard model-visibility control is worth enabling before broad rollout. Also noted: dbt Labs’ partner series emphasizing that trust/data foundation precedes agentic success (<a href="https://www.youtube.com/watch?v=g2QOqeoHgB8">PwC via dbt Labs</a>).</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>CoCo Bots (private preview)</strong> — Always-on agents that monitor pipelines, trace failures, and propose fixes (<a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/introducing-snowflake-coco-bots">Snowflake blog</a>). This shifts CoCo from editor-autocomplete to production observer.</p>
+<p><strong>CoCo Admin in Snowsight (Preview)</strong> — Administrative surfaces for project management, audit, and usage controls appear in Snowsight (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">2</a></sup>). Check your account for availability.</p>
+<p><strong>CoCo VS Code walkthrough</strong> — A concrete end-to-end demo building a data quality monitor, showing CoCo iterating against actual errors and Snowflake objects (<a href="https://www.youtube.com/watch?v=Iv_lGrQWFVk">video</a>, <a href="https://www.snowflake.com/en/developers/guides/get-started-coco-vscode-extension/">written guide</a>).</p>
+<p><strong>November AI Pulse</strong> — The 83-min monthly episode covers CoCo, CoWork, Cortex Training, and AI Functions (<a href="https://www.youtube.com/watch?v=TV5-nWsi0LY">video</a>). Good consolidated catch-up.</p>
+<h2 id="deep-dive">Deep Dive</h2>
+<h3 id="open-weight-model-releases-local-inference">Open-Weight Model Releases &amp; Local Inference</h3>
+<h4 id="the-big-three-qwen4-ergo-nemotron">The Big Three: Qwen4, Ergo, Nemotron</h4>
+<p>This week’s open-weight landscape shifted sharply. <strong>Qwen4-35B-A3B</strong> (Alibaba) is a multimodal model with a million-token context and a sparse MoE architecture (~3B active params), immediately supported by llama.cpp v1.1.1 (<sup class="cite"><a href="https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/">8</a></sup>, <sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">13</a></sup>). It is designed as a local-first deployment target, not a future port. <strong>Amazon Ergo</strong> is Amazon’s first open-weight model, explicitly aimed at protecting "enterprise exhaust" by running in customer VPCs; vLLM support exists from day one (<sup class="cite"><a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">2</a></sup>, <sup class="cite"><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">3</a></sup>). <strong>Nvidia Nemotron 4</strong> is positioned as a frontier coding/agent model family (<sup class="cite"><a href="https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html">1</a></sup>).</p>
+<p>The pattern: these releases are optimized for context length, sparse activation, and tooling compatibility. For local teams, the relevant benchmark is not raw quality but effective tokens/sec at your quant level, context length, and batch profile (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">2</a></sup>).</p>
+<h4 id="llamacpp-v111-and-scheduler-changes">llama.cpp v1.1.1 and Scheduler Changes</h4>
+<p>llama.cpp v1.1.1 adds support for Qwen4, Ergo, clef-omni, Apertus v1.5, and MiniCPM5 MoE, plus a rework of the decision-model batch API into pool spans and attention scopes. <code>llama-server</code> now includes background tasks for the built-in shell tool and matching task-list integration in Llama Chat (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">2</a></sup>). These scheduler changes can materially alter throughput and latency under multi-request conditions — often the difference between "works in a demo" and "works in a tool server."</p>
+<h4 id="quantization-memory-and-moe-sparsity">Quantization, Memory, and MoE Sparsity</h4>
+<p>The dominant engineering lever remains quantization and MoE sparsity to collapse VRAM requirements. A striking datapoint: a 2021 ThinkPad with 15 GB RAM and no GPU ran a 21 GB Qwen 3.6-35B model on CPU via BigMoeOnEdge, leveraging MoE sparsity and careful memory mapping (<a href="https://www.youtube.com/watch?v=ugCU8bcGsZk">video</a>). When evaluating locally, compare effective performance across quant levels, real context lengths, and tool-call patterns.</p>
+<h4 id="what-to-test-this-week">What to Test This Week</h4>
+<ul>
+<li>Run Qwen4-35B-A3B with at least one quantized variant and a long-context workload (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">2</a></sup>).</li>
+<li>Benchmark Ergo against current coding/agent models on tool-use and code-edit tasks, not just chat quality (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">2</a></sup>).</li>
+<li>Re-check orchestration wrappers if you use llama.cpp under Ollama-style workflows; new model support and shell-tool changes may affect function-call handling (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">2</a></sup>).</li>
+</ul>
+<h3 id="agent-harness-platform-trends">Agent Harness &amp; Platform Trends</h3>
+<h4 id="harness-over-model">Harness Over Model</h4>
+<p>The provider news this week underscores that the differentiator is moving from bare model quality to the harness around it. OpenAI expanded Codex Cloud with browser and desktop access, letting agents build, test, and reproduce bugs in a live environment (<a href="https://www.youtube.com/watch?v=LmvFi7__9fc">OpenAI</a>). GPT-Live, OpenAI’s real-time voice agent stack, uses a sideband/backend delegation pattern so conversations continue while longer work executes (<a href="https://www.youtube.com/watch?v=87DwPZhcdTQ">Meet GPT-Live</a>). These are examples of planners, tools, observability, and human review becoming the competitive layer.</p>
+<h4 id="eval-lessons">Eval Lessons</h4>
+<p>The GPT-Live tutorial series emphasizes separating metrics for conversation quality vs. task completion, and using a Crawl/Walk/Run progression (<a href="https://www.youtube.com/watch?v=Sxn7LP2ijrg">Evaluating GPT-Live</a>). For enterprise adopters, the best prompting strategy is to test against the actual agent harness you will deploy, not a bare chat endpoint. Tools like shadow agents (running a candidate preset beside production) can de-risk changes (<a href="https://github.com/vladduucckk/shadow-agent">shadow-agent</a>).</p>
+<h4 id="enterprise-governance-security">Enterprise Governance &amp; Security</h4>
+<p>PwC’s message at dbt Labs partner series is that technology is not the hard part — business context, governance, and trusted data are (<a href="https://www.youtube.com/watch?v=g2QOqeoHgB8">PwC via dbt Labs</a>). This aligns with the move toward agent security tooling (redwitness for pentesting, AgentShield for monitoring) and schema-pruning access control (Schemagate) (<a href="https://github.com/capture0x/redwitness">redwitness</a>, <a href="https://github.com/VaasuDhawale/AgentShield">AgentShield</a>, <a href="https://github.com/Spemakqy10k/Schemagate">Schemagate</a>).</p>
+<h3 id="model-releases-comparisons">Model Releases &amp; Comparisons</h3>
+<h4 id="frontier-vs-open-weight">Frontier vs. Open-Weight</h4>
+<p>The strategic takeaway is that open weights are clustering around two poles: frontier-adjacent coding/agent models (Nemotron 4) and deployment-efficient sparse/MoE models (Qwen4, Ergo). The practical comparison is not "open vs. closed" in the abstract, but which model gives the best tool-use quality per watt, per GB, and per dollar for your workload (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">2</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-04-optima-clustering-key-selection-ga">10</a></sup>). With Snowflake adding managed options (Kimi, GLM), the managed-vs-local decision becomes a real deployment tradeoff.</p>
+<h4 id="smaller-models-hardware-barriers">Smaller Models &amp; Hardware Barriers</h4>
+<p>Tiny/mid-size GGUF releases (CCORE-Web-Coder-4B, GigaEdge-LLM 129M, OCRia-nano-1) continue to lower the barrier for CPU/RAM-constrained boxes (<sup class="cite"><a href="https://localmodelwatch.tsuchitsuchi.com/en/category/new-models/">1</a></sup>, <sup class="cite"><a href="https://ragpipe.ai/topic/models-and-llms">11</a></sup>). Even a 1.7 MB Rust engine (Forma) is pitching to replace headless Blender for agent geometry pipelines (<a href="https://www.youtube.com/watch?v=l4YYe3gtcxk">video</a>) — a reminder that size and determinism matter.</p>
+<h3 id="what-to-test-next-evaluation-priorities">What to Test Next (Evaluation Priorities)</h3>
+<ul>
+<li>Re-benchmark local inference with llama.cpp v1.1.1 on real long-context and tool-use workloads (<sup class="cite"><a href="https://github.com/ggml-org/llama.cpp/releases">2</a></sup>).</li>
+<li>Compare Cortex Kimi K3.1 Pro and GLM 5.4 against current Snowflake baselines using identical prompts and budget envelopes (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/about">5</a></sup>).</li>
+<li>If using dbt Wizard, lock down model visibility before broad rollout (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">2</a></sup>).</li>
+<li>Test whether CoCo Admin preview surfaces meet governance/audit requirements (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">2</a></sup>).</li>
+<li>Audit all introspective/metadata-heavy query paths in warehouse tools, following the dbt v2.0.15 BigQuery fix (<sup class="cite"><a href="https://github.com/dbt-labs/dbt/releases/tag/v2.0.15">8</a></sup>).</li>
+</ul>
+<h2 id="repo-roundup">Repo Roundup</h2>
+<h3 id="dbt_1">dbt</h3>
+<ul>
+<li><a href="https://github.com/dbt-labs/advent-of-dbt">advent-of-dbt</a> — 12 daily puzzles for December, a fun way to stay sharp.</li>
+<li><a href="https://github.com/Bass22/dbt-lineage-hub">dbt-lineage-hub</a> — Cross-project table lineage from manifest.json files, no warehouse access needed.</li>
+<li><a href="https://github.com/cloudcentrix-labs/dbt-snowflake-slim-ci">dbt-snowflake-slim-ci</a> — Reference Slim CI implementation for Snowflake.</li>
+<li><a href="https://github.com/yaren-atici/pln-fx-lakehouse">pln-fx-lakehouse</a> — dbt+DuckDB pipeline for exchange rates.</li>
+<li><a href="https://github.com/yaren-atici/baltic-cable-watch">baltic-cable-watch</a> — Streaming pipeline (Kafka, Spark, Delta Lake, dbt) for Baltic cable monitoring.</li>
+</ul>
+<h3 id="snowflake_1">Snowflake</h3>
+<ul>
+<li><a href="https://github.com/cloudcentrix-labs/snowflake-data-pipelines">snowflake-data-pipelines</a> — Ingestion with COPY/Snowpipe, error tables, adaptive dynamic tables.</li>
+<li><a href="https://github.com/cloudcentrix-labs/streamlit-snowflake-embed">streamlit-snowflake-embed</a> — Embed Streamlit-in-Snowflake dashboards externally.</li>
+<li><a href="https://github.com/satishkumarai/snowflake-trust-center-notifications">snowflake-trust-center-notifications</a> — Automate compliance/security alerting on Trust Center events.</li>
+</ul>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><a href="https://github.com/DicSeek/gemlatch">gemlatch</a> — Turn Gemini Web into a local coding agent or subagent for Claude Code/Cursor via MCP; free-API fallback.</li>
+<li><a href="https://github.com/Keio-CSG/tsumiki">tsumiki</a> — Research on local open-weight LLMs for analog IC layout.</li>
+<li><a href="https://github.com/gaborhood/ldsr-portable">ldsr-portable</a> — Portable Windows CUDA/GGUF inference runner.</li>
+<li><a href="https://github.com/LJMStark/Colab-Tools">Colab-Tools</a> — One-click GPU deploys with auto-shutdown and Drive sync.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><a href="https://github.com/capture0x/redwitness">redwitness</a> — AI pentesting for prompt injection, jailbreaks, data leaks.</li>
+<li><a href="https://github.com/Spemakqy10k/Schemagate">Schemagate</a> — Prunes LLM-visible schema to authorized tables; 75% fewer prompt tokens claimed.</li>
+<li><a href="https://github.com/vladduucckk/shadow-agent">shadow-agent</a> — Run candidate agent presets in shadow mode and diff decisions.</li>
+<li><a href="https://github.com/VaasuDhawale/AgentShield">AgentShield</a> — Enterprise agent security: DLP, MCP security, risk scoring.</li>
+<li><a href="https://github.com/0xTaoZ/onebrain-rooms">onebrain-rooms</a> — Git-tracked Markdown memory for multi-agent collaboration; claims up to 81% fewer tokens.</li>
+<li><a href="https://github.com/nagisanzenin/nonhuman">nonhuman</a> — Agent-first coding mode claiming reduced token usage on Claude/Gemini.</li>
+<li><a href="https://github.com/acailic/ai-engineer-path">ai-engineer-path</a> — Free 101-chapter self-study curriculum for AI engineering.</li>
+<li><a href="https://github.com/happycloudwtf/blueprint-skills">blueprint-skills</a> — Portable Agent Skills library for common tasks.</li>
+<li><a href="https://github.com/cankatdev/incidentlens">incidentlens</a> — Cloud incident simulator for testing LLM-based incident analysis.</li>
+</ul>
+<h3 id="trending-with-caution">Trending (with caution)</h3>
+<p>Several repos have SEO-spam-like descriptions (e.g., CoreGold USDT guides) and should be approached skeptically. Others like <a href="https://github.com/LibreChat-AI/LibreChat">LibreChat</a> (47.8k★) are legitimate and useful for multi-model routing. Always verify low-star repos before integrating.</p>
+      <nav class="pager"><a class="pager-link" href="2026-12-05.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-05</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#the-week-in-brief">The Week in Brief</a></li><li><a href="#this-weeks-watchlist">This Week&#x27;s Watchlist</a></li><li><a href="#breaking-news-recap">Breaking News Recap</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#deep-dive">Deep Dive</a></li><li><a href="#repo-roundup">Repo Roundup</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
