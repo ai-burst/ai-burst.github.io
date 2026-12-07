@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-07</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">07 Dec 2026</span>
+        <span class="badge badge-daily">daily</span>
+        <span class="mono dim">7 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.011</span>
+      </div>
+      <h1>Daily Signal — 2026-12-07</h1>
+      <h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>Semantic views as a semantic layer for Power BI.</strong> Snowflake's official Medium feed published a builder's guide to using Semantic Views inside Power BI (<a href="https://medium.com/snowflake/using-snowflake-semantic-views-as-a-semantic-layer-for-power-bi-fb10802b43d7">article</a>). The pitch: define your metrics once in Snowflake and expose them to Power BI instead of duplicating logic in the BI tool's semantic model. For anyone juggling governance and cost, this is the kind of pattern that reduces confusing discrepancies between "Snowflake numbers" and "dashboard numbers" before they turn into a cross-team incident.</p>
+<p><strong>Schema evolution detection for raw tables.</strong> The same feed has a guide on knowing when your RAW tables change (<a href="https://medium.com/snowflake/schema-evolution-in-snowflake-how-to-know-when-your-raw-tables-change-50abb93d72d9">article</a>). The framing is spot-on: app teams add a field to MongoDB or DynamoDB, ship it, and nothing breaks in the application — and because Snowflake's schema-evolution is enabled, the load doesn't break either, so nobody tells data teams. That makes schema drift invisible unless you're actively inspecting metadata. Worth reading if you're relying on pipeline failures as your only data-observability signal.</p>
+<p><strong>Market context.</strong> Separately, Snowflake shares jumped after earnings and are up roughly 30% this year (<a href="https://247wallst.com/investing/2026/12/07/snowflake-is-jumping-after-earnings-and-up-30-this-year-can-the-rally-keep-going/">247wallst</a>). Not a product release, but useful context for budget conversations and for reading which platform bets are being rewarded.</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>December platform updates lean into AI/agent tooling and test cost observability.</strong> dbt's release notes now include a December 2026 section for "dbt AI and agents," and the weekly single-tenant notes mention a new <strong>Performance tab on test and snapshot detail pages</strong> with cost, usage, build time, and build count charts (<a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">dbt release notes</a>, <a href="https://docs.getdbt.com/docs/dbt-versions/dbt-platform-release-notes-gen">platform release notes</a>). The Performance tab is the sleeper feature here: if you're paying for dbt Cloud compute, test and snapshot cost visibility is exactly what you need to find the CI runs that burn credits for zero signal.</p>
+<p>If you haven't done the v1-to-v2 planning yet, the official upgrade guide is also live in the docs (<a href="https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2">upgrading to v2</a>).</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p>No official CoCo product announcement landed in the last 24 hours, but Snowflake Developers posted a 29-minute interview with Fanatics Commerce CTO Matthias Spycher on <strong>AI-native engineering starting with the spec</strong> (<a href="https://www.youtube.com/watch?v=KETyoTmc9-k">video</a>). The core idea: their agents ask stakeholders questions, draw on customer conversations, and incorporate Fanatics' own architectural patterns and libraries before writing code. The argument is that this pays off for code that changes often, while a plain copilot can be enough elsewhere. They also keep each piece of work small enough for a human to review — a useful guardrail if your team is letting agents write bigger and bigger diffs.</p>
+<hr />
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong>Google Just Broke Math Again... (40x Bigger Than OpenAI's)</strong> — <a href="https://www.youtube.com/watch?v=4wyAFbGtCZ0">AI Revolution</a> (15:50). The broadest research roundup of the day, and it covers a lot of ground in one sitting: DeepMind's model reportedly turned ~28,000 research papers into Lean, returned counterexamples for more than 1,100 claimed results, and fixed them; OpenAI supposedly disproved the smooth 4D Poincaré conjecture; and Tencent's AI cracked a 65-year-old X-ray puzzle. The "40x bigger than OpenAI's" framing is clickbait, but the underlying trend — models as automated proof-checkers — is worth 15 minutes.</p>
+</li>
+<li>
+<p><strong>GitHub Trending Weekly #63</strong> — <a href="https://www.youtube.com/watch?v=OQSoyClWaAs">Github Awesome</a> (15:00). A compilation of 35 trending open-source projects is the highest signal-to-noise way to scan the OSS landscape. The description highlights keystone, scarlet, Vercel Labs' <code>tui</code>, vibeOS, Lyra, pixelcore, weavon, gora, and walle; I watch it mainly to find projects before they become unavoidable in my feed.</p>
+</li>
+<li>
+<p><strong>Gemini 4 Cobalt &amp; Gluon, Claude Sonnet 5.6 Next Week, Anthropic Model 5 &amp; Grok 4.8!</strong> — <a href="https://www.youtube.com/watch?v=fsI_S9JrQRo">Your AI Guy</a> (17:12). A model-news roundup covering Gemini 4 Cobalt and Gluon, Claude Sonnet 5.6 reportedly arriving next week, plus Anthropic Model 5 and Grok 4.8 chatter. Treat the specific names and dates as unverified rumor-level until Google/Anthropic confirm; it's still a useful calibration on what the frontier model rumour mill expects this month.</p>
+</li>
+</ol>
+<hr />
+</details><h2 id="headlines">Headlines</h2>
+<p><strong>Learnings from running an LLM honeypot network.</strong> A Vectoral blog post collects operational lessons from standing up an LLM honeypot network, and it's drawing real discussion on Hacker News (<a href="https://vectoral.com/blog/llm-honeypot-network">post</a>, <a href="https://news.ycombinator.com/item?id=50787125">HN discussion</a>). The meta-point matters: as more AI agents roam the web, honeypots built to bait poisoned prompts/scrapers become a practical way to measure hostile automation. Worth a read if you build agents that fetch untrusted web content.</p>
+<p><strong>LLM UI smells, and how to avoid them.</strong> Simon Willison highlights Taylor Finley's collection of tells that give away LLM-generated UI, and Willison even has a cliché highlighter tool to spot them (<a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/">post</a>). The patterns — "worth naming," "No X, no Y," "that's why X mattered" — are useful calibration whenever you're shipping AI-assisted frontend work and don't want it to feel template-y.</p>
+<p><strong>Datasette Apps let you build custom HTML+JS tools against your data.</strong> Advent Day 6 introduces Datasette Apps: HTML+JavaScript applications that run inside Datasette in a sandbox with controlled access to connected databases (<a href="https://simonwillison.net/2026/Dec/6/datasette-apps/">post</a>, <a href="https://www.youtube.com/watch?v=nOL3aDkAjZg">video</a>). The demo builds a dashboard against iNaturalist pelican sightings. For data engineers, this is an interesting lightweight alternative to spinning up a full BI stack for small internal tools.</p>
+<p><strong>llama.cpp and Ollama release cadence stays quiet but steady.</strong> llama.cpp shows a new release entry (<code>b13044</code>) stamped Dec 7 at 10:40 (<a href="https://github.com/ggml-org/llama.cpp/releases">llama.cpp releases</a>) — routine, not a major launch. A Dec 7 engine roundup lists Ollama <code>0.40.21</code> and llama.cpp <code>v1.1.1</code> as current as of Dec 4 (<a href="https://beingneuron.com/vllm-vs-llama-cpp-vs-ollama/">engine comparison</a>), with an Ollama <code>0.40.22-rc0</code> also showing up on the digest (<a href="https://ai-eng-digest.vercel.app/sections/local.html">local model digest</a>). I'd treat the rc as lower-confidence until it's on Ollama's official releases page.</p>
+<p><strong>Open-weight chatter: Qwen 4 and MiniMax M4 are dominating the roundups.</strong> The strongest open-weight story today is Qwen 4, but it's coming from YouTube rather than an official model card yet. A Devsplainers video claims Qwen4-35B-A3B — 35B total parameters, 3B active — runs on a ~$400 gaming GPU at about 36 tokens/sec and ties Claude Haiku 5.5 on medium settings, while falling apart on long multi-step agent work (<a href="https://www.youtube.com/watch?v=F96dxrE_RdA">video</a>). A local-run guide for the model also surfaced (<a href="https://computingforgeeks.com/run-qwen4-35b-a3b-locally/">computingforgeeks</a>). Separately, a Tech Unfiltered video pushes MiniMax M4 as fast, cheap, and powerful (<a href="https://www.youtube.com/watch?v=qcce99KI0qo">video</a>), but it has almost no measurable detail. I'd file both under "promising, unverified" until independent benchmarks and official repos are linked.</p>
+<hr />
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<h3 id="qwen-4-vs-your-claude-plan-devsplainers-714">Qwen 4 vs. your Claude plan — Devsplainers (7:14)</h3>
+<ul>
+<li>Claims Qwen4-35B-A3B runs locally on a gaming PC, with only ~3B active parameters per token, which is what makes it memory-feasible (<a href="https://www.youtube.com/watch?v=F96dxrE_RdA">video</a>).</li>
+<li>Measured speed is reported at ~36 tokens/sec on a $400 GPU; independent tests reportedly tie Claude Haiku 5.5 on a medium setting.</li>
+<li>The honest caveat: it's good for everyday tasks but weak on long, multi-step agent work — so "Opus at home" is overclaiming.</li>
+</ul>
+<h3 id="the-subscription-vs-api-math-cloud-codes-1024">The subscription-vs-API math — Cloud Codes (10:24)</h3>
+<ul>
+<li>OpenAI reportedly fixed what it called a "launch billing mistake" on GPT-6.2, meaning the same coding workload now hits $200 Pro limits faster on Astra and Sol at the same monthly price (<a href="https://www.youtube.com/watch?v=yAWqpqrn66w">video</a>).</li>
+<li>Viral charts claim a $200 Claude Ultra plan delivers over $13,000 of AI work at API prices; the video argues flat-rate subscriptions are riding on vendor-controlled usage meters.</li>
+<li>Practical takeaway: if you're building agent pipelines, the gap between "cheap subscription" and "API bill shock" is narrowing.</li>
+</ul>
+<h3 id="a-268-mb-adapter-that-claims-to-make-qwen-38-flash-next-faster-cloud-codes-1000">A 268 MB adapter that claims to make Qwen 3.8 Flash Next faster — Cloud Codes (10:00)</h3>
+<ul>
+<li>A "Looped-Qwen3.8-Flash-Next" adapter claims wall-clock speedups, but the author's own RTX 3090 benchmark shows per-token decoding dropping by nearly a third (<a href="https://www.youtube.com/watch?v=kBxc92gi5jA">video</a>).</li>
+<li>The video audits how a file that slows every token can still finish a benchmark sooner, and where looping degrades answer quality.</li>
+<li>Lesson: benchmark whole prompts and eval tasks, not just tokens/sec — especially with trending local-LLM optimizations.</li>
+</ul>
+<hr />
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong>meshmuse</strong> — <a href="https://github.com/liebridunin1973/meshmuse">AI assistant and MCP bridge for Blender</a> (252 stars). Chat with a local or cloud model to build objects, materials, and lights in your scene, and let external AI clients connect via MCP. A nice example of local-LLM integration into a real creative tool rather than another chatbot wrapper.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong>pithio</strong> — <a href="https://github.com/allenjoseph05/pithio">Local context compression for AI coding agents</a> (16 stars). Claims fewer tokens, same answers, and works with Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI, and MCP. If agent context windows are your bottleneck, this is exactly the kind of tool worth poking at.</li>
+<li><strong>harbor</strong> — <a href="https://github.com/gethrbr/harbor">Memory and guardrails for AI coding agents</a> (73 stars). A lot of agent frameworks bolt on memory late; having guardrails at the same layer is the more production-minded approach.</li>
+<li><strong>persona-loop</strong> — <a href="https://github.com/Eas00000n/persona-loop">Persona tuning via agent blind review</a> (131 stars). Generate hundreds of persona samples, have an agent blind-review them, then loop back into the persona. This is a neat eval-driven pattern for prompt/persona iteration, not just a Chinese-language roleplay utility.</li>
+</ul>
+<h3 id="dbt_1">dbt</h3>
+<ul>
+<li><strong>dataform-catalog</strong> — <a href="https://github.com/genshun9/dataform-catalog">Static catalog and lineage viewer for Dataform projects</a> (3 stars). "In the spirit of dbt docs." If you inherit Dataform projects where dbt-style documentation is missing, this could give you cheap discoverability without standing up a heavier BI catalog.</li>
+</ul>
+<h3 id="snowflake_1">Snowflake</h3>
+<ul>
+<li><strong>meditek-snowflake-project</strong> — <a href="https://github.com/BytesbyChandan/meditek-snowflake-project">End-to-end Snowflake medallion project</a> (1 star). Python + S3 + Snowflake with Snowpipe auto-loading and Bronze/Silver/Gold layers. Good reference for a standard Snowflake ingestion pattern if you're setting up a new landing zone.</li>
+</ul>
+<hr />
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li><strong>kunzhaoeky-notes</strong> — <a href="https://github.com/kunzhaoeky/kunzhaoeky-notes">A personal notes repo on Data Engineering, React, and Observability</a>; zero stars, but could be a useful quick-reference dump if the stack matches yours.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-06-weekly.html"><span class="mono dim">Older</span><span>Weekly Signal — 2026-12-06</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
