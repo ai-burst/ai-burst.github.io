@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-08</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">08 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">8 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.016</span>
+      </div>
+      <h1>Daily Signal — 2026-12-08</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>Qwen4-35B-A3B is out, and it's the most interesting open-weight story in months.</strong> Two Minute Papers' latest video (<a href="https://www.youtube.com/watch?v=9cAkSBXcPUk">watch</a>) compiles a wave of community benchmarks around the release, and the <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">model card is live on Hugging Face</a>. The "A3B" suffix means a ~35B-total Mixture-of-Experts model with only ~3B active parameters per token — the architecture trick that made Qwen3-30B-A3B a local-LLM favourite, now in the Qwen 4 generation. The video's framing ("made AI subscriptions look ridiculous") is exactly the kind of hype to be sceptical of, but the underlying signal is real: an open-weight model this size running on consumer hardware is a direct challenge to paid subscription tiers. The benchmark screenshots referenced in the video description (e.g. <a href="https://x.com/loktar00/status/2128699741164777781">this thread</a>) are community-reported, not a formal eval we can verify.</p>
+<p>How to make the most of it:</p>
+<ul>
+<li><strong>Run the Q4 quant before you renew anything.</strong> ~35B total at Q4 typically lands in the 20GB neighbourhood — comfortable on a 24GB card via llama.cpp or Ollama, with ~3B active keeping tokens/s respectable. Test it against the specific workloads you actually pay a subscription for: codegen, tool-calling, long-context summarisation.</li>
+<li><strong>Re-check your hardware assumptions first.</strong> If you're weighing a second GPU to make room for this model file, read <a href="https://www.youtube.com/watch?v=FsmPFUF95hk">Cloud Codes' llama.cpp tensor-parallel audit</a> (dissected below): on default settings a second card often buys memory, not speed, and tensor-parallel can actively <em>slow down</em> smaller MoE models.</li>
+<li><strong>Don't trust the X screenshots — build your own eval.</strong> Community claims of "kills subscriptions" are vibes until you've run a few dozen of your own prompt and eval cases. The model is free; the benchmark is the cost of entry.</li>
+</ul>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>HTTP rules for external access integrations land in preview (Dec 8).</strong> Snowflake's <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-http-rules-preview">new-features release notes</a> add HTTP-scoped rules to external access integrations. For anyone wiring Cortex AI functions, external functions, or agents to third-party APIs, this is a governance primitive: you can scope which endpoints Snowflake objects may reach without opening broad network access. Worth planning around for any generated code that calls out to the internet.</p>
+<p><strong>AI mode for sensitive data classification is now GA (Dec 7).</strong> The <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-07-sensitive-data-classification-ai-mode-ga">release note</a> marks Snowflake's AI-assisted sensitive-data classification generally available. If you're running privacy scans on landing/RAW tables, this is the feature that keeps classification current as columns are added — no hand-maintained regex sets.</p>
+<p><strong>Schema evolution: knowing when your RAW tables change.</strong> A <a href="https://medium.com/snowflake/schema-evolution-in-snowflake-how-to-know-when-your-raw-tables-change-50abb93d72d9">Snowflake Medium post</a> makes the point that enabling schema evolution removes your natural alarm bell: loads no longer break when an app team adds fields, so nothing tells you the data changed shape. If you feed RAW tables into dbt models, this is a reminder to add column-level drift detection — the post covers how to stay aware.</p>
+<p><strong>Semantic Views as a semantic layer for Power BI.</strong> This <a href="https://medium.com/snowflake/using-snowflake-semantic-views-as-a-semantic-layer-for-power-bi-fb10802b43d7">builder's guide</a> walks through using Snowflake semantic views to standardise metrics for Power BI. Relevant if your semantic layer lives in Snowflake rather than a dedicated tool: one place to define metrics without standing up new infrastructure.</p>
+<p><strong>An agent that repairs a table without touching it.</strong> A <a href="https://medium.com/snowflake/three-selects-and-a-clone-letting-an-agent-repair-a-snowflake-table-without-touching-it-4217b32773c5">Medium write-up</a> shows an open-source data agent working against a real Snowflake account: it reads what it needs, clones the table, applies fixes, and refuses to guess when information is missing. The "three SELECTs and a clone" pattern is a great mental model for designing safe, auditable agent workflows on Snowflake.</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>dbt Wizard gets an admin control for model visibility.</strong> The December 2026 <a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">dbt release notes</a> give admins the ability to choose which models users see in dbt Wizard. If you've had analysts accidentally building on ephemeral or internal test models, this keeps Wizard suggestions scoped to approved, documented sources. Small change, meaningful governance win.</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>CoCo's Workload Performance Analysis targets your fire-drill workflow.</strong> Snowflake's Vignesh Siva demos <a href="https://www.youtube.com/watch?v=v9ZHKT09Jek">Workload Performance Analysis in CoCo</a> — catching performance regressions before an SLA breaks, comparing query profiles side by side, and cutting the manual dig through query history. Short video, directly relevant to cost optimisation and the "pipeline quietly degrades for weeks" scenario.</p>
+<p><strong>CoCo observability reader role (Preview).</strong> The <a href="https://docs.snowflake.com/en/release-notes/all-release-notes">Snowflake release-notes index</a> lists a new read-only CoCo observability role under Cortex updates. If you're centralising visibility into who's using CoCo and what it costs, a read-only role is exactly what you hand to a platform/FinOps team without granting write access.</p>
+<p><strong>Reference architecture: medical coding with Cortex Code + AI Functions.</strong> Snowflake's <a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/medical-coding-workflow">blog</a> walks through an ICD-10-CM coding pipeline built with Cortex Code and Cortex AI Functions, complete with suggested codes, evidence, and built-in evaluation. Even outside healthcare, it's a useful example of combining CoCo-generated code with governed AI functions and a feedback/eval loop.</p>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li><strong><a href="https://www.youtube.com/watch?v=-dblsG0wMQ8">AI Just Solved 32 Of Math's 100 Biggest Problems... The AI Mathocalypse!</a></strong> (AI Revolution, 14 min) — The week's biggest AI stories in one sitting: an analysis claiming 32 of math's 100 most-studied open problems got resolved in six months, OpenAI's autonomous dot pushing a coding-theory record to 642 unprompted, and Google's internal Gemini 4 producing a 261-page proof of a Cohen–Lenstra conjecture. Incredible if true; watch for the roundup, then verify the papers yourself.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=9cAkSBXcPUk">This Free AI Just Made AI Subscriptions Look Ridiculous</a></strong> (Two Minute Papers, 5 min) — The essential open-weight story of the day: Qwen4-35B-A3B and the community benchmarks suggesting a free local model rivals paid subscriptions. Short enough to watch over coffee, and it's the video to share when colleagues ask "what's the Qwen 4 hype?"</li>
+<li><strong><a href="https://www.youtube.com/watch?v=v9ZHKT09Jek">Fix Slow Snowflake Queries &amp; Cut Costs with AI (Workload Performance Analysis)</a></strong> (Snowflake Developers, 3 min) — A tight product demo by the CoCo PM showing how Workload Performance Analysis surfaces performance regressions and cost leaks. Three minutes, directly on the money for anyone living the "SLA broke at 2am" nightmare.</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<p><strong>The "AI Mathocalypse" roundup.</strong> <a href="https://www.youtube.com/watch?v=-dblsG0wMQ8">AI Revolution's video</a> collects the week's most dramatic math-AI claims: an analysis counting 32 of math's 100 most-studied open problems resolved in six months — more than humans managed from 1992 to 2025 combined, per the video — plus OpenAI's coding-theory record set without a prompt and Google's internal Gemini 4 proof. Treat everything as unverified until the actual papers surface; the math community will rightly demand more than blog roundups.</p>
+<p><strong>Cohere releases Transcribe 2, Apache 2.0.</strong> Cohere's <a href="https://cohere.com/blog/transcribe-2">Transcribe 2 family</a> of speech-to-text models — full and "nano" variants — landed under Apache 2.0 and scores well on the Hugging Face OpenASR leaderboard. Simon Willison <a href="https://simonwillison.net/2026/Dec/7/transcribe-2/">built a live-transcription web app</a> around them with Claude Opus 5.5's help. Relevant for anyone looking to run STT in an open pipeline.</p>
+<p><strong>The LLM CLI keeps improving.</strong> Simon Willison's <a href="https://simonwillison.net/2026/Dec/7/llm/">Datasette Advent Day 7 video</a> covers the LLM CLI's two biggest features this year: reasoning support and OpenAI-compatible endpoints, plus Datasette integration. If you live in the terminal and haven't revisited the tool, this is the roundup of what changed.</p>
+<p><strong>"Local LLM Development is here?" — read the thread.</strong> A <a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/">blog post</a> arguing local LLMs may finally be viable for day-to-day development is generating a <a href="https://news.ycombinator.com/item?id=50806994">132-comment HN discussion</a> (85 points). The comments are the value: practitioners debating whether local models have crossed the codegen threshold for real workloads.</p>
+<p><strong>OpenAI spotlights GPT-6-powered insurance agents.</strong> OpenAI's <a href="https://www.youtube.com/watch?v=rS0mS78XcGY">Startup Spotlight on FurtherAI</a> shows agents built with GPT-6 and the OpenAI Agents SDK taking a customer's address change all the way to an updated policy, inside the insurers' existing software. Notable as much for the GPT-6-in-production signal as for the workflow it describes.</p>
+<p><strong>Fanatics: hiring AI engineers differently.</strong> In Snowflake's <a href="https://www.youtube.com/watch?v=Tlp6bwnXVGQ">CTO Circle</a>, Fanatics Commerce's CTO describes how AI agents changed what engineering teams look for: system architecture, product "taste," and the curiosity to guide agents. Business team members at Fanatics are apparently building full-scale AI applications and getting recruited onto engineering teams — a useful datapoint on where the profession is heading.</p>
+<p><strong>llama.cpp churns out pre-releases.</strong> No notable stable launch surfaced in the window, but the <a href="https://github.com/ggml-org/llama.cpp/releases">GitHub release page</a> shows the usual multiple pre-releases on Dec 8. If you're on a custom build, that's fast-moving fixes; if you're waiting for a stable milestone, hold.</p>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<h3 id="before-you-buy-a-second-gpu-for-local-ai-cloud-codes-12-min">Before You Buy a Second GPU for Local AI — <a href="https://www.youtube.com/watch?v=FsmPFUF95hk">Cloud Codes</a> (12 min)</h3>
+<p>The video traces one token through llama.cpp's layer pipeline to answer a specific question: will a second 4090 double your local AI speed?</p>
+<ul>
+<li><strong>On default llama.cpp settings, a second GPU mostly buys memory, not double the throughput.</strong> The 24GB→48GB upgrade solves "model spills into system RAM" more than it accelerates generation.</li>
+<li><strong>Experimental tensor-parallel mode is a mixed bag:</strong> it speeds up dense models but can <em>slow down</em> smaller Mixture-of-Experts models — exactly the architecture the new Qwen4-35B-A3B uses.</li>
+<li><strong>The real bottleneck in the demo scenario is the model file spilling into slower system RAM</strong> on a single 24GB card. The fix is often better quantization or right-sizing the model, not more hardware.</li>
+</ul>
+<h3 id="someone-put-an-ai-underneath-linux-to-patch-kernel-crashes-cloud-codes-10-min">Someone Put an AI Underneath Linux to Patch Kernel Crashes — <a href="https://www.youtube.com/watch?v=dXSBw3-UTek">Cloud Codes</a> (10 min)</h3>
+<p>A viral demo claims a tiny 2B language model in a 75KB hypervisor caught a kernel crash mid-fall, patched broken machine code live in RAM, and kept the system running without reboot.</p>
+<ul>
+<li><strong>Cloud Codes audits the actual open-source code inside llm.asm ("Ring -1 Kernel Surgeon")</strong> to separate real systems engineering from staged demo conditions.</li>
+<li><strong>The central question: did the test setup hand the AI a cheat sheet?</strong> The audit examines whether the live patching was genuinely autonomous or scripted/privileged by the demo harness.</li>
+<li><strong>Relevance:</strong> self-healing servers are a compelling direction for local models in infrastructure, but this is a "read the code before you believe the video" case.</li>
+</ul>
+<h3 id="ai-agent-observability-in-observe-by-snowflake-snowflake-developers-85-min">AI Agent Observability in Observe by Snowflake — <a href="https://www.youtube.com/watch?v=rC5UduNRgWg">Snowflake Developers</a> (8.5 min)</h3>
+<p>A demo of the new Agent Observability capabilities in Observe by Snowflake.</p>
+<ul>
+<li><strong>A single conversation/session view</strong> for exploring all agent sessions, filterable by content, service, environment, agent, model, and provider.</li>
+<li>The pitch covers the three things you actually need from agent logs: <strong>troubleshooting errors, evaluating agent quality, and managing cost</strong>.</li>
+<li>If you're building agents on Snowflake or with Cortex, this fills the gap between "it worked in my test" and "why did prod spend $400 overnight".</li>
+</ul>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong><a href="https://github.com/mehmoodmughal0019-gif/pinokio-local-ai">mehmoodmughal0019-gif/pinokio-local-ai</a></strong> (80★) — A Pinokio-centered catalog of local AI tools and projects. Pinokio is already the easiest way to one-click install local UIs; a curated catalog makes it a better discovery surface for new models like Qwen4-35B-A3B.</li>
+</ul>
+<h3 id="snowflake_1">Snowflake</h3>
+<ul>
+<li><strong><a href="https://github.com/contrastdata/lakeserve">contrastdata/lakeserve</a></strong> (130★) — An "ultrafast, realtime SQL engine for Apache Iceberg" written in Rust, claiming to be faster than ClickHouse, DuckDB, and Snowflake, with Spark Connect compatibility. The "faster than Snowflake" claim needs your own benchmark on your own data, but it's exactly the kind of thing to watch if Snowflake query costs are stinging.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong><a href="https://github.com/Luban-Agents/Luban">Luban-Agents/Luban</a></strong> (82★) — Composable embodied agents with observable closed-loop execution. Interesting if your agent work is moving beyond chat into systems that act on the world and need to be inspectable.</li>
+<li><strong><a href="https://github.com/KaelLee335/agent-evaluation-platform">KaelLee335/agent-evaluation-platform</a></strong> (68★) — Black-box evaluation platform for tool-calling agents: benchmark cases, deterministic evaluators, replayable traces, regression gates, and optional LLM-judge second opinions. This is the eval harness most teams should build but don't; someone built it.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <strong><a href="https://github.com/openid9729/databricks-snowflake-mcp">openid9729/databricks-snowflake-mcp</a></strong> — An unofficial Snowflake MCP standalone build and mod loader (11★); verify provenance before using, but the MCP angle on Snowflake is worth watching.</li>
+<li>✅ <strong><a href="https://github.com/iurixandinho/AI-Data-Observability">iurixandinho/AI-Data-Observability</a></strong> — Early-stage data observability platform with financial auditing, ML anomaly detection, and dashboards (0★); zero stars means zero signal yet, but it matches the data-observability theme.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-07.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-07</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
