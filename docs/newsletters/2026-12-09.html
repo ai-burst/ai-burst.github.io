@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-09</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">09 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">8 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.013</span>
+      </div>
+      <h1>Daily Signal — 2026-12-09</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>Qwen4-35B-A3B is the open-weight story of the day</strong> — three independent hands-on videos landed in the last 24 hours, and the deep-research pass calls it the strongest secondary signal of the day. The model is a 35B mixture-of-experts with roughly 3B active parameters per token, paired with a 20B "engram lookup table" that reportedly never touches GPU memory (<a href="https://www.youtube.com/watch?v=sgBmn5YU6Jw">Codacus</a>, <a href="https://www.youtube.com/watch?v=Uhbj1cEpw24">Cloud Codes</a>). Important caveat: the research pass captured no primary model card or official repo, so treat the architecture and benchmark specifics as tester-reported rather than vendor-confirmed (<sup class="cite"><a href="https://iadecider.com/ai-news/2026/12">7</a></sup>).</p>
+<p>Why it matters to you: a 35B-class MoE with ~3B active parameters is exactly the kind of model that makes high-quality local inference viable on commodity GPUs — and, per one test, on laptop NPUs. But the excitement comes with the usual asterisk: real-world throughput is being measured at well under vendor claims.</p>
+<p>How to make the most of it:</p>
+<ol>
+<li><strong>Budget for the full footprint, not just active parameters.</strong> The 20B engram table is served from outside the GPU, so the quant's total download size determines whether you need SSD streaming. Cloud Codes flags that Unsloth's Q4 download may exceed a 32GB card, which would make the n-gram table the bottleneck (<a href="https://www.youtube.com/watch?v=Uhbj1cEpw24">Cloud Codes</a>). Check the quant size before buying or renting hardware.</li>
+<li><strong>On Ryzen AI laptops, the NPU is now a legitimate target.</strong> Unsloth Desktop's XDNA 2 speed table reportedly runs the 35B model over eight times faster than a smaller 27B model on the NPU, and one-command coding-agent setups (Claude Code, OpenCode, OpenClaw) are being tested on it (<a href="https://www.youtube.com/watch?v=luKqclCNkj4">Cloud Codes</a>). If you own one of these laptops, this is the week to measure, not assume.</li>
+<li><strong>Re-run benchmarks yourself before trusting any single number.</strong> AMD claims 191 tokens/s on a Radeon AI PRO R9700; a public llama.cpp benchmark on the same GPU measured well under half that (<a href="https://www.youtube.com/watch?v=Uhbj1cEpw24">Cloud Codes</a>). Benchmark on your exact quant + offload configuration.</li>
+</ol>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>Two new open-weight models landed in Cortex AI.</strong> Moonshot AI's <strong>Kimi K3.1 Pro</strong> (<code>kimi-k3.1-pro</code>) is now in Public Preview in AI Functions and Cortex Inference, with cross-region inference support (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes?bundle">1</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/en/release-notes/preview-features">2</a></sup>). Z.ai's <strong>GLM 5.4</strong> (<code>glm-5.4</code>) is also listed as available in Cortex AI preview, again via cross-region inference (<sup class="cite"><a href="https://docs.snowflake.com/en/en/release-notes/preview-features">2</a></sup>). Practical takeaway: your text-generation workloads now have frontier-ish open-weight options inside the platform without standing up separate vLLM infrastructure.</p>
+<p><strong>Sensitive-data classification got a GA milestone.</strong> Snowflake's Dec. 7 release note marks the <strong>AI mode for sensitive data classification</strong> as generally available — a meaningful governance feature for anyone shipping regulated data through LLM or analytics pipelines (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-07-sensitive-data-classification-ai-mode-ga">13</a></sup>).</p>
+<p><strong>SCD Type 2 pipelines got a performance playbook.</strong> A Dec. 4 note describes how to build faster slowly-changing-dimension pipelines using Dynamic Tables, explicitly covering <code>LEAD</code>/<code>LAG</code> patterns — worth reading the next time a Type 2 model starts burning credits (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-04-dynamic-tables-scd-type-2-lead-lag">12</a></sup>).</p>
+<p><strong>Governed metrics is the theme of the week in Snowflake's AI content.</strong> The AtScale MCP server now gives CoCo governed metrics: instead of an agent guessing which calendar year or table joins to use, it pulls from defined semantics (e.g., a fiscal year starting in February) so revenue numbers come back right (<a href="https://medium.com/snowflake/governed-metrics-for-ai-agents-on-snowflake-8c2b46a6f5b8">Governed Metrics for AI Agents on Snowflake</a>). A companion piece shows the same question answered two ways by different semantic views — 246,763.12 vs. 164,753.30 — with no warning about which one is wrong, arguing for a single governed semantic view served through whichever conversational front door users happen to open (<a href="https://medium.com/snowflake/one-semantic-view-three-front-doors-trusted-conversational-analytics-on-snowflake-3dea563c22d0">One Semantic View, Three Front Doors</a>).</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>dbt v2 is GA on Snowflake, BigQuery, Redshift, Databricks, and DuckDB</strong> (ClickHouse and Spark in beta), with 14,000+ projects already running on it — the headline from dbt Labs' November "What's shipping" webinar, which walks through everything shipped since Summit with live demos (<a href="https://www.youtube.com/watch?v=hqTlFNFaRAo">webinar</a>, <a href="https://www.getdbt.com/blog/whats-new-in-dbt-november-2026">blog</a>). Separately, the December 2026 dbt release-notes page shows new dbt AI/Wizard model-selection controls, though the captured snippet is too thin to confirm the full scope of the rollout (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes.md">8</a></sup>).</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>A new CoCo observability reader role is in preview</strong> per Snowflake's release notes — relevant if you're operationalising Cortex Code access and need read-only monitoring of agent activity without granting write permissions (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes?bundle">1</a></sup>).</p>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li><strong><a href="https://www.youtube.com/watch?v=KgjbjRDxGGI">GPT-6.3 Leaks Are Crazy... OpenAI Just Hit The Panic Button</a></strong> — AI Revolution, 15 min. This is the multi-story, this-week-in-AI roundup you asked for. It covers OpenAI routing some Codex users to an unreleased model testers call "GPT-6.3 Astra," leaked demos said to beat Claude's unreleased Opus 5.6 on speed and cost, Jakub Pachocki's argument that labs need a stopping point before AI builds the next AI, Gemini 4 Neon pulling users away from Claude, and Dario Amodei's California AI bill history. Everything here is leak/rumour-tier, so treat it as signal for what to verify, not as fact.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=i8VAbArMi8Y">GitHub Trending Today #64: Visualize, Game-Anything, mimvox, OpenUU, formal-papers, sleepytoken</a></strong> — Github Awesome, 15 min. A broad compilation of 35 trending open-source projects in one sitting — exactly the format that feeds your repo watchlist. Highlights teased in the description: Visualize, Game-Anything, mimvox, OpenUU, and formal-papers.</li>
+<li><strong><a href="https://www.youtube.com/watch?v=dfaj63evXuU">Your $20 AI Plan Got Smaller This Month. Here's the Math</a></strong> — Devsplainers, 7 min. A practical comparison of what each $20 subscription actually delivers after December's changes: ChatGPT usage limits hit up to 40% faster, OpenAI's Nov. 26 billing fix, the new shared ChatGPT/Codex allowance, and Google Antigravity quota cuts. Useful maths for deciding which subscription still pays for itself.</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<p><strong>Anthropic now prohibits using Claude to break widely used cryptography.</strong> The policy change bans developing novel or improved methods to break widely used cryptography, or solving the mathematical problems its security relies on (<a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Anthropic changelog</a>, via <a href="https://simonwillison.net/2026/Dec/8/anthropic/">Simon Willison</a>). A strongly-upvoted HN essay pushes back, arguing that restricting LLM usage for cryptography research is bad for the field — a worthwhile read if you're building on LLMs in security-adjacent domains (<a href="https://web.eecs.umich.edu/~paulgrub/essay.html">essay</a>, <a href="https://news.ycombinator.com/item?id=50813672">discussion</a>).</p>
+<p><strong>Netlify credits coding agents for an audience explosion.</strong> Co-founder and CEO Matt Biilmann says Codex and similar agents have expanded Netlify's potential audience from 17 million professional developers to billions, with 95,000 new users onboarding per day on average (<a href="https://www.youtube.com/watch?v=q3b7xJ_6svY">OpenAI interview</a>). A useful data point on agents as the new on-ramp to software delivery — and on who's capturing that value.</p>
+<p><strong>Amazon Ergo, an open-weights model, is reportedly in the race.</strong> The Register covers Amazon's open-weights Ergo model as the company re-entering the open LLM game, but the deep-research pass found no primary model card or repo to confirm specs — treat as unverified for now (<sup class="cite"><a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">14</a></sup>).</p>
+<p><strong>Earshot brings speech-to-text fully on-device in the browser.</strong> Robert Wittams built a WebAssembly speech-to-text tool using Cohere's 933MB Transcript 2 Nano model, with help from Opus 5.5 — a demonstration that useful local transcription no longer needs a native app or a big GPU (<a href="https://simonwillison.net/2026/Dec/8/earshot/">Simon Willison</a>). Relevant to the local-LLM thesis: small models are edging into real-time, browser-deliverable territory.</p>
+<p><strong>Datasette 1.0a48 shipped with a much better querying UX.</strong> New table filter form with autocomplete search against foreign keys and common values, plus a cleaner UI for creating restricted API tokens (<a href="https://github.com/simonw/datasette/releases/tag/1.0a48">release notes</a>, via <a href="https://simonwillison.net/2026/Dec/9/datasette/">Simon Willison</a>). Worth a look if you're serving data interactively to non-engineers.</p>
+<p><strong>dbshare.town publishes SQLite databases over Bluesky's AT Protocol.</strong> Alex Garcia's new platform stores SQLite files on a Personal Data Server — a clever use of the protocol's support for non-social-media file types (<a href="https://simonwillison.net/2026/Dec/9/dbshare-town/">Simon Willison</a>). Interesting for shareable, versioned datasets without standing up your own API.</p>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=sgBmn5YU6Jw">Qwen4 Just lifted the local AI floor permanently</a></strong> — Codacus, 16 min.</p>
+<ul>
+<li>The "new brain" under the familiar 35B-A3B MoE shape is the 20B engram lookup table that never needs your GPU — the memory win is architectural, not just a quant trick.</li>
+<li>Tests speed, the smallest machine that fits it, and whether it can build a whole 3D game against Inkling 2 Mini.</li>
+<li>Then builds two tools on top of the raw model and re-runs both games — a good template for evaluating "model vs. model + tooling."</li>
+</ul>
+<p><strong><a href="https://www.youtube.com/watch?v=Uhbj1cEpw24">Qwen 4 35B Locally: 191 Tokens/Sec on AMD</a></strong> — Cloud Codes, 10 min.</p>
+<ul>
+<li>AMD claims 191 tok/s on a Radeon AI PRO R9700; a public llama.cpp benchmark on the same GPU measured well under half that.</li>
+<li>The key diagnostic: if Unsloth's Q4 download exceeds a 32GB card, is streaming the massive n-gram table from SSD the bottleneck — or is something else halving performance?</li>
+<li>Audits the config, the offload flags, and the benchmark methodology — a reusable checklist for validating any vendor tok/s claim.</li>
+</ul>
+<p><strong><a href="https://www.youtube.com/watch?v=luKqclCNkj4">AMD's "Useless" Laptop NPU Runs a 35B AI Model</a></strong> — Cloud Codes, 11 min.</p>
+<ul>
+<li>Unsloth Desktop's XDNA 2 speed table shows the 35B model running over eight times faster on the NPU than a smaller 27B model — upending a year of "just ignore the NPU" advice.</li>
+<li>Traces one agent request through Unsloth Desktop to show where the NPU fits in the stack.</li>
+<li>Answers the practical questions: which models fit your RAM, and can Claude Code, OpenCode, and OpenClaw run on the NPU in one command?</li>
+</ul>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong><a href="https://github.com/Scorp1o117/plinth">Scorp1o117/plinth</a></strong> — one-click local LLM inference for Windows: pick a Hugging Face model, it chooses the engine (llama.cpp, Strata, PolyStrata, Basalt) and serves an OpenAI-compatible API. Useful for quick local experiments without engine-config yak-shaving.</li>
+</ul>
+<h3 id="snowflake_1">Snowflake</h3>
+<ul>
+<li><strong><a href="https://github.com/engchina/learn-snowflake">engchina/learn-snowflake</a></strong> — a learn-by-doing companion for Snowflake; handy to pair with today's release-note churn if you're ramping on new features.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong><a href="https://github.com/QuarkLocksmithDetect/AI-Engineering-Lab">QuarkLocksmithDetect/AI-Engineering-Lab</a></strong> — tutorials and example projects for LLMs, RAG, and real-world AI agents (117 stars); good source of eval and prompt patterns.</li>
+<li><strong><a href="https://github.com/raingracklegive/AI-Engineering-Workshop">raingracklegive/AI-Engineering-Workshop</a></strong> — hands-on tutorials covering LLMs, RAG, MCP, and AI agents (116 stars); the MCP material is timely given the protocol's momentum.</li>
+<li><strong><a href="https://github.com/PatrolNinjaVelocity/AI-SDK-App-Toolkit">PatrolNinjaVelocity/AI-SDK-App-Toolkit</a></strong> — provider-agnostic AI SDK for TypeScript developers building agents and generative interfaces; worth a look for agent front-ends.</li>
+<li><strong><a href="https://github.com/Yawanaika/agy-dbtool">Yawanaika/agy-dbtool</a></strong> — a multi-database MCP server and interactive console for Google Antigravity: MySQL, PostgreSQL, SQLite, Redis, and MongoDB, with ro/rw grants, danger confirmation, and cross-database transfer. A useful pattern for MCP tooling beyond the usual Postgres-plus.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <strong><a href="https://github.com/Shiroe-95/kagenagare">Shiroe-95/kagenagare</a></strong> — read-only, offline-first diagnosis of failed AWS Glue, Azure Data Factory, and GCP Dataflow runs; CLI plus local web UI, zero dependencies.</li>
+<li>✅ <strong><a href="https://github.com/arquicanedo/observability-taxonomy-dataset">arquicanedo/observability-taxonomy-dataset</a></strong> — labels, coding instructions, and reproduction script for a taxonomy of observability signals across 24 agent frameworks.</li>
+<li>✅ <strong><a href="https://github.com/amaral-code/data-quality-observability">amaral-code/data-quality-observability</a></strong> — Soda data contracts covering freshness, volume, 30-day history, with Slack/email alerts.</li>
+<li><strong><a href="https://github.com/mrigankad/backend-mind">mrigankad/backend-mind</a></strong> — how a strong backend engineer thinks: data model first, idempotent writes, timeouts and retries, capacity math, observability.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-08.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-08</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
