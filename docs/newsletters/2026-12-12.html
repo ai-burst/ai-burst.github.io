@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-12</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">12 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">7 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.007</span>
+      </div>
+      <h1>Daily Signal — 2026-12-12</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>OpenAI closes out 2026 with GPT-6.3 Astra, its most capable model yet — and dramatically cheaper to run.</strong></p>
+<p>OpenAI released <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a>, what Simon Willison calls "presumably OpenAI's last flagship model of 2026" (<a href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/">Simon Willison</a>). The headline numbers are hard to ignore: on Terminal-Bench 4.1, Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2 — at <strong>one-tenth of Fable's cost per task</strong>. That cost-performance crossover is the story here, not just raw capability. This is the first time a frontier flagship has come with that kind of price differential baked into the launch narrative, and it changes the unit economics of agentic workloads immediately.</p>
+<p>The launch also brings <strong>audio and video understanding</strong> to Codex, the Responses API, and the Agents API (<a href="https://www.youtube.com/watch?v=DGDYHz6j2-8">OpenAI</a>). Astra can reason about speech, sound, and motion over time — which the Ramp demo shows in practice: a developer asked for a text explanation of a physics puzzle game and got a narrated video walkthrough instead (<a href="https://www.youtube.com/watch?v=w8gtRpm40QA">OpenAI</a>).</p>
+<p><strong>How to make the most of it:</strong></p>
+<ul>
+<li><strong>Re-run your agent cost model.</strong> If you're paying for Terminal-Bench-style agent tasks, Astra at 10% of Fable's cost per task means your per-task economics just changed. Re-benchmark your top 5 agent workflows before renewal cycles lock in.</li>
+<li><strong>Test multimodal inputs in your pipelines.</strong> Audio/video understanding is now available in the Responses and Agents APIs — start with the use cases that previously required separate transcription + vision stacks and see if Astra collapses them into one call.</li>
+<li><strong>Watch for evals drift.</strong> New flagship + new modalities means your existing eval suite may be under-testing what the model can do. Add a couple of multimodal and long-horizon agent evals this week to keep your comparison data honest.</li>
+</ul>
+<hr />
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p>Snowflake's December release notes (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">Snowflake release notes</a>) surface two items worth your time. First, there's a <strong>CoCo observability reader role (Preview)</strong> under Snowflake Cortex updates — this gives you a purpose-built role for reading Cortex Code's operational telemetry, which matters if you're trying to audit agent activity without granting broad permissions. Second, and more interesting for your dbt workflows, <strong>Snowflake-managed dbt runs in CoCo Desktop are faster</strong>: CoCo Desktop now downloads only the dbt artifacts it actually needs after commands, rather than pulling everything.</p>
+<p>There's also a new Marketplace feature video from the Snowflake Developers channel: <strong>Marketplace Capacity Drawdown (MCD)</strong> lets you use a reserved portion of your committed Snowflake capacity to pay for Marketplace purchases (<a href="https://www.youtube.com/watch?v=1QgNcNL6tiA">Snowflake Developers</a>). If your org holds committed capacity and has been paying separately for third-party Marketplace listings, this is a cost-optimization lever worth checking — it converts idle committed spend into usable procurement.</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p>The <strong>CoCo observability reader role</strong> is the Cortex Code story of the day (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">Snowflake release notes</a>). A dedicated reader role for observability data suggests Snowflake is maturing CoCo from "AI coding agent" into something you can actually govern — monitor what it does, who invoked it, and where it spent compute, without handing out write access. For anyone running CoCo against production Snowflake accounts, this is the missing audit piece. The <strong>faster dbt artifact download</strong> in CoCo Desktop also lands here — it's a quality-of-life fix that shortens the inner loop on managed dbt runs, and the "only what you need" pattern is a good sign for how Snowflake is thinking about CoCo's compute footprint.</p>
+<h3 id="dbt">dbt</h3>
+<p>The dbt-specific news is folded into the Snowflake release notes: Snowflake-managed dbt runs via CoCo Desktop now fetch only the required dbt artifacts after commands, cutting unnecessary downloads (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">Snowflake release notes</a>). Modest, but it compounds — if you run dbt through CoCo repeatedly during development, the latency savings add up over a day of iterations.</p>
+<hr />
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=BhbA6oBS8m4">Anthropic's New MODEL-7 Has No Known Limits Anymore (Superhuman By 2028)</a></strong> — AI Revolution, 16 min. The broad roundup of the day: Anthropic's internal Model 7 crossed its own "Automated R&amp;D" threshold, its risk rating moved from "low" to "uncertain," and Anthropic's economists now give superhuman AI better-than-even odds by end of 2028. Pairs well with the Astra launch as a "state of the frontier" snapshot.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=oGUWnkaTMX4">GitHub Trending Weekly #64</a></strong> — Github Awesome, 15 min. The compilation pick: 35 trending open-source projects in one sitting, including <code>tear</code>, <code>liquid-glass</code>, Google's <code>anneal</code>, and <code>quant-trading-math</code>. Fast way to scan what the community is actually building this week without clicking through 35 repos.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=78wlO4n5MeA">Tiny Local AI Just Hit Its Tipping Point (Nanbeige 4.3)</a></strong> — Cloud Codes, 14 min. The one deep dive that earns playlist status: Nanbeige 4.3 3B tops the Artificial Analysis Intelligence Index for open-weights under 20B parameters, yet its 4-bit file blows past VRAM ceilings at long context — running out of memory on a single RTX 4090 where Qwen4 35B fit. Directly relevant if you're running local LLMs on 8–16 GB GPUs.</p>
+</li>
+</ol>
+<hr />
+</details><h2 id="headlines">Headlines</h2>
+<p><strong><a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra launches</a></strong> — OpenAI's flagship of late 2026 beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 while costing a tenth of Fable per task (<a href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/">Simon Willison</a>). Audio/video understanding ships to Codex, Responses API, and Agents API — the Ramp first-impressions video shows Astra generating a narrated walkthrough unprompted when asked to explain code it wrote (<a href="https://www.youtube.com/watch?v=w8gtRpm40QA">OpenAI</a>). This is the first frontier launch in a while where the cost curve is as newsworthy as the capability curve.</p>
+<p><strong><a href="https://www.youtube.com/watch?v=BhbA6oBS8m4">Anthropic's Model 7: no known limits, risk rating moved to "uncertain"</a></strong> — Per AI Revolution's roundup, Anthropic's newest internal model crossed the "Automated R&amp;D" line in its own safety rules, and Anthropic now says it struggles to articulate what the model can't do. The company also credits Claude for accelerating its own AI progress — models helping build better models. Unverified beyond the video's sourcing, but the risk-rating shift is the kind of primary detail worth tracking.</p>
+<p><strong><a href="https://github.com/simonw/datasette-graphql/releases/tag/3.2a0">datasette-graphql 3.2a0 adds GraphQL + Datasette Agent integration</a></strong> — Simon Willison's plugin now supports GraphQL queries over SQLite data, and optional Datasette Agent integration gives the agent tools to compose and test GraphQL queries (<a href="https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/">Simon Willison</a>). If you're using Datasette as a lightweight data layer, this makes it agent-queryable in a structured way.</p>
+<hr />
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=Cs020bXIx3w">Everyone Says "Open Weights Are Free Speech." No Court Has.</a></strong> — Cloud Codes, 8.6 min. Dissected instead of playlisted because it's more analysis than news, but the substance is relevant to anyone who downloads gated HF models:</p>
+<ul>
+<li>Your username and email go straight to model authors when you click "request access" on a gated repo — you're not anonymous.</li>
+<li>A bipartisan bill would require platforms like Hugging Face and GitHub to register users who upload or download certain AI models.</li>
+<li>The core legal question: does "code is speech" hold when the file is mostly raw trained weights? The video argues no court has actually settled it.</li>
+</ul>
+<p><strong><a href="https://www.youtube.com/watch?v=PiGEtO9cLMI">Claude Opus 5.6 LEAK? Nano Banana 3 &amp; Gemini 4 Krypton!</a></strong> — Your AI Guy, 20.7 min. <strong>Unverified rumor-tier content</strong> — worth skimming for signal, not playlist material:</p>
+<ul>
+<li>Alleged Claude Opus 5.6 leaks suggest Anthropic is preparing another major release (treat as speculation).</li>
+<li>Nano Banana 3 rumored for AI image generation; Gemini 4 Krypton rumored as Google's next push.</li>
+<li>This is the day's gossip roundup — keep expectations low until primary sources confirm.</li>
+</ul>
+<p><strong><a href="https://www.youtube.com/watch?v=Ope2uu9rJns">Goose: a language claiming to beat C++ and Rust by 15x</a></strong> — Cloud Codes, 10.7 min. The video audits the Goose repo and finds the claim compiles down to a single C file first:</p>
+<ul>
+<li>The 15x claim traces to benchmark caveats — standard heap code loses by over 15x, but much of the lead disappears under scrutiny.</li>
+<li>Useful as a methodology lesson: when a language claims to beat its own compiler target, audit the benchmark before believing it.</li>
+</ul>
+<hr />
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="dbt_1">dbt</h3>
+<ul>
+<li><strong><a href="https://github.com/rvm-courses/modernstack-training">rvm-courses/modernstack-training</a></strong> — Hands-on dbt + DuckDB session. Good reference for a lightweight modern-stack demo or teaching setup.</li>
+<li><strong><a href="https://github.com/junaid-io/SpikeLine">junaid-io/SpikeLine</a></strong> — Full data pipeline for Valorant Champions Tour 2021–2026 using dbt, DuckDB, Airflow, Kafka, and Streamlit, with data quality checks that catch real errors in source data. A genuinely complete example of dbt in an event-driven pipeline.</li>
+<li><strong><a href="https://github.com/Atharva-raghuwanshi-ar/Data-Forge">Atharva-raghuwanshi-ar/Data-Forge</a></strong> — End-to-end pipeline using Neon, Databricks, PySpark, DBT, Airflow, AWS. Good for seeing dbt alongside Databricks and PySpark in one architecture.</li>
+</ul>
+<h3 id="snowflake_1">Snowflake</h3>
+<ul>
+<li><strong><a href="https://github.com/chandan123236/Snowflake-Data-Engineering">chandan123236/Snowflake-Data-Engineering</a></strong> — Hands-on practice covering cloud warehousing, SQL transformations, data loading, staging, file formats, and SnowSQL. Useful as a quick refresher or onboarding material for new team members.</li>
+</ul>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong><a href="https://github.com/deepfates/inky">deepfates/inky</a></strong> — A fast, local branching writer for Apple Silicon, built for Thinking Machines' Inkling-2-Mini-Base. "Write with a base model, not a chatbot" — this is the kind of tool that makes small open-weight models genuinely useful for daily work rather than just benchmark fodder.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong><a href="https://github.com/mirabase/mirabase">mirabase/mirabase</a></strong> — "Agentic Dropbox": files in, memory out, where people and AI agents share files, knowledge, and memory with precise per-agent context. Interesting if you're building agent memory layers.</li>
+<li><strong><a href="https://github.com/51bodila/awesome-chatgpt-trading">51bodila/awesome-chatgpt-trading</a></strong> — 807 stars in a day. Two paths: learn quant trading from zero, or trade with a committee of AI agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) with GPT-6.3 Astra as the brain. Includes backtests and paper/live trading on Alpaca — the Astra-launch-day repo.</li>
+</ul>
+<hr />
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <a href="https://github.com/ahmershahdev/cronwitness">ahmershahdev/cronwitness</a> — Checks that Kubernetes CronJobs actually did their work (rows written, files produced, data fresh) and catches jobs that exit 0 while doing nothing. Directly relevant to data observability.</li>
+<li>✅ <a href="https://github.com/deepfates/inky">deepfates/inky</a> — covered in Repo Watchlist.</li>
+<li>✅ <a href="https://github.com/51bodila/awesome-chatgpt-trading">51bodila/awesome-chatgpt-trading</a> — covered in Repo Watchlist.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-11.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-11</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
