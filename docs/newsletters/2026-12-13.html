@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-13</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">13 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">7 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.011</span>
+      </div>
+      <h1>Daily Signal — 2026-12-13</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>OpenAI's GPT-6.3 Astra landed this week — and it's dominating every AI feed today.</strong> Per AI Revolution's report (<a href="https://www.youtube.com/watch?v=G1P9hoH2CZI">watch</a>), OpenAI launched GPT-6.3 Astra roughly 24 days after GPT-6.2, a release developers broadly disliked. The marquee feature is "Persistent" mode: the model keeps working on a single job for hours, sometimes more than a day, instead of resetting context every turn. It also reportedly hears sound and watches video directly (native multimodal input), and OpenAI's internal testing has it beating Claude Fable 5.2 on 7 of 9 benchmarks. The same report flags that OpenAI's own safety publication "shows the catch" — the kind of detail that matters more than the benchmark table when you're deciding whether to build on it. The AI Search weekly roundup (<a href="https://www.youtube.com/watch?v=8lfNEwiC9z0">watch</a>) covers the launch inside a much bigger model week, while Your AI Guy (<a href="https://www.youtube.com/watch?v=9vc0s2Z7sLM">watch</a>) bundles it with Anthropic RSI chatter and "superintelligence by 2028" predictions — treat those forward-looking claims as speculation until a primary source appears.</p>
+<p>Caveat worth repeating: today's material contains no OpenAI primary source. This is channel-reported news, and the version string is already inconsistent across sources — AI Revolution says GPT-6.3 Astra, while dbt's release notes list an "Astra" model in their Wizard picker with a different version string (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">11</a></sup>). Before you update model IDs in code, confirm the exact identifier on OpenAI's docs.</p>
+<p><strong>How to make the most of it:</strong></p>
+<ol>
+<li><strong>Eval Persistent mode on a real long-horizon job before adopting it.</strong> "Works for hours unattended" is exactly the kind of claim that breaks in production. Run one of your own agent eval suites against it rather than trusting the benchmark table (<a href="https://www.youtube.com/watch?v=G1P9hoH2CZI">watch</a>).</li>
+<li><strong>Pin model versions explicitly.</strong> When a flagship lands, API defaults and gateway configs drift. Set the model ID explicitly in your prompts, LLM gateway, and dbt Wizard model selections so nothing silently moves (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">11</a></sup>).</li>
+<li><strong>Re-check your open-weight fallback tier.</strong> A frontier jump shifts the price/quality calculus for local and hosted open models. Re-run your eval set against the latest open releases — Qwen 4 35B is in this week's roundup (<a href="https://www.youtube.com/watch?v=8lfNEwiC9z0">watch</a>) — to see whether your cheaper tier just got better.</li>
+</ol>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>Snowflake 10.44 release notes are the most concrete, job-relevant news of the day</strong> (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>). Two items stand out for cost/performance watchers:</p>
+<ul>
+<li><strong>"Faster Snowflake-managed dbt runs"</strong> is listed directly in the 10.44 notes. If you run dbt on Snowflake-managed infrastructure, that's a change to benchmark — faster managed runs can mean real cost savings on long model chains, but verify the speedup on your own heaviest DAGs before re-architecting anything.</li>
+<li><strong>Cortex Sense is available in public preview</strong> on the same December release-notes page (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>). It's listed as a notable product update; worth a look in preview if you're tracking Snowflake's AI feature surface, since public-preview items tend to reach GA quickly when they're on the Cortex roadmap.</li>
+</ul>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>The CoCo observability reader role is now in preview</strong> (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>). If you're using Snowflake's CoCo coding agent, this is a least-privilege-friendly way to give a reader role visibility into CoCo observability data — usage, runs, and what the agent is doing — without handing out broader access. Practical move: scope the new role for your analytics or platform team now, so observability access doesn't become an admin-only bottleneck.</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>dbt's December 2026 release notes update the Wizard model picker</strong> (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">11</a></sup>): new model availability for GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra, and Claude Haiku 5.5. If you use dbt Wizard for AI-assisted modelling, the newest frontier models are now first-class options in the picker rather than manual API configs. The same notes fix a <strong>Snowflake Cortex credential-check issue in dbt Wizard Desktop</strong> (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">11</a></sup>) — a small but real quality-of-life fix if you've hit credential-validation friction connecting Wizard Desktop to Snowflake Cortex.</p>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li><strong>GPT 6.3 Astra, HappyWan, Nano Banana 3, Vidu S3, ACE Music: AI NEWS</strong> — <a href="https://www.youtube.com/watch?v=8lfNEwiC9z0">AI Search</a> (39 min). This is the broad weekly-roundup style you asked for: one sitting, many stories. Highlights from the chapter list: GPT-6.3 Astra, Minimax M4, MiniMax Sparse Attention 2, MFlashKV (KV-cache work relevant to local inference), Qwen 4 35B (open-weight), Nano Banana 3 and Vidu S3 (image/video), HappyWan, and a claim that RSA encryption was cracked — take that last one with serious salt until a paper appears.</li>
+<li><strong>GPT-6.3 Just Dropped And It Broke The Internet (Beat Claude 7-2)</strong> — <a href="https://www.youtube.com/watch?v=G1P9hoH2CZI">AI Revolution</a> (14.5 min). The deepest single treatment of the day's headline story, including seven builds Abacus AI ran on its SuperComputer: four browser games GPT-6.3 built alone in under an hour each, a small model trained on one company's rules, and a 3D mermaid companion. It also digs into the safety-report "catch" the hype channels skip.</li>
+<li><strong>Someone Wrote a 27 KB AI OS. Where Are the Weights?</strong> — <a href="https://www.youtube.com/watch?v=JXm5fcMh4UY">Cloud Codes</a> (2 min). A quick local-LLM audit: the "27KB AI OS" kernel (llm.asm) doesn't contain the model — the Qwen3 weights live in a separate 614 MiB file that GRUB loads at boot. Useful context for anyone who read the "24KB OS out-decodes llama.cpp" headlines.</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<ul>
+<li><strong>Anthropic RSI and Claude Model 7 anticipation are all over the speculation channels.</strong> Your AI Guy (<a href="https://www.youtube.com/watch?v=9vc0s2Z7sLM">watch</a>) and Tech Unfiltered (<a href="https://www.youtube.com/watch?v=f5L3vAUWapw">watch</a>) both run with recursive self-improvement and superintelligence-by-2028 framing, with Claude Model 7 generating major anticipation. There is no primary source for any of this in today's material — it's build-up and prediction, not release news. File it under "monitor Anthropic's official channels" rather than acting on it.</li>
+<li><strong>"RSA encryption cracked" is circulating via the AI Search roundup</strong> (<a href="https://www.youtube.com/watch?v=8lfNEwiC9z0">watch</a>), alongside an "OpenAI math breakthrough." No primary source appears in the day's material. Cryptanalytic breaks of this magnitude are rare and routinely overhyped in roundups — wait for the paper before believing anything.</li>
+<li><strong>Open-weight releases are surfacing on secondary sources only, unverified.</strong> Turkey's "Bilge" open-weight Turkish-language model family (<sup class="cite"><a href="https://aiunderstanding.org/news/turkey-unveils-bilge-open-weight-turkish-language-ai-model-family">5</a></sup>) and Thinking Machines Lab's "Inkling 2 Mini" base model with no safety tuning (<sup class="cite"><a href="https://ontimebrief.com/en/2026/12/13/thinking-machines-lab-releases-open-weight-inkling-2-mini-base-no-safety-tuning/">8</a></sup>) both appeared in roundups, but neither has a confirmed official repo or announcement in the retrieved material. Treat as rumour until the repos are live.</li>
+<li><strong>llama.cpp's release cadence continues: b13171, dated Dec 11</strong> per the machine-notes tracker (<sup class="cite"><a href="https://machinenotes.com/releases/llama-cpp">10</a></sup>). Tracker-sourced rather than a primary announcement — but if you pin llama.cpp builds for local serving, it's a reason to check the changelog for the latest quant/backend fixes.</li>
+<li><strong>Datasette gained Bluesky sign-in.</strong> Simon Willison released datasette-auth-atproto 0.1 (<a href="https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/">release</a>), with an Advent Day 12 walkthrough (<a href="https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/">video</a>) covering the plugin plus an introduction to Datasette permissions. Handy if you run internal data portals and want frictionless auth for a team that's already on Bluesky/AT Protocol.</li>
+</ul>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<p><strong>Why Hiding Chain of Thought Didn't Stop Agent Distillation</strong> — <a href="https://www.youtube.com/watch?v=HtnJ985gmQc">Cloud Codes</a> (15 min).</p>
+<ul>
+<li>A small 4B open model reportedly jumped from 7% to 48% on agent benchmarks using GPT-5.6 Luna outputs — even though the OpenAI API hides raw reasoning tokens and encrypts chain-of-thought.</li>
+<li>The CoT-Proxy paper's key trick: the student learns multi-step decision-making from observable behaviour (actions, tool calls) rather than hidden reasoning — so encrypting CoT doesn't stop distillation.</li>
+<li>Open-teacher controls in the paper show the signal comes from outputs, not leaked reasoning.</li>
+<li>The open question Cloud Codes pushes: is distilling a closed API into an open-weight model legally and contractually a green light? For anyone building open agent models, this is the most useful 15 minutes of the day.</li>
+</ul>
+<p><strong>This 24KB OS Boots Straight Into AI (No Linux, No GPU)</strong> — <a href="https://www.youtube.com/watch?v=wM_xhWZvdlM">Cloud Codes</a> (10 min).</p>
+<ul>
+<li>The llm.asm "24KB OS" is real, but the framing is misleading: GRUB copies a 643 MB weights file into RAM before the kernel runs — the OS is tiny because the model isn't in it.</li>
+<li>"Out-decodes llama.cpp" claims need context; deleting Linux isn't what speeds up inference — the assembly kernel is, and the comparison is apples-to-oranges on workload and hardware.</li>
+<li>Takeaway for local-LLM folks: a custom assembly kernel is a neat curiosity, but llama.cpp/Ollama remain the practical path. The real lesson is how much of inference cost is memory bandwidth, not OS overhead.</li>
+</ul>
+<p><strong>Free Claude Code Alternative, No API Key</strong> — <a href="https://www.youtube.com/watch?v=r-L8ZRipJ74">Cloud Codes</a> (12 min).</p>
+<ul>
+<li>Freebuff promises a free, open-source coding agent with no API key and "unlimited" use — but the advertiser page and privacy policy reveal a different trade.</li>
+<li>BYOK alternatives send every unseen token loop straight to your card; Freebuff's business model is the thing to scrutinize before connecting it to your codebase.</li>
+<li>The video works out what "unlimited" actually costs and what a comparable agent task runs on your own API key — useful math for deciding whether "free" agents are worth it.</li>
+</ul>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong><a href="https://github.com/Generated-Computers/GCPU">Generated-Computers/GCPU</a></strong> (167★) — "The operating system for AI agents, running entirely inside the GPU." A provocative take on where the agent loop should live: keeping orchestration state inside the GPU rather than round-tripping through a CPU OS. Worth a weekend experiment if you run agents on vLLM or local stacks, especially as agentic workloads grow.</li>
+</ul>
+<h3 id="snowflake_1">Snowflake</h3>
+<ul>
+<li><strong><a href="https://github.com/Pooneh2023/weather-flights-elt-snowflake">Pooneh2023/weather-flights-elt-snowflake</a></strong> (2★) — a small ELT reference project (weather and flights data into Snowflake, per the name). Minimal template worth forking if you're onboarding to Snowflake/dbt patterns and want an end-to-end example to trace.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-12.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-12</span></a><a class="pager-link pager-next" href="2026-12-13-weekly.html"><span class="mono dim">Newer</span><span>Weekly Signal — 2026-12-13</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
