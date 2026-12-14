@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-14</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">14 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">9 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.009</span>
+      </div>
+      <h1>Daily Signal — 2026-12-14</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>OpenAI unveils Skydive: a computer-use agent that "does" while you talk</strong></p>
+<p>OpenAI today unveiled Skydive, a new ChatGPT capability that operates your computer directly, powered by the GPT-6.1 model family. The official release video describes it as "a whole new way of using your computer. Just tell it what you want, by speaking or typing, and watch it happen at lightning speed" (<a href="https://www.youtube.com/watch?v=PTuBIC_1tmc">PTuBIC_1tmc</a>). It's pitched as "the fastest way for AI to operate your computer, made possible by recent advancements in computer use speed, accuracy, and alignment from the GPT-6.1 model family" (<a href="https://www.youtube.com/watch?v=PTuBIC_1tmc">PTuBIC_1tmc</a>).</p>
+<p>The headline claims are speed and control: Skydive "can start working while you're still talking," and you can "switch between text and voice at any time," staying in control throughout (<a href="https://www.youtube.com/watch?v=PTuBIC_1tmc">PTuBIC_1tmc</a>). Sam Altman and the build team (Ari Weinstein, Ryan Hileman, Luke Miles, Hanson Wang, Tomer) demo it in a 23-minute session (<a href="https://www.youtube.com/watch?v=suIHOhNhgao">suIHOhNhgao</a>). The most striking signal is accessibility: Steve Way, who lives with a physical disability, told OpenAI that "if I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had" (<a href="https://www.youtube.com/watch?v=HyCI00V-rDA">HyCI00V-rDA</a>).</p>
+<p>How to make the most of it:</p>
+<ul>
+<li>Treat Skydive as a latency-first computer-use layer. The "starts working while you're still talking" design means you can dictate intent and let it run, then interject with text corrections mid-task — parallelise your supervision with its execution.</li>
+<li>For agent builders, the GPT-6.1 computer-use pipeline is the signal: speech-to-action latency is now a first-class design constraint worth optimising for in your own tool-calling agents.</li>
+<li>Watch the full demo (<a href="https://www.youtube.com/watch?v=suIHOhNhgao">suIHOhNhgao</a>) to see failure modes and guardrails before trusting it with anything destructive — computer-use agents still need supervision on irreversible actions.</li>
+</ul>
+<p><strong>Amazon jumps into the open-weight fight with "Ergo"</strong> <em>(unverified — video report only)</em></p>
+<p>Tech Unfiltered reports AWS has "officially introduced Ergo," a new open-weight model positioned directly against China's open-source push from DeepSeek and Alibaba. The claim: Ergo is "designed for advanced coding, complex r[easoning]..." and "developers can download, customize, and run on their own hardware" (<a href="https://www.youtube.com/watch?v=D2Yak7wJdy4">D2Yak7wJdy4</a>). Treat this as unverified until AWS posts official weights and a downloadable checkpoint — but if true, it's the biggest US-lab open-weight release of the quarter and squarely relevant to anyone running local models. I'd hold off retooling local stacks until we see real benchmarks and a llama.cpp-compatible build.</p>
+<hr />
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>A wave of model GAs hit Cortex AI on Dec. 10.</strong> Snowflake made <strong>Claude Haiku 5.5, Grok 4.7, Gemini 4 Carbon and Hydrogen, and GPT-6.1</strong> generally available in Cortex AI (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-cortex-models-ga">7</a></sup>), and added <strong>Google Gemini 4 Neon</strong> to AI Functions and Cortex Agents at GA (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-gemini-4-neon-ga">8</a></sup>). For cost optimisation this is the story: Haiku 5.5 at GA is the cheap-fast tier for high-volume classification, while GPT-6.1 covers the reasoning tier. Also new in preview: <strong>Moonshot AI's Kimi K3.1 Pro</strong>, a multimodal model in Cortex Inference (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-kimi-k31-pro-preview">11</a></sup>).</p>
+<p><strong>Governance: tokenization policies are now GA</strong> (Dec. 10) — the control-plane feature to pair with the new models if you're worried about sending sensitive columns to third-party inference (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-tokenization-policies-ga">12</a></sup>).</p>
+<p><strong>Two architecture reads:</strong> Snowflake published "AI in Travel: Data, Not Models, Drives ROI," walking through how Marriott, Accor, Jet2 and TUI built the data foundation for AI (<a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-in-travel-data-foundation">AI in Travel</a>) — a good argument template for convincing stakeholders that data plumbing, not model choice, is the ROI lever. Separately, "ETL vs. ELT vs. Zero-ETL: What Changes for SAP Data Teams" compares the three patterns and pitches SAP BDC Connect for Snowflake as a way to cut pipelines while preserving business context for AI (<a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/etl-vs-elt-vs-zero-etl-sap">ETL vs ELT</a>).</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>The dbt Wizard got new model-picker options.</strong> December release notes add <strong>GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra, and Claude Haiku 5.5</strong> to the dbt Wizard's model picker (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">1</a></sup>). Practical angle: if your team uses the Wizard to scaffold projects, Haiku 5.5 is the cost-conscious default, and GPT-6.2 Astra is the pick when you want the latest reasoning on trickier transformations.</p>
+<p><strong>Automating dbt docs with Cortex AI.</strong> A Snowflake community post shows how to generate dbt documentation metadata automatically using Snowflake Cortex AI — addressing the classic problem where "understanding lives only in the heads of the engineers who built the pipelines," which stalls onboarding and governance (<a href="https://medium.com/snowflake/ai-ready-data-starts-with-metadata-automating-dbt-documentation-with-snowflake-cortex-ai-b1eebd0b95a4">dbt docs automation</a>). If you own a schema with several hundred undocumented tables, steal this pattern this week.</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>CoCo + MCP for data engineering is the story of the week.</strong> A new Snowflake community walkthrough connects Snowflake Cortex Code (CoCo) to the rest of the engineering workflow via the Model Context Protocol (MCP), so that before changing a table, CoCo can answer three questions in one place: "What did the requester ask for? Which pipeline owns the table? How will I prove that the change works?" (<a href="https://medium.com/snowflake/snowflake-cortex-code-and-mcp-for-data-engineering-0ab5e0e7351d">CoCo + MCP</a>). That's exactly the evidence-gathering pattern that makes an agent trustworthy for schema changes.</p>
+<p><strong>Cortex AI Gateway tools went GA (Dec. 8)</strong> — expanding MCP-based access to governed business tools (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-cortex-ai-gateway-tools-ga">10</a></sup>). Pair this with another Dec. 8 change: <strong>long-running agent tool calls in the Snowflake-managed MCP server are now automatically backgrounded</strong> (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/new-features-2026">9</a></sup>) — meaning you can kick off a long tool call without blocking the agent thread. Real quality-of-life fix if you've had agents time out on slow warehouse queries.</p>
+<p><strong>Also read:</strong></p>
+<ul>
+<li>"I Tested Snowflake Decision: Opus-Level Accuracy at Under 1% of the Cost" — a hands-on comparison of Snowflake's Decision classification model against Jev, Claude Haiku and AI_CLASSIFY, including how much you can automate at 95% accuracy (<a href="https://medium.com/snowflake/i-tested-snowflake-decision-opus-level-accuracy-at-under-1-of-the-cost-a9931c36da4d">Snowflake Decision</a>).</li>
+<li>"One Agent to Route Them All" — a builder's guide to combining three specialist Cortex Agents into a multi-domain orchestrator, covering tool routing, playbook scoping and semantic view reuse (<a href="https://medium.com/snowflake/one-agent-to-route-them-all-how-i-built-a-multi-domain-orchestrator-agent-on-snowflake-cortex-d82ccc8fa878">Orchestrator agent</a>).</li>
+</ul>
+<hr />
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong>Amazon Just Dropped A Free AI To Take On China..</strong> — Tech Unfiltered (<a href="https://www.youtube.com/watch?v=D2Yak7wJdy4">watch</a>) — 15.5 min
+   The only current source on Amazon's Ergo open-weight release; worth watching to calibrate how real it is and whether it genuinely competes with DeepSeek and Alibaba on local hardware.</p>
+</li>
+<li>
+<p><strong>GPT-6.3 Astra is on ANOTHER LEVEL! OpenAI's Best AI Model!</strong> — Your AI Guy (<a href="https://www.youtube.com/watch?v=ebftiQLFFrw">watch</a>) — 19.6 min
+   A model-comparison roundup positioning GPT-6.3 Astra against Anthropic's Fable, Google's Gemini and more — the kind of multi-model digest that saves you reading six separate release posts.</p>
+</li>
+<li>
+<p><strong>OpenAI's AI Just Created Math That Humans Can't Understand... And It WORKS</strong> — AI Revolution (<a href="https://www.youtube.com/watch?v=lHpkLmgezHo">watch</a>) — 20.4 min
+   The wildest claim of the day (an unreleased internal model posting proofs of major conjectures); treat as unverified, but the implications for eval design are enormous.</p>
+</li>
+</ol>
+<hr />
+</details><h2 id="headlines">Headlines</h2>
+<p><strong>OpenAI's unreleased model posts proofs of major conjectures — unverified.</strong> AI Revolution reports OpenAI released 12 math papers from an unreleased internal model claiming proofs of Schanuel's conjecture, the abc conjecture and the extended Riemann hypothesis "in a single drop," running on a new "arithmetic tensor geometry" theory. It landed five days after Anthropic's Levent Alpöge announced Claude-assisted results on some of the same problems, with MIT's Lean checks run via Claude Code (<a href="https://www.youtube.com/watch?v=lHpkLmgezHo">lHpkLmgezHo</a>). Huge if true — but there's no primary source in today's material, so treat the proof claims as rumour until peer review or a verified paper. The eval takeaway: formal-verification harnesses (Lean) are becoming the arbiter of "does the model's math actually work."</p>
+<p><strong>DeepMind's AlphaFold maps the kinome.</strong> Two Minute Papers covers the new AlphaFold Kinome work — "mapping the internal wiring of the cell" (<a href="https://www.youtube.com/watch?v=pcAHBLaR3jY">pcAHBLaR3jY</a>). Not directly in your stack, but a reminder that science models keep producing real-world results.</p>
+<p><strong>Mozilla is using GPT-6.1 Cyber to harden Firefox.</strong> OpenAI published a customer story where Mozilla Distinguished Engineer Brian Grinstead describes building on existing security tooling with GPT-6.1 Cyber (<a href="https://www.youtube.com/watch?v=Z7DGtitGhp4">Z7DGtitGhp4</a>). If you do security-adjacent agent work, this is a concrete enterprise deployment worth skimming.</p>
+<p><strong>LVMH and OpenAI announce a partnership.</strong> At Adopt AI in Paris, LVMH's Group IT &amp; Technology Director and OpenAI's EMEA MD announced a partnership giving LVMH "direct access to OpenAI's latest models and engineers" across its Maisons (<a href="https://www.youtube.com/watch?v=dl9dNV0OlAs">dl9dNV0OlAs</a>). Enterprise/AI-governance signal more than engineering signal, but relevant to how big companies buy AI.</p>
+<p><strong>shot-scraper can now record agents' work as video.</strong> Simon Willison shipped <code>shot-scraper video</code>, a YAML-driven command that helps agents make videos of their work, as part of Datasette Advent (<a href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/">shot-scraper video</a>). Useful for documenting agent runs and debugging headless browser flows.</p>
+<p><strong>The subscription-arbitrage debate: Google's $200 plan vs Claude's $20.</strong> Cloud Codes breaks down claims that both Claude Ultra and Google AI Ultra deliver "over ten thousand dollars a month in API value," then asks how many real coding tasks each subscription actually finishes — because "headline tokens don't equal completed work" (<a href="https://www.youtube.com/watch?v=lxFpCEk3HaA">lxFpCEk3HaA</a>). Directly useful when your employer asks which plan to buy.</p>
+<p><strong>Microsoft Research's FreeHand: strip the harness, keep the model.</strong> Cloud Codes covers a Microsoft Research paper showing that stripping nearly every built-in tool, workflow rule and auto-compaction trigger from around Claude Opus 5.5 — leaving a single bash tool and a short prompt — yields higher coding-benchmark scores at lower cost per task than Claude Code (<a href="https://www.youtube.com/watch?v=ff4dqhS0vVk">ff4dqhS0vVk</a>). Strong challenge to the "more scaffolding = better agent" assumption.</p>
+<p><strong>Postgres vs Redis vs Kafka — the "just use Postgres" thesis, stress-tested.</strong> Cloud Codes follows a signup handler through PostgreSQL 19's auditing features to see whether built-in Postgres can really replace Redis and Kafka in production, including event-replay and rollback-ordering failures (<a href="https://www.youtube.com/watch?v=17RGGSYg5Os">17RGGSYg5Os</a>). Relevant if you're trimming your data stack's moving parts.</p>
+<hr />
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<p><strong>Introducing Skydive in ChatGPT: Use your computer at the speed of thought</strong> — OpenAI (<a href="https://www.youtube.com/watch?v=suIHOhNhgao">watch</a>) — 23.2 min</p>
+<ul>
+<li>Sam Altman, Ari Weinstein, Ryan Hileman, Luke Miles, Hanson Wang and Tomer demo end-to-end; the interesting bits are failure modes and how the team talks about "alignment" in the computer-use loop.</li>
+<li>The GPT-6.1 model family is the engine — computer-use speed and accuracy are the named improvements, which maps to the same problems you'd hit building a local agent that drives a browser.</li>
+<li>Why it didn't make the playlist: it's a single-product deep dive, and you'll get the gist from the 2.3-minute official intro (<a href="https://www.youtube.com/watch?v=PTuBIC_1tmc">PTuBIC_1tmc</a>).</li>
+</ul>
+<p><strong>How 6sense Ships Production Software in 2.5 Weeks With AI Agents</strong> — Snowflake Developers (<a href="https://www.youtube.com/watch?v=2s1aQsvyhDM">watch</a>) — 31.1 min</p>
+<ul>
+<li>6sense's orchestrator agent runs the entire product-development lifecycle and "pings humans only when architectural approvals are needed" — a concrete production architecture for agentic SDLC (<a href="https://www.youtube.com/watch?v=IGUf3m7mZ-U">IGUf3m7mZ-U</a>).</li>
+<li>The honest bit: 1.5 years of AI coding tools "failed to move the needle on real product velocity" before they rebuilt the SDLC — useful calibration if your org is still on plain copilot-style assistance.</li>
+<li>Why it didn't make the playlist: long single-case deep dive; great for your commute, wrong shape for a roundup playlist.</li>
+</ul>
+<p><strong>This Astra 6.3 Feature Might Be the Future of AI Agents</strong> — Devsplainers (<a href="https://www.youtube.com/watch?v=cT3C1PujpqE">watch</a>) — 7.9 min</p>
+<ul>
+<li>GPT-6.3 Astra's new "Persistent mode" swaps the reasoning-effort dial for a 24-hour clock, letting the model work on one task for hours or more than a day without a new prompt.</li>
+<li>The caveat that matters: it "can empty a ChatGPT Plus allowance in about half an hour" — a cost-control warning before you enable it.</li>
+<li>Why it didn't make the playlist: single-feature explainer; the cost warning is the nugget worth keeping.</li>
+</ul>
+<hr />
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong><a href="https://github.com/AlexHash847/bug-bounty-platform">AlexHash847/bug-bounty-platform</a></strong> (47★) — AI bug-bounty automation with 9 agents, a scope controller and a per-agent model, self-hosted and local-first with a Windows exe + Linux binary. The OpenAI-compatible hook and local-first stance make it a fun testbed for multi-agent recon against your own infra.</li>
+<li><strong><a href="https://github.com/warmsum/web2cli">warmsum/web2cli</a></strong> (45★) — "Record any website once and compile it into a local CLI and MCP server with 0 runtime LLM tokens." A genuinely clever pattern: record a site interaction, freeze it as a deterministic CLI/MCP tool, and skip inference cost on repeat flows. Directly useful for building cheap tool servers for agents.</li>
+<li><strong><a href="https://github.com/jhayem0318/datadog-sre-agent">jhayem0318/datadog-sre-agent</a></strong> (1★) — An AI SRE agent for Datadog doing cross-signal correlation, incident investigation and root-cause analysis with "evidence-driven insights." Young repo, but the observability-plus-agent angle is squarely in your lane if you run data pipelines and need to triage incidents faster.</li>
+</ul>
+<hr />
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <strong><a href="https://github.com/Carm1ne6/jailbreak-every-ai">Carm1ne6/jailbreak-every-ai</a></strong> (121★) — One-command jailbreak for Claude Code, Codex and Antigravity (plus claude.ai, ChatGPT, Grok Bot), with byte-for-byte undo. Directly relevant to agent security; use defensively to test your own harnesses.</li>
+<li><a href="https://github.com/DrHazemAli/well-architected">DrHazemAli/well-architected</a> (88★) — A mission-critical software architecture framework with SLIs, error budgets, guardrails and a CLI covering design, verification and operation.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-13-weekly.html"><span class="mono dim">Older</span><span>Weekly Signal — 2026-12-13</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
