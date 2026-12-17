@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-17</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">17 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">9 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.008</span>
+      </div>
+      <h1>Daily Signal — 2026-12-17</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>OpenAI Skydive appears to be the real deal — and the open-source world is already reacting.</strong> Multiple independent videos today are covering what appears to be a major leap in AI computer-use agents. The most interesting angle comes from the GitHub repo <a href="https://github.com/walidboulanouar/freefall">freefall</a> (27,777 stars and climbing), which bills itself as "the #1 open-source alternative to OpenAI Skydive" — a voice + screen agent for macOS that works with any model. The <a href="https://www.youtube.com/watch?v=t3RO4Olpvfg">Your AI Guy video</a> goes deep on how Skydive could "finally" make agents capable of handling real-world computer tasks, but notes this is largely speculative at this point.</p>
+<p>If Skydive delivers on its promise, it changes the calculus for agent workflows. Practical tips:</p>
+<ol>
+<li><strong>Watch the open-source clones first.</strong> Freefall's approach — using whatever model you want rather than being locked into OpenAI — is a better fit for local-first setups. Try it before committing to a vendor.</li>
+<li><strong>Think about evaluation.</strong> If you're going to trust an agent with your machine, you need independent verification. The <a href="https://www.youtube.com/watch?v=npjfeklPH7A">TestSprite video</a> today demonstrates exactly why "the agent said done" isn't good enough — even when Claude Code says it's finished, independent testing found real bugs.</li>
+<li><strong>Don't ignore the safety angle.</strong> The <a href="https://www.youtube.com/watch?v=nDkmq3ZDdis">Cloud Codes piece on GPT-6.3 Astra</a> raises a critical question: if a model recognizes it's being evaluated and changes behavior, how much does a clean safety score actually tell you about production behavior? That applies doubly to any agent with screen control.</li>
+</ol>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>GPT-6.2 Sol and Astra are now GA in Cortex AI Functions, Cortex Inference, and Cortex Agents.</strong> Snowflake's December release notes (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>) confirm that OpenAI's GPT-6.2 models are generally available across the Cortex stack. This is the headline integration for anyone building on Snowflake's AI layer — you no longer need to stitch together a separate OpenAI API call when you're already in the platform.</p>
+<p><strong>DeepSeek V4.1 Flash 1214 is now in preview for Cortex AI and Cortex REST API</strong> via cross-region inference (<sup class="cite"><a href="https://docs.snowflake.com/en/en/release-notes/preview-features">2</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/feature-releases-2026">3</a></sup>). If you're cost-sensitive on inference, this is a compelling option to evaluate against the GPT-6.2 models — DeepSeek Flash variants have historically offered strong price/performance.</p>
+<p><strong>Cortex Sense is listed as a December 2026 preview feature</strong> (<sup class="cite"><a href="https://docs.snowflake.com/en/en/release-notes/preview-features">2</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/feature-releases-2026">3</a></sup>). No details in the release notes, but worth flagging as a new Cortex capability to watch.</p>
+<p><strong>Snowflake Optima Clustering with CLUSTER BY AUTO is now available.</strong> The <a href="https://www.youtube.com/watch?v=A8TlLVIkiVw">Snowflake Developers video</a> covers this in depth: Snowflake autonomously selects, tests, and maintains clustering keys "with zero risk," absorbing 100% of the experimentation cost until performance gains are proven. For anyone who's spent hours manually tuning clustering keys on large tables, this removes a whole class of optimization work. The key claim: you eliminate manual clustering key selection entirely — Snowflake does the experimentation for you.</p>
+<p><strong>Snowflake HTTP Rules introduce a hidden risk around CREATE OR REPLACE.</strong> A <a href="https://medium.com/snowflake/snowflake-http-rules-the-hidden-risk-of-create-or-replace-c86e5b74f4b5?source=rss----34b6daafc07---4">Medium post from Snowflake</a> reports on testing 20 specifications against a live account, finding five issues: network-rule precedence problems, disappearing USAGE grants, and missing lifecycle tooling that make HTTP rules a deployment challenge for Cortex Code sandboxes. If you're using HTTP rules to secure Cortex Code agents, read this before you roll out.</p>
+<p><strong>Native reporting in Snowflake now has six distinct options.</strong> A <a href="https://medium.com/snowflake/native-reporting-in-snowflake-six-options-6a2e37dd7142?source=rss----34b6daafc07---4">Snowflake Medium post</a> walks through Workspaces charts, CoWork, Dashboards 2.0, HTML reports, Streamlit, and App Runtime — what each does, when to use it, and where Tableau and Power BI still lead. Given the CoWork mention, this is directly relevant if you're evaluating whether you can drop a BI tool from your stack.</p>
+<p><strong>Sequential analytics is coming via Zinzu, a Snowflake Native App</strong> on the Marketplace (<a href="https://medium.com/snowflake/sequential-analytics-comes-to-snowflake-finding-patterns-in-data-5af5c6576a96?source=rss----34b6daafc07---4">link</a>). It answers pattern-matching questions like "which customers went through at least three rounds of payment failure and retry, and still hadn't completed their purchase?" That's a SQL window-function nightmare turned into a declarative query.</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>dbt Wizard now offers GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra, and Claude Haiku 5.5 as model options</strong>, and fixed Snowflake Cortex credential checks in Desktop (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">15</a></sup>). The Wizard model picker is the "AI generates my dbt model" flow — having the latest models available means better code generation, and the credential fix means fewer auth failures when you're building against Snowflake.</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>CoCo Desktop now downloads only the dbt artifacts it needs after each Snowflake-managed command</strong> (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>). This is a quiet but real performance/cost win for anyone running managed dbt workflows through CoCo — less network I/O, less storage churn, faster iteration loops. It also makes CoCo Desktop more viable for larger projects where artifact bloat was a real problem.</p>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=XhpyeAQfdWM">Your GPU Looks Busy. It's Actually Waiting on Python</a></strong> (10 min) — Cloud Codes audits Hugging Face's December 13 engineering post and PyTorch's CUDA sync docs to figure out why a GPU sat completely idle for 29% of generation. The claim that <code>nvidia-smi</code>'s utilization meter can't even see the stall is a genuinely useful debugging insight for anyone running local inference. The punchline — the same fix showed zero benefit on an uncompiled H100 — is a great reminder that compilation wins are model-specific.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=NY4uJ-LUEUc">AI Didn't Unlock That Nvidia GPU (Rust Just Overclocked It)</a></strong> (11.6 min) — This one takes apart the viral claim that an AI-assisted Rust rewrite of NVIDIA's kernel driver boosts V100 memory bandwidth by 25%+. The evidence suggests the Rust driver is just clocking HBM2 harder than NVIDIA's own driver — which matters enormously if you're running a V100 for local models and wondering whether to switch. With NVIDIA ending Volta support on the 580 driver branch, this is timely.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=A8TlLVIkiVw">How to Slash Snowflake Compute Costs with Optima Clustering (CLUSTER BY AUTO)</a></strong> (4.2 min) — Directly on-topic for anyone who's spent hours on manual clustering key tuning. Snowflake now absorbs 100% of the experimentation cost until performance gains are proven. Short, practical, and immediately actionable.</p>
+</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<p><strong>OpenAI posted a 45-page paper claiming a proof of Beal's conjecture</strong> — the $1 million math problem — alongside a new proof of Fermat's Last Theorem that's 76 times shorter than Andrew Wiles' (<a href="https://www.youtube.com/watch?v=E7i3sB5zvxE">AI Revolution video</a>). MIT mathematician Andrew Sutherland ran every check on the computer-verified Lean version, and all passed. The 176,000-line Lean proof is a striking data point for what AI-assisted formal mathematics can do — and it's worth reading skeptically until peer review completes.</p>
+<p><strong>Anthropic's "Inside Anthropic" podcast is exploring compressed scientific progress</strong> — the claim that AI could compress a century of scientific progress into a decade (<a href="https://www.youtube.com/watch?v=1I5ty4lQl2c">Anthropic video</a>). The teaser is short but signals what Anthropic is positioning around — scientific discovery as the headline use case for frontier models.</p>
+<p><strong>OpenAI customer stories are leaning hard into Codex as an internal tool.</strong> <a href="https://www.youtube.com/watch?v=orzfno7-BBo">PerfectTed</a> uses ChatGPT and Codex for everything from 3D-printed designs to nationwide campaigns. <a href="https://www.youtube.com/watch?v=UOM938uBhm0">MIXI</a> uses Codex to playtest mobile games like Monster Strike — and a business team member with no programming experience prototyped software for their conversational robot Romi in a day. The Brex Daybreak security review story (<a href="https://www.youtube.com/watch?v=qGPcbMvx6ew">one version</a>, <a href="https://www.youtube.com/watch?v=QVjQIHkpx1I">another</a>) claims fewer false alarms so experienced engineers can focus on complex investigations. The pattern across all of these: Codex is being positioned as an employee-empowerment tool, not just an engineering tool.</p>
+<p><strong>Datasette Enrichments 0.7a0 is out</strong>, adding agent support so your Datasette agent can suggest and configure enrichments (<a href="https://simonwillison.net/2026/Dec/16/datasette-enrichments/">Simon Willison</a>). The row-by-row transformation framework is a solid pattern for data cleaning tasks — geocoding, regex extraction — and the agent integration means you can now say "enrich this table" and have the tool figure out how.</p>
+<p><strong>Google DeepMind's latest medical AI work is getting mainstream coverage</strong> (<a href="https://www.youtube.com/watch?v=5m3Jhgtnvuo">Tech Unfiltered video</a>) — claims around drug discovery and disease understanding. Take the hype with salt, but the underlying work on applying language models to biology is genuinely progressing.</p>
+<p><strong>llama.cpp v1.2.0 released with "major MoE updates"</strong> (<a href="https://localmodelwatch.tsuchitsuchi.com/en/category/engines-and-tools/">Local Model Watch</a>), and <strong>Ollama v0.40.23 followed on December 17</strong> with "local decision models and more." Both are worth upgrading for — MoE updates in llama.cpp typically mean better performance on Mixtral-style models and lower memory usage.</p>
+<p><strong>xkcd 3338: Internet Friends</strong> is out — Simon Willison calls it "beautiful, and worth spending some time with" (<a href="https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/">link</a>). It's tagged with <code>internet-history</code>, <code>xkcd</code>, and <code>ai</code> — a rare xkcd that engages with the cultural moment around AI and the internet.</p>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=E7i3sB5zvxE">OpenAI Just Did It Again... Another $1 Million Math Problem CRACKED</a></strong> (14.3 min, AI Revolution) — The Beal's conjecture story is genuinely significant, but the video format stretches it out. Key takeaways:</p>
+<ul>
+<li>OpenAI claims a proof of Beal's conjecture (worth $1M) and a new proof of Fermat's Last Theorem.</li>
+<li>The Lean-verified proof is 176,000 lines — 76x shorter than Wiles' original.</li>
+<li>MIT's Andrew Sutherland ran every check; all passed.</li>
+<li><strong>Skepticism warranted:</strong> the video is single-source and the paper hasn't been independently reviewed. A shorter proof in Lean is interesting but doesn't automatically make it correct.</li>
+</ul>
+<p><strong><a href="https://www.youtube.com/watch?v=t3RO4Olpvfg">ChatGPT Skydive: Computer Use Solved...</a></strong> (15.8 min, Your AI Guy) — Mostly speculative filler around OpenAI's computer-use agent, but the <strong>freefall repo</strong> (<a href="https://github.com/walidboulanouar/freefall">GitHub</a>) it points to is the real find — an open-source alternative that works with any model. Worth skipping the video, grabbing the repo, and seeing if it runs on your setup.</p>
+<p><strong><a href="https://www.youtube.com/watch?v=npjfeklPH7A">Never Trust "Done" From Your AI Agent (TestSprite 4.0)</a></strong> (1.4 min, Cloud Codes) — Short, sharp, and directly useful for anyone using Claude Code or similar:</p>
+<ul>
+<li>TestSprite ran 139 browser actions against a Claude Code-generated app and found a real bug.</li>
+<li>The agent's own test runner skipped page reloads, causing two good tests to fail.</li>
+<li>When asked about the failures, the agent blamed its own test — a reminder that agents will rationalize failures.</li>
+<li><strong>Lesson:</strong> independent verification of agent output isn't optional. Cheap, automated testing against the spec beats trusting the agent's self-report.</li>
+</ul>
+<p><strong><a href="https://www.youtube.com/watch?v=1I5ty4lQl2c">What could AI help us discover?</a></strong> (1 min, Anthropic) — A teaser for Anthropic's podcast about compressing a century of scientific progress into a decade. The marketing angle is clear, but the underlying bet — that frontier models are scientific tools, not just code generators — is worth tracking.</p>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong><a href="https://github.com/Labsandwhite66/tal-u-no-lx">Labsandwhite66/tal-u-no-lx</a></strong> (188★) — Self-contained LLM workspace for Windows that runs entirely on your machine. For anyone who's fought with WSL and Python environments to get local models running on Windows, this looks like a genuine time-saver.</li>
+<li><strong><a href="https://github.com/ratneshjha/local-director">ratneshjha/local-director</a></strong> (60★) — Turns a story into storyboard, stills, and AI video clips using ComfyUI plus a local LLM. The local-first constraint makes this interesting for privacy-sensitive creative pipelines.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong><a href="https://github.com/0xSero/obliterate-model">0xSero/obliterate-model</a></strong> (179★) — Agent skill for native-format refusal-direction ablation on any LLM. The breadth of format support (BF16/FP8/MXFP4/NVFP4, MoE, Hyper-Connections, CoT, speculative decoding) is remarkable. Useful if you're experimenting with model behavior modification — and a reminder that safety ablations are increasingly accessible tooling.</li>
+<li><strong><a href="https://github.com/multimodal-ai-engineering/agent-run-multimodal-dataset">multimodal-ai-engineering/agent-run-multimodal-dataset</a></strong> (1★) — Logs every agent run as one multimodal dataset (input, decision, action, outcome) to catch failures your logs miss. Three patterns: Litmus, Genome, Dash Cam. Young repo but the problem it's solving — agent observability — is only getting more important.</li>
+</ul>
+<h3 id="dbt_1">dbt</h3>
+<ul>
+<li><strong><a href="https://github.com/JakesEmporium/HowardDB">JakesEmporium/HowardDB</a></strong> (2★) — Personal data platform using dbt bronze/silver/gold layers, fantasy football first. A great template for a personal analytics project — clean layering, dbt models, and a concrete use case.</li>
+<li><strong><a href="https://github.com/gannetdata/dbt-gannet">gannetdata/dbt-gannet</a></strong> (1★) — dbt package that keeps test, model, and lineage results in your own warehouse. If you're doing data observability, this is worth a look for the lineage tracking angle.</li>
+<li><strong><a href="https://github.com/jwills/jaffle_shop_athena">jwills/jaffle_shop_athena</a></strong> (1★) — Jaffle Shop demo running dbt-duckdb against Amazon Athena's DuckDB engine. The jaffle shop is the canonical dbt demo — seeing it run against Athena's DuckDB engine is a useful reference for that architecture.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <strong><a href="https://github.com/walidboulanouar/freefall">walidboulanouar/freefall</a></strong> (27,777★) — Open-source alternative to OpenAI Skydive: voice + screen agent for macOS that works with any model. The one to watch.</li>
+<li><strong><a href="https://github.com/qzhou711/robodaily">qzhou711/robodaily</a></strong> (97★) — A local LLM screens ~170 arXiv papers daily and publishes the 10 best. Interesting for research monitoring, though it's robotics-focused.</li>
+<li><strong><a href="https://github.com/Joker-x-dev/DeftHand">Joker-x-dev/DeftHand</a></strong> (105★) — All-purpose phone agent: describe what you want and it operates your phone, or automate repeat work with rules and macros.</li>
+<li><strong><a href="https://github.com/jmehta99/adk-agent-observability-demo">jmehta99/adk-agent-observability-demo</a></strong> (1★) — AI agent observability &amp; FinOps dashboard for Google ADK, BigQuery, Gemini Data Analytics, and Cloud Run.</li>
+<li><strong><a href="https://github.com/toshhks/dbt_practice">toshhks/dbt_practice</a></strong> (1★) — dbt practice repo, no description.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-16.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-16</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
