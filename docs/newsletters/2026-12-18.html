@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-18</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">18 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">8 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.011</span>
+      </div>
+      <h1>Daily Signal — 2026-12-18</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>DeepSeek drops a new V4.1 Flash snapshot — and the open-weight scene is buzzing.</strong> The AI Search channel's hands-on review of <strong>DeepSeek-V4.1-Flash-1214</strong> calls it the best open AI model right now, putting it at the centre of today's open-weight conversation (<a href="https://www.youtube.com/watch?v=1XM6xhu2R2I">video</a>, <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Hugging Face</a>). The review is unusually broad: graphic design generation, reverse-engineering content from video, audio understanding, Blender property VR, CAD mechanical tests, PCB layout, 3D character modelling and tumour identification from medical imagery. That breadth — text, vision, audio and domain-specialised tasks in one open-weight model — is the story. One caveat: this release didn't surface in the independent deep-research pass, so treat the "best open AI model" verdict as a reviewer claim rather than a benchmark consensus.</p>
+<p>How to make the most of it:</p>
+<ul>
+<li><strong>Pull it and benchmark on your own hardware.</strong> "Flash" implies throughput-first design, so verify tokens/sec and VRAM footprint via llama.cpp/Ollama or vLLM on the exact GPUs you actually run — don't trust review demos for your capacity planning.</li>
+<li><strong>Prefers quantized builds for smaller rigs.</strong> If you're on a 24–48 GB consumer/workstation setup, GGUF/AWQ quantizations are what will decide whether this replaces your current local model — check availability on Hugging Face before committing (<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">model page</a>).</li>
+<li><strong>Re-run your own eval suite.</strong> A demo list covering CAD, PCB and tumour identification is impressive, but the practical bar is your code generation, data QA and agent tasks — run your standard evals before switching anything in production.</li>
+</ul>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>Ericsson + Snowflake for telecom data products.</strong> Ericsson's Telco DataOps Platform is now positioned to turn fragmented telecom data into governed data products on Snowflake, aimed at analytics, AI and autonomous network operations (<a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/ericsson-snowflake-telecom-data">Snowflake blog</a>). Worth reading if you're ever in regulated, data-product-heavy industries — the governance story is the interesting part, not the telecom specifics.</p>
+<p><strong><code>openai-gpt-6.3-astra</code> hits public preview on Snowflake.</strong> The model is now available in the platform, which matters if you're calling OpenAI models from Snowflake pipelines or Cortex workloads (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">release notes</a>).</p>
+<p><strong>AI_EXTRACT updates went GA on Dec 10.</strong> The document/entity extraction feature has its GA stamp, so production extraction workloads on Snowflake now have a stable target (<a href="https://docs.snowflake.com/en/en/release-notes/new-features">feature notes</a>).</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>The dbt Wizard model picker gained new AI model options.</strong> As of Dec 17, the release notes list <strong>GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra and Claude Haiku 5.5</strong> as choices in the Wizard (<a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">dbt release notes</a>). Practical take: if you use the Wizard for AI-assisted modelling, newer model selections can meaningfully change generation quality — and Haiku 5.5 is the obvious cheap/fast option for high-volume model generation.</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>CoCo can now diagnose slow Snowflake queries while they're still running.</strong> Product Manager Vignesh Siva demos "Investigate Running Query" in CoCo, which tells you whether an active query is stuck, queued, blocked or about to finish — instead of waiting for post-execution diagnostics after your SLA has slipped (<a href="https://www.youtube.com/watch?v=jOxFhhRkVxw">Snowflake Developers video</a>). This is the rare AI-assistant feature that directly targets the worst part of being on call for a data platform.</p>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong>Deepseek did it again!</strong> — AI Search, 23 min (<a href="https://www.youtube.com/watch?v=1XM6xhu2R2I">watch</a>) — The day's biggest open-weight story, reviewed in depth: the video walks through graphic design, video reverse-engineering, audio understanding, Blender, CAD, PCB layout, 3D character modelling and tumour identification on DeepSeek-V4.1-Flash-1214. It's a model-release roundup in one sitting, exactly the format this brief wants.</p>
+</li>
+<li>
+<p><strong>Anthropic Insiders Just Testified Under Oath... It's WORSE Than We Thought</strong> — AI Revolution, 22 min (<a href="https://www.youtube.com/watch?v=W2Hgp7LWfT0">watch</a>) — A broad AI-news roundup covering the four-state lawsuit seeking to pause new high-risk AI from OpenAI, Anthropic, Google, Meta and SpaceX. Notable claims: an ex-Anthropic safety lead says a security rule was cut eight days before a launch, fired OpenAI researchers say launch teams approved their own safety cases, and Anthropic is reportedly running 43,000 AI agents.</p>
+</li>
+<li>
+<p><strong>They Trained an AI on 50,000 AIs. Here's the Catch</strong> — Cloud Codes, 10 min (<a href="https://www.youtube.com/watch?v=Hmp4LlbYwkU">watch</a>) — A skeptical audit of Weight Space Labs' Theta model, which claims to train neural networks "nearly three times faster." The video digs into how a model trained on 50,000 Hugging Face models (median size 282M params) actually compresses and rebuilds networks — and what accuracy, per-step cost and scale you trade for that 2.8× headline. Right in line with this briefing's anti-hype stance.</p>
+</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<p><strong>Anthropic opens Claude Conjectures with up to $100M in grants.</strong> The molecular biology team used Claude to generate tens of thousands of candidate discoveries; the first several hundred are now in an open catalog, and Anthropic is funding scientists to test them (<a href="https://www.youtube.com/watch?v=1tyywaRhWck">Anthropic video</a>, <a href="https://anthropic.com/podcast/the-latest-from-our-biology-team">podcast episode</a>). Acknowledged openly: some won't hold up, some may already be known — but the model is used as a discovery generator at a scale no wet lab could match.</p>
+<p><strong>CodeRabbit put GPT-6.3 Astra through thousands of real pull requests.</strong> The code-review company replayed PRs from open-source projects and found Astra generated roughly 20% more review comments than the previous Astra/Sol generation, with fewer duplicates, particularly on multi-file bugs (<a href="https://www.youtube.com/watch?v=OdtnEOckO10">OpenAI video</a>). Useful signal if you're evaluating code-review models on your own repos rather than the usual leaderboards.</p>
+<p><strong>OpenAI's "dot" assistant lands on Apple Watch and CarPlay.</strong> The dot can now push proactive notifications to your wrist and be called hands-free from the car; in one demo, the dot finds a door code in Slack before the user reaches the door (<a href="https://www.youtube.com/watch?v=c0lNaI0BaUM">Apple Watch video</a>, <a href="https://www.youtube.com/watch?v=ATvEGA9jpeM">CarPlay video</a>). The more interesting bit is the agentic workflow: the CarPlay demo has the dot update two developer docs to GPT Live 1.1, run the demo, and open a draft PR — voice-driven development is becoming a real product surface.</p>
+<p><strong>ChatGPT plugin developers get analytics and device access.</strong> Over 25,000 plugins now exist for ChatGPT and Codex, and the new developer updates add camera/microphone access, pre-submission issue detection, and an analytics dashboard showing drop-off, retention and which tools/skills people use most (<a href="https://www.youtube.com/watch?v=bu_S9DR5cjs">OpenAI video</a>). If you build on ChatGPT plugins, this is the closest thing to product analytics the ecosystem has offered.</p>
+<p><strong>Simon Willison's llm-openai-via-codex plugin is fixed for current LLM releases.</strong> Version 0.1a1 reuses your existing OpenAI Codex/ChatGPT session, billing models to your subscription (<a href="https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/">release post</a>). Practical for anyone on the LLM CLI: access to subscription-billed models without separate API keys.</p>
+<p><strong>Quotes worth carrying into your design meetings.</strong> Simon Willison surfaces Hang Xu's observation that AI design tools go broad and complex first, forcing the designer to actively scale the scope back down — the opposite of the MVP playbook (<a href="https://simonwillison.net/2026/Dec/18/hang-xu/">link</a>). Separately, Gilad Edelman writes about the writers who lose their audience to prompted prose — the collateral damage of AI-generated literature going undetectable (<a href="https://simonwillison.net/2026/Dec/18/gilad-edelman/">link</a>).</p>
+<p><strong>Datasette Paper brings collaborative markdown documents to Datasette.</strong> Alex Garcia demonstrates the plugin in the Datasette Advent series — collaborative editing inside a tool that's already your data workspace (<a href="https://simonwillison.net/2026/Dec/17/datasette-paper/">demo</a>). Nice pattern if you want docs and data to live in the same system.</p>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<ol>
+<li><strong>Don't Pay $100 for ChatGPT Skydive (Do This Instead)</strong> — Devsplainers, 9 min (<a href="https://www.youtube.com/watch?v=PpEImL4R2Lk">watch</a>)</li>
+<li>OpenAI's Skydive voice-controlled Mac agent is locked behind the $100/month Pro plan, and open-source clones (Freefall, Opensky) hit GitHub within days.</li>
+<li>The structural gap: Skydive watches your screen as live video; clones take one screenshot at a time.</li>
+<li>
+<p>On a free local model on a 16–32 GB Mac, "most real jobs fail," and the clone setup grants full control of your Mac. Skydive's own catch: Pro's $100 buys roughly five hours of use. Verdict: the clones aren't replacements yet.</p>
+</li>
+<li>
+<p><strong>Your AI Agent Wastes Tokens Taking Screenshots. Do This Instead.</strong> — Cloud Codes, 12 min (<a href="https://www.youtube.com/watch?v=9VuKHN-Kkvg">watch</a>)</p>
+</li>
+<li>Anthropic's computer-use docs default to a screenshot after every step — one Save click costs two full-screen images, both resent with conversation history on every later turn.</li>
+<li>Vercel Labs' open-source agent-desktop reads the OS accessibility tree instead, but benchmark research found accessibility trees can make desktop agents significantly slower.</li>
+<li>
+<p>The takeaway isn't "tree beats screenshot"; it's that the observation interface should match the task, and token costs compound fast when history is resent every step.</p>
+</li>
+<li>
+<p><strong>Developers Are Replacing LangGraph With Plain Folders (icm-architect)</strong> — Cloud Codes, 9 min (<a href="https://www.youtube.com/watch?v=Ou8giSo3mis">watch</a>)</p>
+</li>
+<li>icm-architect hit #1 on GitHub's daily trending on Dec 7, claiming to replace stateful orchestration frameworks like LangGraph with numbered folders and markdown files.</li>
+<li>The pipeline-halting condition is literally the first line of a markdown file — maximal transparency and debuggability.</li>
+<li>What you trade: checkpointing, graph-level state management and framework guarantees. Worth reading for the pattern, not as a wholesale replacement for serious agent state handling.</li>
+</ol>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong>off-grid-ai/qwen4-phone</strong> (<a href="https://github.com/off-grid-ai/qwen4-phone">repo</a>) — Turn an old Android phone into a private AI: a coding agent sets up Qwen4-35B on it, roughly 12 tokens/sec on code from a 2020 phone, no subscription, no cloud. A fun but genuinely useful "phone in the drawer" lab node for testing tiny local deployments.</li>
+</ul>
+<h3 id="dbt_1">dbt</h3>
+<ul>
+<li><strong>abdulrahman149/dbt-pulse</strong> (<a href="https://github.com/abdulrahman149/dbt-pulse">repo</a>) — Lightweight, open-source observability, lineage and documentation catalog for dbt Core. Exactly the gap if you're on Core-only and miss dbt Explorer's lineage and docs views.</li>
+</ul>
+<h3 id="snowflake_1">Snowflake</h3>
+<ul>
+<li><strong>RajeshArjun/Amazon-Snowflake-Pipeline</strong> (<a href="https://github.com/RajeshArjun/Amazon-Snowflake-Pipeline">repo</a>) — End-to-end medallion pipeline (Bronze/Silver/Gold) using Snowpipe, Streams &amp; Tasks, Cortex Search, Cortex Analyst and a Streamlit dashboard over 1,465 Amazon products. A complete, copyable reference architecture for Cortex-backed pipelines.</li>
+<li><strong>sfc-gh-kkeller/snowflake-scaleway-sovereign-ai-prototype</strong> (<a href="https://github.com/sfc-gh-kkeller/snowflake-scaleway-sovereign-ai-prototype">repo</a>) — Art-of-the-possible prototype for Snowflake UX with data and AI hosted at Scaleway in France. Explicitly not a product, but useful for sovereign-AI architecture conversations.</li>
+<li><strong>calhrgraham-pixel/Summit-RV-AI-Adoption</strong> (<a href="https://github.com/calhrgraham-pixel/Summit-RV-AI-Adoption">repo</a>) — AI adoption and agent performance dashboard built in Snowflake (SQL + Snowsight). A decent starter template for tracking internal AI/agent rollouts.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong>h9-tec/llm-application-system-design</strong> (<a href="https://github.com/h9-tec/llm-application-system-design">repo</a>) — An engineering field guide for reliable LLM applications: inference, context, retrieval, tools, workflows, agents, evaluation, operations. Good shared reading for a team that's past demos and into production systems.</li>
+<li><strong>Wyh-4/secretgator</strong> (<a href="https://github.com/Wyh-4/secretgator">repo</a>) — Local-first redaction for logs and configs before they reach an LLM: offline regex, stable placeholders, BYOK streaming analysis. Useful hygiene layer if you're sending potentially sensitive logs to any hosted model.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li><strong>Streamline-Analytics/streamline-studio</strong> (<a href="https://github.com/Streamline-Analytics/streamline-studio">repo</a>) — Native pure-Rust 13-engine SQL &amp; DAX Management Studio with VertiPaq Analyzer, Server Timings, CLI, MCP server and VS Code/Cursor extension.</li>
+<li><strong>GulsumBegam/service-health-dashboard</strong> (<a href="https://github.com/GulsumBegam/service-health-dashboard">repo</a>) — Morning service-health dashboard built from 30 days of usage data across 8 services, flagging worsening error rates, with data-cleaning notes and a Vercel-ready API.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-17.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-17</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
