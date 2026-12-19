@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-19</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">19 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">5 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.009</span>
+      </div>
+      <h1>Daily Signal — 2026-12-19</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>Perplexity's Hydra 1 Flash is the day's headline item — an open-weight research model that release trackers say landed on Dec. 16, 2026</strong> (<a href="https://evalmap.ai/releases/">evalmap</a>, <a href="https://github.com/kouweizhu/agents-radar/issues/1418">agents-radar</a>). Perplexity reportedly announced the release the same day the weights appeared. The official model card and announcement text weren't in this feed, so treat the detailed claims as unverified until you can check the primary source — but if the launch holds, it's a meaningful addition to the open-weight landscape after a relatively quiet few weeks.</p>
+<p>How to make the most of it:</p>
+<ol>
+<li><strong>Smoke-test it through your local stack before committing to a serving setup.</strong> The latest local runtimes are in active motion: llama.cpp v1.2.0 was reported on Dec. 16 with major MoE updates, and Ollama v0.40.23 was reported on Dec. 17 with new local decision-model support (<a href="https://localmodelwatch.tsuchitsuchi.com/en/tag/llama-cpp-en/">Local Model Watch</a>). Running Hydra through one of those first will tell you more than any tracker benchmark.</li>
+<li><strong>If you're memory-bound, use quantization aggressively.</strong> vLLM recently added online quantization support for <code>lm_head</code> via <code>--quantization-config.lm_head</code> and <code>draft_lm_head</code> — practical for trimming VRAM when serving open-weight models on a single GPU (<a href="https://github.com/kouweizhu/agents-radar/issues/1418">agents-radar</a>).</li>
+<li><strong>Judge Hydra on your own eval set, not release-tracker claims.</strong> For agentic or coding workloads, your prompt harness, tool call formats, and evaluation data matter more than headline numbers. Wait for community evals, then run it through the same suite you use for Llama/Qwen/Mistral-class models.</li>
+</ol>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p><strong>Cortex Sense is now marked (Preview) in Snowflake's release notes</strong> dated Dec. 9, 2026. That's worth a closer look if you've been waiting for the feature to reach a supportable stage. The same Dec. 4–9 release window in Snowflake release 10.44 includes new "Snowflake Cortex updates" and a new "CoCo observability reader role (Preview)" (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">release notes</a>, <a href="https://docs.snowflake.com/en/release-notes/new-features-2026">2026 new features</a>).</p>
+<p><strong>Horizon Media's white paper with Snowflake is a genuinely useful case study for agentic data engineering.</strong> Horizon automated client first-party data onboarding using Snowflake Cortex Agents, Snowpark Container Services, and dbt, cutting onboarding from roughly a week and a half to about six hours (<a href="https://medium.com/snowflake/reimagining-media-data-engineering-how-horizon-media-and-snowflake-built-an-agentic-automation-8dd688eba0d8">Medium/Snowflake</a>). That's the kind of real-world reference architecture worth reading carefully: agentic orchestration plus containerized workloads plus dbt lineage, in production.</p>
+<h3 id="dbt">dbt</h3>
+<p><strong>dbt published guidance on treating unstructured data as a first-class citizen in your DAG.</strong> The argument: call transcripts, support tickets, and documents hold the context AI agents need most, so they should be modeled, tested, and versioned like any other data asset — not dumped into a vector store and ignored (<a href="https://www.getdbt.com/blog/unstructured-data-ai-dag">dbt blog</a>). For anyone building RAG or agent features on top of a modern warehouse, this is a good prompt to think about extraction, staging, and quality tests for unstructured inputs before they reach the model.</p>
+<h3 id="cortex-code">Cortex Code</h3>
+<p><strong>CoCo Desktop got a targeted performance fix.</strong> Per Snowflake release notes from Dec. 15, 2026, CoCo Desktop now downloads only the dbt artifacts it uses after each Snowflake-managed command, reducing overhead on repeated runs (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">Snowflake release notes</a>). Small change, but it matters if you're running dbt frequently through the CoCo loop.</p>
+<p><strong>The CoCo observability reader role is also in preview</strong>, which should make it easier to give monitoring and platform teams read-only visibility into CoCo workflows without handing out broader permissions (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">Snowflake release notes</a>, <a href="https://docs.snowflake.com/en/release-notes/new-features-2026">2026 feature list</a>).</p>
+<h2 id="headlines">Headlines</h2>
+<p><strong>Local model runtimes had a busy 48 hours.</strong> llama.cpp v1.2.0 was reported on Dec. 16 with major Mixture-of-Experts updates, and Ollama v0.40.23 followed on Dec. 17 with local decision-model support, per release tracker Local Model Watch (<a href="https://localmodelwatch.tsuchitsuchi.com/en/tag/llama-cpp-en/">Local Model Watch</a>). Neither surfaced with upstream changelog text in this feed, but both point in the same direction: local inference tooling is actively optimizing for sparse, MoE-style models and lighter local fallbacks. Separately, vLLM's recent work on online quantization of <code>lm_head</code> and <code>draft_lm_head</code> is a reminder that you can now squeeze memory savings from parts of the model most quantization schemes previously left in FP16 (<a href="https://github.com/kouweizhu/agents-radar/issues/1418">agents-radar</a>).</p>
+<p><strong>Datasette's Advent series shipped two genuinely useful plugins.</strong> Day 18 introduces <code>datasette-open-data-search</code>, for searching open data portals, and <code>datasette-import-from-url</code>, which gives you a UI for pulling CSV/TSV/JSON data straight into a table by pasting a URL (<a href="https://simonwillison.net/2026/Dec/18/search-open-data-portals/">Simon Willison</a>, <a href="https://github.com/datasette/datasette-open-data-search/releases/tag/0.1a0">datasette-open-data-search</a>, <a href="https://github.com/datasette/datasette-import-from-url/releases/tag/0.1a1">datasette-import-from-url</a>). There's also a handy stop-gap <code>ijson-pyodide</code> release for streaming JSON parsing on Pyodide/WebAssembly until the upstream ijson project publishes its own wheel (<a href="https://github.com/simonw/ijson-pyodide/releases/tag/3.6.0.post1">ijson-pyodide</a>). If you do any datasette or browser-based data work, both plugins are worth installing today.</p>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="dbt_1">dbt</h3>
+<ul>
+<li><a href="https://github.com/joshuatochinwachi/SentinelGraph"><strong>SentinelGraph</strong></a> — An auditable Ethereum wallet intelligence platform built on dbt + PostgreSQL data quality, with real Etherscan V2 and OFAC SDN ETL, deterministic risk scoring, a Next.js UI, and a 16-tool MCP server. It's a nice reference for how dbt can sit at the center of a grounded-AI data product rather than just a reporting warehouse.</li>
+</ul>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><a href="https://github.com/yazinsai/localgpt"><strong>localgpt</strong></a> — A mobile client that lets you chat with your own LLM from iOS/Android by connecting to Ollama, llama.cpp, LM Studio, or vLLM on your computer via QR code or server URL. Perfect for making local models feel like a product instead of a terminal experiment.</li>
+<li><a href="https://github.com/Ebony-Vinyl/dsh-our-free-model"><strong>dsh-our-free-model</strong></a> — A Chinese-language local AI gateway for routing traffic to free and self-owned channels across DeepSeek, Kimi, GLM, Qwen and others, with an OpenAI-compatible API, multi-account pooling, smart routing, and desktop apps. Note: the 99.8k star count on a recently-created repo is an unusual signal, so verify trustworthiness before adopting.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><a href="https://github.com/longevitywxz/OmniAgent"><strong>OmniAgent</strong></a> — Evidence verification for AI agents: it checks claims, citations, and final reports against original data. Local-first, deterministic, and model-independent, which makes it a strong candidate for eval pipelines where you need to trust agent outputs.</li>
+<li><a href="https://github.com/theogchallenger/neuro"><strong>neuro</strong></a> — A local, zero-LLM memory MCP server for agents, claiming 99.97% fewer prompt tokens and better BM25 results on hard evals, CPU-only. If you're building long-running agents, memory compression like this is an easy win to test.</li>
+<li><a href="https://github.com/yyexee/stocks-agent"><strong>stocks-agent</strong></a> — A benchmark and leaderboard for LLM trading agents on US stocks, replaying news by the minute it was published. It's a useful template for temporally-aware agent evals — the same replay technique applies beyond finance.</li>
+<li><a href="https://github.com/willsshan/kaze"><strong>kaze</strong></a> — A personal agent that stores everything it remembers as plain Markdown in your notes folder. The obvious appeal: auditability and human-readable memory, with no lock-in.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <a href="https://github.com/LearningPathX/learningpathx.github.io"><strong>LearningPathX/learningpathx.github.io</strong></a> — Free 2027 exam guides, including Snowflake COF-C03, with 147 lessons and offline downloads.</li>
+<li>✅ <a href="https://github.com/ertugrul-sketch/AntigravityEye"><strong>ertugrul-sketch/AntigravityEye</strong></a> — Zero-dependency local observability dashboard for Google Antigravity: thinking durations, token/cost estimates, skill/policy tracking, and live streaming.</li>
+<li><a href="https://github.com/tengtium-tech/marites"><strong>tengtium-tech/marites</strong></a> — Baseline specification for self-hosted queue observability and dead-letter recovery with conformance tests.</li>
+<li><a href="https://github.com/udeepaaj/noel-snow"><strong>udeepaaj/noel-snow</strong></a> — Lightweight WordPress snowfall plugin with Santa sleigh flybys. Seasonal, but not professionally relevant.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-18.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-18</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
