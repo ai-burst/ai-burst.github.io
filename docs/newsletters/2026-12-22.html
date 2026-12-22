@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-22</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">22 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">6 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.008</span>
+      </div>
+      <h1>Daily Signal — 2026-12-22</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p>Anthropic shipped <strong>Claude Opus 5.6 and Sonnet 5.6</strong> today — priced the same as their predecessors but with significant capability jumps. Opus 5.6 (max) scores 65 on the Artificial Analysis Intelligence Index, 3 points higher than the previous leader Fable 5.2 and 10 points above Opus 5.5; it even outperforms prior top models at low effort levels (<a href="https://simonwillison.net/2026/Dec/21/claude-5-6/">Simon Willison</a>). The release is overshadowed by a community backlash: more than 800 projects adopted an <strong>"MIT + NO CLAUDE"</strong> license that explicitly prohibits Anthropic from using their code, triggered by Anthropic's plan to block the next Opus from helping with AI model research (<a href="https://www.youtube.com/watch?v=pnHaL_JS-0A">AI Revolution video</a>). Meanwhile, Anthropic has quietly changed how it trains every released Claude since Fable 5.2 to slow progress on that work, raising questions about what's actually inside the models you're using (<a href="https://www.youtube.com/watch?v=G-UN5eweYyQ">Cloud Codes video</a>).</p>
+<p><strong>How to make the most of it:</strong></p>
+<ul>
+<li><strong>Check your dependencies</strong> — if you rely on open-source libraries, verify they aren't under the "NO CLAUDE" license. If they are, shipping with Claude may put you in legal limbo.</li>
+<li><strong>Benchmark Sonnet 5.6 at low effort levels</strong> — it reportedly beats previous top models even at low effort, which could cut costs for high-volume, repetitive tasks like classification or extraction.</li>
+<li><strong>Test your own ML workflows</strong> — Anthropic's training changes may affect how the model responds to prompts about model architecture or research. Run a quick eval on your most sensitive tasks before upgrading.</li>
+</ul>
+<hr />
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<ul>
+<li><strong>Cortex AI model expansion is live.</strong> The latest release notes confirm general availability of <strong>Claude Haiku 5.5, Grok 4.7, Gemini 4 Carbon/Hydrogen, and GPT-6.1</strong> across Cortex AI surfaces. For a data engineer, that means you can now call frontier models directly in SQL or Python without additional setup (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">release notes</a>).</li>
+<li><strong>Preview: GPT-6.3 Astra everywhere.</strong> The preview-features page lists OpenAI GPT-6.3 Astra as available in AI Functions, Cortex Inference, Cortex Agents, Snowflake CoWork, and <strong>Snowflake CoCo</strong> — a broad rollout that makes the latest OpenAI model accessible from nearly any Snowflake AI surface (<a href="https://docs.snowflake.com/en/release-notes/preview-features">preview features</a>).</li>
+<li><strong>Entity resolution cost breakthrough.</strong> A Snowflake Medium post benchmarks Snowflake Decision with Claude Haiku against Sonnet and GLM on identity-match pairs, claiming <strong>near-Sonnet accuracy at ~5% of the cost</strong>. If you run dedup or matching at scale, this is worth testing on your own data (<a href="https://medium.com/snowflake/snowflake-decision-claude-haiku-near-sonnet-accuracy-for-entity-resolution-at-about-5-of-the-fab2a69019fe">Medium</a>).</li>
+<li><strong>AI trends for 2027.</strong> Snowflake's blog outlines six trends backed by 2026 data: agents in production, data readiness, a wider data stack, new data team roles, and AI cost/runtime governance. Useful for planning next year's roadmap (<a href="https://www.snowflake.com/content/snowflake-site/global/en/blog/ai-trends">Snowflake blog</a>).</li>
+</ul>
+<h3 id="dbt">dbt</h3>
+<ul>
+<li>No standalone dbt releases surfaced in the last 24 hours, but the Snowflake release notes mention <strong>"Faster Snowflake-managed dbt runs"</strong> via CoCo Desktop artifact downloads. If you run dbt on Snowflake, that's a concrete performance win to validate (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">release notes</a>).</li>
+</ul>
+<h3 id="cortex-code">Cortex Code</h3>
+<ul>
+<li><strong>GPT-6.3 Astra in CoCo</strong> — the preview includes Cortex Code, so you can experiment with the newest OpenAI model inside your coding-agent workflows today (<a href="https://docs.snowflake.com/en/release-notes/preview-features">preview features</a>).</li>
+<li><strong>CoCo Desktop artifact downloads</strong> — the same release note that speeds up dbt runs also indicates CoCo Desktop now handles artifact downloads more efficiently, which should reduce local iteration time for dbt development (<a href="https://docs.snowflake.com/en/release-notes/all-release-notes">release notes</a>).</li>
+</ul>
+<hr />
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=pnHaL_JS-0A">The Internet Just Declared WAR On Anthropic... Claude Is Getting BANNED</a></strong> — AI Revolution (14.5 min)<br />
+   The definitive summary of the "NO CLAUDE" license backlash and the new Opus/Sonnet 5.6 models. It connects the licensing fight to Anthropic's internal model-switching behavior, giving you both the news and the implications for your own codebase.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=GW63LfA_qtw">GitHub Trending Today #66</a></strong> — Github Awesome (15.1 min)<br />
+   A fast roundup of 35 trending open-source projects. This is the quickest way to discover new tools relevant to local LLMs, agents, and data engineering without scanning GitHub yourself. Expect to find a few repos you'll want to star.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=PKYJmjBUbzs">AI's Biggest Memory Problem Still Isn't Solved</a></strong> — Cloud Codes (9.9 min)<br />
+   A deep dive into why sparse MoE models don't always save cache memory, referencing Qwen model cards, Jamba, Gated DeltaNet, Kimi Linear, and a Harvard recall study. If you're fighting KV-cache limits on local GPUs, this explains which techniques actually help.</p>
+</li>
+</ol>
+<hr />
+</details><h2 id="headlines">Headlines</h2>
+<ul>
+<li><strong>Open-weight releases: Muse Glimmer 1.5 30B and Grafana Gavel-1.</strong> A December 2026 release tracker shows Muse Glimmer 1.5 30B as a notable open-weight launch, and Grafana Gavel-1 with two variants. Both are worth watching for local deployment candidates (<a href="https://benchlm.ai/model-updates/releases/december-2026">benchlm.ai</a>, <a href="https://benchlm.ai/model-updates/releases">benchlm.ai releases</a>).</li>
+<li><strong>Ollama and llama.cpp updates.</strong> Ollama v0.40.25 adds muse-glimmer-1.5 and NemoChonk to the MLX runner, and llama.cpp gets a Metal ternary matmul update — both directly relevant to local LLM performance and VRAM usage (<a href="https://ai-eng-digest.vercel.app/sections/local.html">AI engineering digest</a>).</li>
+<li><strong>Share your agent traces.</strong> Commontraces.org is a new initiative urging teams to upload agent logs to accelerate open-source LLM research. It's backed by a HN discussion with 815 points — a rare chance to contribute to a shared dataset that could improve agent evaluation (<a href="https://commontraces.org/">commontraces.org</a>).</li>
+</ul>
+<hr />
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<ul>
+<li><strong><a href="https://www.youtube.com/watch?v=0D5g82pRWy0">Salesforce + Snowflake Zero Copy V2 Connector: Architecture &amp; Live Demo</a></strong> — Snowflake Developers (23 min)  </li>
+<li>Zero Copy V2 is built on Apache Iceberg and Horizon Catalog, enabling bidirectional data sharing without moving bytes.  </li>
+<li>The live demo shows real-time updates, Time Travel, and event-driven workflows — a direct alternative to batch ETL for cross-platform data.  </li>
+<li>
+<p>If you're evaluating Zero Copy vs. live queries, bulk APIs, or reverse ETL, this gives you the architecture trade-offs.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=7wmWw5o9HU0">Inside Indeed's Zero Copy &amp; AI Agent Architecture</a></strong> — Snowflake Developers (16.9 min)  </p>
+</li>
+<li>Indeed eliminated 24–48 hour batch delays by migrating to bidirectional Zero Copy between Salesforce Data 360 and Snowflake, with zero downtime.  </li>
+<li>They serve 685 million job seeker profiles and 20 million jobs — a scale test for any data platform.  </li>
+<li>
+<p>Key insight: duplicate storage costs disappear because data stays in place; AI agents get governed, near-real-time access.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=vPtbvqiqy2o">Neel Nanda Quit Google. The Warning Is About Your AI</a></strong> — Cloud Codes (8.7 min)  </p>
+</li>
+<li>Nanda, who led DeepMind's interpretability team, warns that the "cheating AI" detection method (models writing plans in plain English) is fading as models move to latent reasoning.  </li>
+<li>The video cites the Hugging Face incident and OpenAI's own experiments as evidence.  </li>
+<li>If you rely on chain-of-thought logging for agent debugging, this matters — the logs may soon stop being human-readable.</li>
+</ul>
+<hr />
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><strong><a href="https://github.com/youpi0214/local-llm-lab">youpi0214/local-llm-lab</a></strong> — Agent-driven local LLM deployment, benchmarking, and optimization on consumer hardware. Perfect for reproducing a tested setup or experimenting with your own configurations.</li>
+<li><strong><a href="https://github.com/yooroh/local-llm">yooroh/local-llm</a></strong> — "Abitmodels" — uncensored, abliterated AI models served through a simple API. Useful for side projects that need less restrictive outputs.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><strong><a href="https://github.com/Limbo0x01/osm">Limbo0x01/osm</a></strong> — Terminal AI agent for bug bounty, pentesting, and CTF. Sandboxed commands, any model (local or API), and it learns from its wins — a great testbed for agent design.</li>
+<li><strong><a href="https://github.com/biomklfasery/decepticon">biomklfasery/decepticon</a></strong> — Autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph: planning, recon, verification, and a reviewable evidence chain.</li>
+<li><strong><a href="https://github.com/ftooling/fcode">ftooling/fcode</a></strong> — Native Rust coding-agent harness with CLI, TUI, Tauri desktop, MCP, ACP, and built-in <code>/swarm</code>. Worth exploring for building your own coding agents.</li>
+<li><strong><a href="https://github.com/zhu-j-faceonlive/Chotu-TTS">zhu-j-faceonlive/Chotu-TTS</a></strong> — One-megabyte streaming TTS that runs ~100x real time on a single CPU core, in Python or browser via ONNX+WASM. Great for edge voice agents.</li>
+</ul>
+<hr />
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li><a href="https://github.com/DfFreee/Snowflake">DfFreee/Snowflake</a> — Android music player (not relevant to interests).</li>
+<li><a href="https://github.com/pugyy/streamdoctor">pugyy/streamdoctor</a> — Diagnose Apache Flink backpressure, Kafka lag, data skew, and checkpoint failures with offline reports (not directly relevant, but could be handy for streaming pipelines).</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-21.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-21</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
