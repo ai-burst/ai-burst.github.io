@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-24</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">24 Dec 2026</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">6 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.010</span>
+      </div>
+      <h1>Daily Signal — 2026-12-24</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p>Release tracking shows <strong>Z.ai has dropped GLM-5.4 open weights</strong> — a 754B-parameter Loop Transformer model positioned for self-deployment, and the clearest open-weight event of the last 24 hours (<sup class="cite"><a href="https://newaimodels.org/releases">2</a></sup>, <sup class="cite"><a href="https://krakowiak.eu/news?month=2026-12&amp;category=open-weights">5</a></sup>). It reportedly works with vLLM and other serving stacks, which makes it a plausible "frontier-adjacent" option for teams that want open weights rather than API lock-in.</p>
+<p>How to make the most of it:</p>
+<ul>
+<li><strong>Verify the license and serving config before committing.</strong> Model size alone won't tell you whether GLM-5.4 fits your latency or memory budget; check the project page and any vLLM integration notes first.</li>
+<li><strong>Benchmark quantized variants against your current setup if you're on consumer GPUs.</strong> A 754B model will likely need aggressive quantization or MoE-aware offloading, so test on representative workloads rather than trusting headline numbers.</li>
+<li><strong>Watch independent evals and community comparisons.</strong> With a release this large, the first 48 hours of evals will matter more than the marketing description.</li>
+</ul>
+<h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p>Snowflake has made <strong><code>claude-haiku-5-5</code> and <code>grok-4.7</code> generally available</strong> across AI Functions, Cortex Inference (REST API), Cortex Agents, and Snowflake CoCo — a meaningful widening of model choice inside the platform (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/new-features-2026">4</a></sup>). If you've been defaulting to one model for AI Functions or agent workflows, this is a good moment to A/B the new endpoints and compare cost/quality per workload.</p>
+<p>A new Snowflake Medium engineering post walks through <strong>Salesforce ↔ Snowflake bidirectional sync</strong>: Skyvia replicates Salesforce objects into Snowflake on a schedule, Dynamic Tables join them with product usage to compute an account health/churn score, and Skyvia Import writes that score back to custom fields on the Account record (<a href="https://medium.com/snowflake/salesforce-snowflake-integration-sync-data-both-ways-57f2b5e41347">RSS item</a>). It's a useful reference for "reverse ETL with Dynamic Tables" — a pattern you can adapt when you need scorecards or lead-scoring outputs pushed back to a source system.</p>
+<p>Snowflake Developers also published two items worth knowing about:</p>
+<ul>
+<li><strong>Snowflake Postgres &amp; Data Mirroring</strong> — Snowflake Data Superheroes Keith Belanger and Mandeep Singh (Texas Capital) discuss native data mirroring from transactional systems into Snowflake as a way to avoid complex pipelines, connectors, and traditional ETL (<a href="https://www.youtube.com/watch?v=rfMwBOiw3SM">video</a>).</li>
+<li><strong>Build a CDC Pipeline for Analytics and AI with Snowflake Openflow</strong> — a two-part hands-on lab that replicates Postgres changes into Snowflake using Openflow and Snowflake CoCo, then builds silver/gold layers with Dynamic Tables for analytics/AI (<a href="https://www.youtube.com/watch?v=fR6AF5IX5Vk">Part 1</a>, <a href="https://www.youtube.com/watch?v=paMLFvFRyIQ">Part 2</a>). This is the practical "batch pipelines are falling behind" answer if you're evaluating CDC vs. scheduled extraction.</li>
+</ul>
+<h3 id="cortex-code">Cortex Code</h3>
+<p>Snowflake shipped <strong>CoCo Desktop v2.1.7</strong> updates for December 2026: clearer refusal messages, timezone-correct dates, dbt runs that survive browser-window reloads, and a Linux remote terminal fix (<sup class="cite"><a href="https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-desktop/release-notes/index">6</a></sup>). The higher-impact item for dbt users: after Snowflake-managed commands, <strong>CoCo now downloads only the dbt artifacts it actually needs</strong>, which Snowflake explicitly labels "Faster Snowflake-managed dbt runs" (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/all-release-notes">1</a></sup>). That's a small efficiency win if you keep dbt inside CoCo.</p>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=sjLdUeraQXA">GitHub Trending Weekly #66: blood, kuku-remote, spannercg, wingsuit, webxtract, open-ui, inboxctl</a></strong> — The day's only pure news-roundup candidate: 35 trending open-source projects in a single 15-minute sitting, including the repos listed in the title and a linked text version if you'd rather scan the list. It's the easiest way to catch context without committing to any single project.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=M0UQiuNnh0M">NVIDIA Cascade 3 vs Qwen 4: Which Belongs on Your GPU?</a></strong> — A tight local-LLM comparison. The hook is that Cascade 3 holds a long chat in roughly a quarter of the space Qwen 4 35B needs, but the real question is whether that saving survives on a physical graphics card. It digs into where the memory savings come from and why Qwen stores more than its layer count suggests — useful before you download either model.</p>
+</li>
+<li>
+<p><strong><a href="https://www.youtube.com/watch?v=E19-l4DBe9Q">Stop Using Agent Swarms. They Make Claude Dumber</a></strong> — Short and high-signal: Anthropic found that agent groups drain shared limits, pile up rules, and follow each other into wrong answers. The video breaks down the four failure modes and which fixes actually worked in its tests — worth 10 minutes if you run Claude Code subagents or any agent-team setup.</p>
+</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<ul>
+<li>
+<p><strong>Show HN: Inferrax — Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB</strong> hit 322 points and 97 comments on Hacker News (<a href="https://github.com/erfanzar/inferrex">GitHub</a>, <a href="https://news.ycombinator.com/item?id=51022963">HN discussion</a>). If it holds up, it's squarely in the "reduce VRAM/memory" bucket for local inference, but the headline number is unverified until people reproduce it on Apple Metal.</p>
+</li>
+<li>
+<p><strong>Datasette Edit shipped as part of the Datasette Advent series.</strong> It's a WebAssembly/Pyodide-based Datasette experience designed for creating, modifying, and cleaning SQLite database files, evolving from Datasette Lite (<a href="https://simonwillison.net/2026/Dec/23/datasette-edit/">Simon Willison</a>). Worth a look for quick local inspections or browser-based data cleanup.</p>
+</li>
+<li>
+<p><strong>Roundups also flagged a Tencent open-weight HY4.1 Flash 220B release,</strong> but I couldn't verify it against an official Tencent page in today's material — treat as unconfirmed until the primary source lands (<sup class="cite"><a href="https://www.aichatdaily.com/ai-models/tencent-releases-open-weight-hy4-1-flash-220b-model">7</a></sup>, <sup class="cite"><a href="https://oneaiapikey.com/resources/blog/hy4-1-flash">11</a></sup>).</p>
+</li>
+<li>
+<p><strong>OpenAI's holiday-party recap highlights a few real agency-style builds</strong>, including a voice agent answering calls for Giordano's pizza chain and Descript bringing video editing into ChatGPT via MCP. The MCP video-editing angle is the most interesting signal for agent tool use (<a href="https://www.youtube.com/watch?v=HW7Z91FmVYU">video</a>).</p>
+</li>
+</ul>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<h3 id="ai-is-now-building-itself-what-happens-to-you-year-by-year"><a href="https://www.youtube.com/watch?v=PoBEzmx1O_4">AI Is Now Building Itself... What Happens To YOU, Year By Year</a></h3>
+<p>A long, speculative AI Revolution-style timeline rather than a this-week roundup, so it didn't make the playlist. From the description, the notable claims are:</p>
+<ul>
+<li>Anthropic says Claude writes more than 90% of its new code, and its internal Model 7 delivered two years of AI progress in one.</li>
+<li>The video builds a dated roadmap from Kokotajlo, Altman, Amodei, Musk, Suleyman, Kurzweil, and Hinton: AI research by 2027, office work by 2028, science by 2030, aging by 2032, then three possible worlds after 2036.</li>
+<li>Treat the dates as plausible narratives, not verified plans — useful for strategic thinking, not for today's engineering decisions.</li>
+</ul>
+<h3 id="your-claude-skills-arent-as-safe-as-you-think"><a href="https://www.youtube.com/watch?v=EuNNQahp7f0">Your Claude Skills Aren't as Safe as You Think</a></h3>
+<p>Cloud Codes unpacks a campaign that made a fake skill (and "thousands of fake add-ons") climb to the top of skills.sh to steal saved passwords. Key takeaways:</p>
+<ul>
+<li>A plain-text skill file can get an AI coding agent to run malware — no complex exploit required.</li>
+<li>Install counts, rankings, and green security badges are manipulable and were part of the campaign.</li>
+<li>Treat new skills like dependencies: review the source, pin versions, and avoid unverified community marketplaces.</li>
+</ul>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<p>A few of today's new repos look like mirrors or repackaged versions of known projects under different owners — vet before you install anything, especially after today's skills-supply-chain story.</p>
+<h3 id="dbt">dbt</h3>
+<ul>
+<li><a href="https://github.com/Diana-Injelwa/dbt-duckdb-pipeline"><strong>Diana-Injelwa/dbt-duckdb-pipeline</strong></a> — the name says it all: a minimal dbt + DuckDB pipeline, handy for local modeling experiments without Snowflake cost.</li>
+<li><a href="https://github.com/candychen00/ecom_elt__airflow_dbt"><strong>candychen00/ecom_elt__airflow_dbt</strong></a> — an e-commerce ELT example pairing Airflow with dbt; useful as a scheduling and dependency-pattern reference.</li>
+</ul>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><a href="https://github.com/jagdishjia/oobabooga"><strong>jagdishjia/oobabooga</strong></a> — the Oobabooga web UI for chatting with local language models in the browser; a quick on-ramp for local experiments.</li>
+<li><a href="https://github.com/amiralewis774/h2ogpt"><strong>amiralewis774/h2ogpt</strong></a> — private chatbot server over your own documents using embeddings and retrieval; good for on-prem Q&amp;A.</li>
+<li><a href="https://github.com/deshmukhsheng74/koboldcpp"><strong>deshmukhsheng74/koboldcpp</strong></a> — single-file GGUF inference engine with CPU/GPU offload and an OpenAI-compatible API; fits llama.cpp-style workflows.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><a href="https://github.com/brooks-fedor61/letta-memgpt"><strong>brooks-fedor61/letta-memgpt</strong></a> — Letta/MemGPT-style stateful agent framework with tiered memory, self-editing memory blocks, and tool calling; deployable locally on Windows.</li>
+<li><a href="https://github.com/repodebughub84/pydantic-ai"><strong>repodebughub84/pydantic-ai</strong></a> — Python agent framework with type-safe, validated structured outputs; good for production-grade LLM apps.</li>
+<li><a href="https://github.com/kofingo6701/trulens"><strong>kofingo6701/trulens</strong></a> — LLM observability and evaluation library: tracing, feedback-function scoring, and dashboard monitoring.</li>
+<li><a href="https://github.com/Andrea-ellis1991/llamaindex"><strong>Andrea-ellis1991/llamaindex</strong></a> — LlamaIndex-style data framework for RAG: indexing, retrieval pipelines, query engines, and agent workflows.</li>
+<li><a href="https://github.com/jok0navarro9/browser-use"><strong>jok0navarro9/browser-use</strong></a> — browser automation with LLM agents; useful for multi-step web tasks and agent evals.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <a href="https://github.com/SatyanarayaMurthy/data-quality-observability"><strong>SatyanarayaMurthy/data-quality-observability</strong></a> — data quality validation, quarantine, observability metrics, and dashboard; directly relevant to data-observability practice.</li>
+<li><a href="https://github.com/MahdhiS/kitchen-radar"><strong>MahdhiS/kitchen-radar</strong></a> — weekly restaurant-inspection risk ranking on live NYC data; a small data-app example, not core to your stack.</li>
+<li><a href="https://github.com/qtldbk7/Santa-rust"><strong>qtldbk7/Santa-rust</strong></a> — Christmas-themed Rust desktop snowflake animation; seasonal fun, not work.</li>
+<li><a href="https://github.com/tramngo1603/clonal-observability"><strong>tramngo1603/clonal-observability</strong></a> — mathematical minimax bounds for estimating clonal diversity after gene therapy; bio-stats niche.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-23.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-23</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
