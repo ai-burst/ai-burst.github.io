@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2026-12-29</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">29 Dec 2026</span>
+        <span class="badge badge-daily">daily</span>
+        <span class="mono dim">5 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.011</span>
+      </div>
+      <h1>Daily Signal — 2026-12-29</h1>
+      <h2 id="work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</h2>
+<h3 id="snowflake">Snowflake</h3>
+<p>Snowflake's December performance notes are the quiet win for anyone on Dynamic Tables or SCD Type 2 loads: SCD Type 2 pipelines on Dynamic Tables are faster, incremental refresh can reuse stored values instead of re-reading everything, and the optimizer will re-attempt fresh cost-based plans more often for pinned-plan queries. If your team has ever debugged a long-running incremental merge, this is the closest thing to a direct performance patch (<sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/performance-improvements-2026.md">11</a></sup>).</p>
+<p>Snowflake also published a 2026 customer roundup on Dynamic Tables. Wind Creek Hospitality is using them to decide loyalty rewards while the guest is still on property, and a marketing platform is using them to push fresher analytics into its product. The "less pipeline code" framing is the useful takeaway if you're deciding whether a Dynamic Table can replace a hand-rolled task graph, or if you need external validation for that pitch internally (<a href="https://medium.com/snowflake/fresher-data-less-pipeline-code-snowflake-dynamic-tables-in-2026-45244fd815f6">Dynamic Tables roundup</a>).</p>
+<h3 id="dbt">dbt</h3>
+<p>dbt's December release notes are small but user-visible: the Catalog now reports "Last built" instead of "Last run" for models, seeds and snapshots, and singular data tests are now correctly identified. That fixes a real source-freshness/CI annoyance if you've ever seen a model look fresh when its test output came from a different run (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">13</a></sup>).</p>
+<p>If you're still on an older dbt version, the v1.8 upgrade guide makes a stronger case than usual: native unit testing is now a headline reason to move, and source freshness has been optimized to run in a single batch query via metadata instead of one query per source. That is a meaningful cost cut for dbt projects with many sources (<sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.8">15</a></sup>).</p>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><strong>OpenAI's AI Is Eating Math ALIVE... A Millennium Problem Is Dead</strong> — <a href="https://www.youtube.com/watch?v=Xp4pDtRr6xs">YouTube</a> (14.6 min)
+   This is the AI Revolution-style "everything in one sitting" episode: it bundles the OpenAI math-model claim, SpaceX's reported 3.6-trillion-parameter training run, a Claude Opus 5.6-written 3D human, and a Geoffrey Hinton item into one feed-friendly video. Treat the math claims as unverified, but the breadth is exactly what a morning roundup should be.</p>
+</li>
+<li>
+<p><strong>Gemini 4 Cobalt has leaked, but is it really Neon 2?</strong> — <a href="https://www.youtube.com/watch?v=71XCm4D3tNg">YouTube</a> (19.7 min)
+   A provider-rumour roundup in the exact "model release roundup" format: Gemini 4 Cobalt/Neon 2, GPT-6.4 rumours, Grok 4.8 and Claude Opus 5.6 all in one video. Perfect for staying current on the frontier without clicking through five separate clips — just remember it's leak-tier information.</p>
+</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<p>There is no confirmed "breaking" event in today's material — no primary-source model launch, no confirmed retirement, no acquisition. Activity is concentrated in unverified frontier rumours and incremental Snowflake/dbt platform notes (<sup class="cite"><a href="https://k20x.com/ai_setup/daily/">1</a></sup>, <sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/dbt-platform-release-notes-gen">3</a></sup>, <sup class="cite"><a href="https://docs.snowflake.com/en/release-notes/performance-improvements-2026.md">11</a></sup>, <sup class="cite"><a href="https://docs.getdbt.com/docs/dbt-versions/release-notes">13</a></sup>). Still, two claims are big enough to keep on your radar.</p>
+<p>AI Revolution says OpenAI's unnamed math model now claims the full Birch and Swinnerton-Dyer formula, six days after proving the first half, backed by "eight new papers" and 2,478 pages, with 34 papers from the same model in December (<a href="https://www.youtube.com/watch?v=Xp4pDtRr6xs">video</a>). No primary papers are linked in the material, so call this unverified until a paper or repo is attached.</p>
+<p>On the Google side, Tech Unfiltered reports a Gemini 4 Cobalt leak and asks whether Cobalt is actually the mysterious Neon 2, alongside rumours of GPT-6.4, Grok 4.8 and Claude Opus 5.6 (<a href="https://www.youtube.com/watch?v=71XCm4D3tNg">video</a>). All of this is leak-tier and should be treated as speculation until official announcements land.</p>
+<p>For local runtimes, the confirmed news is incremental: fresh llama.cpp builds are dated 2026-12-28, and the recent releases of vLLM 0.36.0 and Ollama 0.40.26 are the actionable changes if you run any of these engines locally (<sup class="cite"><a href="https://k20x.com/ai_setup/daily/">1</a></sup>, <sup class="cite"><a href="https://gpuwerk.com/blog/inference-engine-updates-december-2026/">6</a></sup>, <sup class="cite"><a href="https://thebenchmarque.com/articles/2026-12-11-vllm-035-vs-llama-cpp-10-vs-ollama-040-december-2026-runtime-audit">9</a></sup>). None is a breakthrough, but this is the kind of build-level churn that can quietly change your tokens-per-second.</p>
+<h2 id="worth-a-skim">Worth a Skim</h2>
+<h3 id="how-1passwords-cto-scales-ai-agents-in-production-youtube">How 1Password's CTO Scales AI Agents in Production — <a href="https://www.youtube.com/watch?v=ljPh1paMGtg">YouTube</a></h3>
+<p>This is a 28-minute interview rather than a roundup, so it stays out of the playlist but is worth skimming if you're building agents at work:</p>
+<ul>
+<li>1Password protects 1.5 billion credentials for millions of consumers and 200,000 enterprise customers; the guardrail discussion is battle-tested at scale.</li>
+<li>The episode's framing is that production agents are a systems problem — architecture, eval sets, and culture shifts — not just "use a better model."</li>
+<li>The "without token maxing" thesis is the most useful line for cost control: gate and evaluate before you spend your way to quality.</li>
+</ul>
+<h3 id="run-deepseek-41-locally-on-8gb-vram-youtube">Run DeepSeek 4.1 Locally on 8GB VRAM — <a href="https://www.youtube.com/watch?v=0MnBizcRU0c">YouTube</a></h3>
+<p>A single-topic local-LLM guide, so it lands in Skim rather than the playlist, but the concrete numbers matter:</p>
+<ul>
+<li>LocalMaxxer 0.3 advertises a 30-token/s peak for DeepSeek 4.1 Flash on 8GB VRAM/16GB RAM, but the same project reports only 1–3 tokens/s for the "untouched model" — the gap is the real story.</li>
+<li>The video walks through what happens when a 236 GB model can't fit in memory, and what the "Turbo button" actually changes.</li>
+<li>It frames the final decision as DeepSeek 4.1 vs Qwen 4 on your own hardware and prompts, rather than trusting a leaderboard.</li>
+</ul>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><a href="https://github.com/Heman10x-NGU/llama.blood">Heman10x-NGU/llama.blood</a> — llama.cpp rebuilt in Blood, claiming up to 3.92x faster shared-prefix agent runs via Metal/CUDA, plus a 685KB zero-network CLI and OpenAI/Anthropic-compatible APIs. If you serve many agents with shared prefixes, this is the most interesting repo of the day.</li>
+<li><a href="https://github.com/wellmade-play/deepseek-jailbreak-proxy">wellmade-play/deepseek-jailbreak-proxy</a> — an OpenAI-compatible local proxy for DeepSeek V4.1 Flash 1214 with refusal detection and a retry pipeline. The "jailbreak" name is eyebrow-raising, but the mechanics are effectively a red-team/evals harness.</li>
+<li><a href="https://github.com/mingzi206-gh/AetherHub">mingzi206-gh/AetherHub</a> — a cross-platform orchestrator for deploying across llama.cpp, Strata and vLLM, with a unified OpenAI/Anthropic/Responses gateway and local MCP server. A useful control plane if your machine has a mixed runtime setup.</li>
+<li><a href="https://github.com/r00tw00t/AnviLLM">r00tw00t/AnviLLM</a> — a Rust Windows chat app that claims to run Qwen4 35B-A3B on a 6GB GPU with 16GB RAM and no server; directly aligned with the "reduce VRAM/memory" goal.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><a href="https://github.com/osailabs/ReiShI">osailabs/ReiShI</a> — an autonomous RSI/LLM pretraining research harness with 60 MCP agent controls, DuckDB telemetry and an "Archive-as-Baseline" scaling approach. It's research-grade, but it's the closest thing to an RSI playground in today's list.</li>
+<li><a href="https://github.com/moysesinsan23/clickup-full-bajaren">moysesinsan23/clickup-full-bajaren</a> — a local MCP server that lets AI assistants call ClickUp operations. Small, practical, and a good example of wiring agents to third-party APIs.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li>✅ <a href="https://github.com/danpda47/Local-LLM-AI-UncenzRelease-PC">danpda47/Local-LLM-AI-UncenzRelease-PC</a> — a Windows launcher for uncensored/unrestricted local LLMs; relevant if you're testing refusal behavior.</li>
+<li>✅ <a href="https://github.com/zeeekh35k/agent-browser">zeeekh35k/agent-browser</a> — an agent-browser repo that's gaining stars but still has no useful description; watch it for details.</li>
+<li>✅ <a href="https://github.com/binkljinokef/anthropics-skills">binkljinokef/anthropics-skills</a> — a repo named around Anthropic Agent Skills, also light on description.</li>
+<li>✅ <a href="https://github.com/reddychandini2005/ai_data_observability">reddychandini2005/ai_data_observability</a> — end-to-end AI data observability starter with Python, PostgreSQL, FastAPI and React.</li>
+<li><a href="https://github.com/tharwat-farag/StreamSight">tharwat-farag/StreamSight</a> — a real-time cloud observability data platform; no stars yet but aligned with the data-observability keyword.</li>
+<li><a href="https://github.com/lihaijian-java/dbturbo">lihaijian-java/dbturbo</a> — "DBTurbo" is a portable SQL export/restore tool with 28 database profiles; despite the name, it has nothing to do with dbt.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2026-12-28.html"><span class="mono dim">Older</span><span>Daily Signal — 2026-12-28</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#work-watch-snowflake-dbt-cortex-code">Work Watch — Snowflake, dbt &amp; Cortex Code</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#worth-a-skim">Worth a Skim</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
