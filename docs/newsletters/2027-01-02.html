@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Signal — 2027-01-02</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/rafiki.png">
+<link rel="stylesheet" href="../assets/style.css?v=a1eee5a1">
+<link rel="alternate" type="application/rss+xml" title="The Daily Signal" href="../feed.xml">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+</script>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">Signal<span class="brand-accent">.</span></a>
+  <nav class="head-nav">
+    <a href="https://www.youtube.com/@Data-Signal/playlists" class="head-link">Playlists</a>
+    <a href="../feed.xml" class="head-link">RSS</a>
+    <button id="theme-toggle" class="toggle" type="button" aria-label="Switch theme">
+      <span class="toggle-light">Light</span><span class="toggle-dark">Dark</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap article-wrap">
+  <div class="article-grid">
+    <article class="prose">
+      <p class="crumbs"><a href="../index.html">All issues</a></p>
+      <div class="issue-meta">
+        <span class="mono">02 Jan 2027</span>
+        <span class="badge badge-daily">daily</span><span class="badge badge-breaking">Breaking news</span>
+        <span class="mono dim">5 min read</span>
+    <span class="mono dim" title="LLM cost to generate this issue">$0.009</span>
+      </div>
+      <h1>Daily Signal — 2027-01-02</h1>
+      <h2 id="breaking-news">Breaking News</h2>
+<p><strong>llama.cpp v1.3.0 is the day's clearest verified release: BPE tokenizer support, BF16 support, and quantization-related accuracy work.</strong></p>
+<p>The release coverage (<sup class="cite"><a href="https://localmodelwatch.tsuchitsuchi.com/en/2027/01/01/llama-cpp-v1-3-0-released/">15</a></sup>) makes this the strongest local-inference infrastructure update in the last 24 hours. Alongside the headline features, a merged change in the llama.cpp ecosystem removed restrictions around drafting with a multimodal projector or a quantized KV cache — directly useful for cutting VRAM/memory pressure in local and multi-agent setups (<sup class="cite"><a href="https://ai-eng-digest.vercel.app/sections/local.html">3</a></sup>).</p>
+<p><strong>How to make the most of it:</strong></p>
+<ol>
+<li><strong>Upgrade and rerun your local baselines.</strong> If you are on llama.cpp, Ollama's llama.cpp backend, or a wrapper that tracks upstream llama.cpp, get onto v1.3.0 and re-run your favourite local eval/benchmark. The quantization accuracy work alone justifies a fresh pass over your quantized model set.</li>
+<li><strong>Test BF16 where VRAM allows.</strong> BF16 support is a reason to re-compare a small high-fidelity model against your usual Q4/Q8 quant for code or agentic tasks.</li>
+<li><strong>Try the quantized KV-cache + multimodal drafting combination.</strong> The removal of the old restriction means you can keep vision/multimodal models in memory more aggressively on a single GPU — a meaningful lever for reducing VRAM requirements.</li>
+</ol>
+<details class="watchlist" id="todays-watchlist" open><summary>Today's Watchlist</summary>
+<ol>
+<li>
+<p><a href="https://www.youtube.com/watch?v=DW_HjrtoNls">Elon Musk's New GROK 5 Is Terrifying... Claude Just Got CRUSHED</a> — <em>AI Revolution</em>, 14 min.<br />
+   The day's best broad frontier-model roundup. It claims Grok 5 beta was trained in 11 days on 220,000 NVIDIA chips, scored 83.4 on FrontierRSI versus GPT-6.3 Astra's 80.4 and Claude Opus 5.6's 63.5, and that the NYT is reporting engineers feeding Claude's answers into Grok. Also covers a 29,000-agent Manhattan build and a twice-as-big model due in January. Treat the benchmark numbers as channel-reported rather than official.</p>
+</li>
+<li>
+<p><a href="https://www.youtube.com/watch?v=D4SmwHwYOys">Qwen 4 Just Got a Free Upgrade? (Agnes 3.1 Flash)</a> — <em>Cloud Codes</em>, 14 min.<br />
+   A good local-model hype check. The video describes Agnes 3.1 Flash as a free model apparently built on Qwen 4, claiming a coding score of 73 versus Qwen 4's 62 on a maker-run test — while the first outside test found went in Qwen 4's favour. It also notes Qwen 4 35B runs on one modest GPU but often says it "doesn't know," which is a practical caveat for local use.</p>
+</li>
+<li>
+<p><a href="https://www.youtube.com/watch?v=e-myv3bQ3js">The End of GPU Upgrades? Your RTX 30-Series Got Faster at AI</a> — <em>Cloud Codes</em>, 11 min.<br />
+   Directly relevant to VRAM-constrained inference: the video tests Tundra, a free/open-source engine built around RTX 30-series cards, and reports 359 tokens/second writing code on a single RTX 3090 — but only with a "guessing trick" switched on and a very short prompt. It also illustrates why a 12GB RTX 3060 can't hold the 14GB model used in the test.</p>
+</li>
+</ol>
+</details><h2 id="headlines">Headlines</h2>
+<h3 id="grok-5-beta-hits-the-roundup-circuit-unverified">Grok 5 beta hits the roundup circuit (unverified)</h3>
+<p>According to the AI Revolution video, Grok 5 is in beta and the channel puts its FrontierRSI score ahead of both GPT-6.3 Astra and Claude Opus 5.6, while noting Claude Opus still leads the overall Artificial Analysis ranking. The same roundup repeats a New York Times report about engineers feeding Claude's answers into Grok. There is no first-party source in the material, so this is roundup-tier and should be treated as unverified until xAI publishes official model cards (<a href="https://www.youtube.com/watch?v=DW_HjrtoNls">video</a>).</p>
+<h3 id="agnes-31-flash-is-a-qwen-4-derivative-with-benchmark-caveats">Agnes 3.1 Flash is a Qwen-4 derivative with benchmark caveats</h3>
+<p>Cloud Codes frames Agnes 3.1 Flash as a free model that may be built on Qwen 4, with maker-run claims of beating Qwen 4 on coding. The channel is appropriately skeptical: the maker ran their half of the benchmark, and the first independent test found online went to Qwen 4. Worth following if you care about open-weight alternatives that run on a single modest GPU, but the benchmark hygiene is not there yet (<a href="https://www.youtube.com/watch?v=D4SmwHwYOys">video</a>).</p>
+<h3 id="tundra-targets-rtx-30-series-local-inference">Tundra targets RTX 30-series local inference</h3>
+<p>The Tundra engine claims significant speedups for older RTX 30-series cards, but the reported 359 tokens/second comes with meaningful asterisks: a "guessing trick" and very short prompts. The 14GB model used in the test also exceeds an RTX 3060's 12GB VRAM. That makes Tundra interesting for the open-weight/VRAM-reduction conversation, but independent validation is needed before you cancel any GPU upgrade (<a href="https://www.youtube.com/watch?v=e-myv3bQ3js">video</a>).</p>
+<h3 id="simon-willison-2026-was-the-year-of-tools-in-a-loop">Simon Willison: 2026 was "the year of tools in a loop"</h3>
+<p>Willison's year-in-review is the strongest context piece of the day for anyone doing LLM engineering. It frames 2026 as the year AI labs found a sustainable business model — including Anthropic's trillion-dollar IPO — and agents became a genuinely useful software category. It also notes that saying 95% of your code was written by AI is no longer surprising, and that we're seeing the first glimpses of recursive self-improvement (<a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/">2026 in LLMs</a>).</p>
+<h3 id="no-more-trivial-problems">"No more trivial problems"</h3>
+<p>Willison's short follow-up makes a simpler point: "trivial" used to mean "I know how to build it," but imagination-class models make almost everything trivial by that definition. It is a useful framing for deciding what to automate and what still deserves careful human attention (<a href="https://simonwillison.net/2027/Jan/2/trivial/">No more trivial problems</a>).</p>
+<h2 id="repo-watchlist">Repo Watchlist</h2>
+<h3 id="dbt">dbt</h3>
+<ul>
+<li><a href="https://github.com/abdelmouidc/home-credit-elt-pipeline-and-loan-payment-difficulties-analysis">abdelmouidc/home-credit-elt-pipeline-and-loan-payment-difficulties-analysis</a> — A small but complete ELT pipeline using Python, PostgreSQL, Docker, dbt, SQL and Power BI around loan-payment analysis. It is only two stars, but it's a compact reference for dbt modelling patterns and a real analysis use case if you're looking for a minimal project skeleton.</li>
+</ul>
+<h3 id="local-llms">Local LLMs</h3>
+<ul>
+<li><a href="https://github.com/wellmade-play/kimi-jailbreak-proxy">wellmade-play/kimi-jailbreak-proxy</a> — An OpenAI-compatible local proxy for Kimi K3.1 Pro / Kimi K3.2 Flash with refusal detection, a retry pipeline, and opencode support. It's a niche but practical example of running a frontier-ish open-weight model behind an agent-friendly local API.</li>
+</ul>
+<h3 id="llm-development">LLM Development</h3>
+<ul>
+<li><a href="https://github.com/mikedesu/berserker">mikedesu/berserker</a> — A Rust, provider-agnostic autonomous security testing and bug-bounty agent harness for local and cloud LLMs, designed for long unattended runs. Useful if you're experimenting with agent reliability and red-team workflows.</li>
+<li><a href="https://github.com/wenfengwang/paddock">wenfengwang/paddock</a> — The description calls it the "#1 open-source platform for building self-improving, always-on agents at scale." At 248 stars, it's the most popular new repo in the batch and relevant to anyone designing long-running LLM agent loops.</li>
+<li><a href="https://github.com/iamNCJ/MatDuet">iamNCJ/MatDuet</a> — Official ICLR 2027 code release for agentic procedural material extraction from generative video models. More research-flavoured than applied engineering, but useful if you're watching agentic computer-vision patterns beyond text agents.</li>
+</ul>
+<h2 id="trending-repos">Trending Repos</h2>
+<ul>
+<li><a href="https://github.com/prometheusopz-coder/omnibypass">prometheusopz-coder/omnibypass</a> — Serverless Windows anti-censorship suite with Psiphon, Xray, WARP, Tor + Snowflake; the "Snowflake" here is Tor's pluggable transport, not the data warehouse.</li>
+<li><a href="https://github.com/burconsult/oslosnowglobe">burconsult/oslosnowglobe</a> — An interactive Oslo winter scene in a single HTML file; not AI-related.</li>
+<li>✅ <a href="https://github.com/harikumaran2222-del/DataGuard">harikumaran2222-del/DataGuard</a> — Java 21 + SQL data quality and pipeline observability prototype with CSV validation, quarantine, profiling, audit history, and test evidence; directly adjacent to the data-observability side of your work.</li>
+</ul>
+      <nav class="pager"><a class="pager-link" href="2027-01-01.html"><span class="mono dim">Older</span><span>Daily Signal — 2027-01-01</span></a></nav>
+    </article>
+    <aside class="toc" id="toc">
+  <div class="toc-label">On this page</div>
+  <ul><li><a href="#breaking-news">Breaking News</a></li><li><a href="#todays-watchlist">Today&#x27;s Watchlist</a></li><li><a href="#headlines">Headlines</a></li><li><a href="#repo-watchlist">Repo Watchlist</a></li><li><a href="#trending-repos">Trending Repos</a></li></ul>
+  <div class="toc-read" id="toc-read" hidden><span id="toc-read-pct">0</span>% read</div>
+</aside>
+  </div>
+</main>
+<footer class="site-foot">
+  <span>Curated daily by the watchlist pipeline.</span>
+  <a href="https://github.com/ai-burst/ai-burst.github.io">Source</a>
+</footer>
+<script src="../assets/app.js?v=a1eee5a1"></script>
+</body>
+</html>
